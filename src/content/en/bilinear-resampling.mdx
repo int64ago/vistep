@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Interpolate horizontally across each pair, then vertically between those results. The four weights sum to one, so any constant input is preserved.
+
+<h2 id="try">Make a prediction</h2>
+
+Pause at the center to find four equal weights. At a corner, three contributions vanish completely.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The sample follows the cell diagonal through scalar intensities. Interpolation estimates values between known samples without discovering new spatial detail.

@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+All edges run between people and seats. An augmenting path starts at an unmatched person and alternates between unmatched and matched edges, ending at an unused seat. Flipping the edges on it creates a larger valid matching.
+
+<h2 id="try">Make a prediction</h2>
+
+Rewind to when A is the only person seated. Name the four vertices along the alternating chain before advancing.
+
+<h2 id="deeper">Model assumptions</h2>
+
+A matching is maximum exactly when it has no augmenting path. This objective counts assignments. Preferences and stability define a separate problem.

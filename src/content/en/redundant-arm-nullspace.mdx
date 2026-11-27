@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The cross fixes both planar coordinates of the fingertip. A three-joint arm still has a local degree of freedom. Move half a metre backward along the chosen tool direction to find the wrist; two one-metre links meet it.
+
+<h2 id="try">Make a prediction</h2>
+
+Scrub the tool angle and track the fingertip, wrist and elbow in turn. The marked tip stays put while the other two joints trace distinct curves.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Only planar position is constrained, with tool orientation free. The film follows one inverse-kinematic branch and omits joint limits and self-collision. Its instantaneous joint rates lie in the null space of the position Jacobian.

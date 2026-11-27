@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The undirected graph uses a fixed neighbor order. A vertex is marked when its search starts, and its call frame remembers the neighbors still to examine.
+
+<h2 id="try">Make a prediction</h2>
+
+Stop on the first visit to D. Predict why the next step goes back to C and check whether the edge from D to B triggers a new visit.
+
+<h2 id="deeper">Model assumptions</h2>
+
+With adjacency lists, depth-first search takes time proportional to the number of vertices and edges examined. This walk covers the component containing its start.

@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+In ordinary dense multiplication, multiplying m×k by k×n uses mkn scalar multiplications. Parentheses preserve the matrix product while changing intermediate dimensions.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the bars for C with seven and eight columns. Calculate the intermediate dimensions for each order.
+
+<h2 id="deeper">Model assumptions</h2>
+
+For longer chains, try each possible final split for an interval. Add the two subchain optima and the cost of multiplying their results. This model ignores floating-point rounding, memory traffic, and fast matrix-multiplication implementations.

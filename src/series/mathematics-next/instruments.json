@@ -1,0 +1,402 @@
+{
+  "secant-limit": {
+    "label": [
+      "两个点合到一起，斜率怎么还能确定？",
+      "How can two points coincide and still determine a slope?"
+    ],
+    "control": ["横向间隔 h", "Horizontal gap h"],
+    "min": -0.9,
+    "max": 1.1,
+    "step": 0.01,
+    "initial": 0.4,
+    "stops": [
+      [1.1, 0.55],
+      [0.55, 0],
+      [-0.77, 0]
+    ]
+  },
+  "signed-accumulation": {
+    "label": [
+      "曲线还在往下走，累计量为什么先上升？",
+      "Why does the total first rise while the rate graph is falling?"
+    ],
+    "control": ["观察时刻 t", "Time t"],
+    "min": 0,
+    "max": 2,
+    "step": 0.01,
+    "initial": 1.4,
+    "stops": [
+      [0, 0.75],
+      [0.75, 1.3],
+      [1.3, 2]
+    ]
+  },
+  "midpoint-quadrature": {
+    "label": [
+      "矩形越切越细，漏掉的面积减得有多快？",
+      "How quickly does the missed area shrink as the rectangles get narrower?"
+    ],
+    "control": ["矩形数量", "Number of rectangles"],
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [1, 2],
+      [2, 6],
+      [6, 20]
+    ]
+  },
+  "sine-taylor-polynomial": {
+    "label": [
+      "一条直线碰巧和正弦相切，怎样让两者在更远处也贴近？",
+      "A straight line touches sine at zero. How can its match extend farther?"
+    ],
+    "control": ["多项式次数", "Polynomial degree"],
+    "min": 1,
+    "max": 9,
+    "step": 2,
+    "initial": 5,
+    "stops": [
+      [1, 1],
+      [1, 5],
+      [5, 9]
+    ]
+  },
+  "newton-cycle": {
+    "label": [
+      "每一步都沿切线找零点，能保证越来越近吗？",
+      "Does following a tangent to an intercept always take you closer to a root?"
+    ],
+    "control": ["起始猜测 x₀", "Initial guess x₀"],
+    "min": -2.4,
+    "max": 1.4,
+    "step": 0.01,
+    "initial": -2.4,
+    "stops": [
+      [-2.4, -2.4],
+      [0, 0],
+      [-2.4, -2.4]
+    ]
+  },
+  "forward-euler": {
+    "label": [
+      "冷却规律一直给得出斜率，为什么一步太长会算出降到室温以下？",
+      "The cooling law gives a valid slope. Why can one long numerical step overshoot room temperature?"
+    ],
+    "control": ["步数", "Steps across the interval"],
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "initial": 8,
+    "stops": [
+      [4, 4],
+      [4, 1],
+      [1, 24]
+    ]
+  },
+  "implicit-circle-tangent": {
+    "label": [
+      "切线竖起来时，圆上的局部方向消失了吗？",
+      "When the line stands upright, does the circle lose its local direction?"
+    ],
+    "control": ["圆周角度", "Angle around the circle"],
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "initial": 40,
+    "stops": [
+      [76, 44],
+      [44, 0],
+      [0, 90]
+    ]
+  },
+  "improper-tail-area": {
+    "label": [
+      "曲线都贴近零，为什么一条尾巴还能积出无限面积？",
+      "Why can one tail accumulate infinite area even though both curves tend to zero?"
+    ],
+    "control": ["衰减指数 p", "Decay exponent p"],
+    "min": 0.55,
+    "max": 2,
+    "step": 0.01,
+    "initial": 1.3,
+    "stops": [
+      [1, 1],
+      [2, 2],
+      [2, 0.55]
+    ]
+  },
+  "complex-roots-unity": {
+    "label": [
+      "把不同的复数乘方，怎样才能都回到 1？",
+      "How can different complex numbers all return to 1 when raised to the same power?"
+    ],
+    "control": ["乘方次数 n", "Power n"],
+    "min": 2,
+    "max": 12,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [3, 3],
+      [3, 6],
+      [6, 12]
+    ]
+  },
+  "determinant-orientation": {
+    "label": [
+      "平行四边形为什么一经压扁再展开，行列式的符号就换了？",
+      "Why does the determinant change sign when a parallelogram flattens and opens the other way?"
+    ],
+    "control": ["第二个向量的偏移", "Offset of second vector"],
+    "min": -0.85,
+    "max": 0.92,
+    "step": 0.01,
+    "initial": 0.4,
+    "stops": [
+      [0.9, 0.45],
+      [0.45, 0],
+      [0, -0.85]
+    ]
+  },
+  "eigenvector-power-iteration": {
+    "label": [
+      "每次都把箭头归一化，强方向怎样仍会逐步显出来？",
+      "Can one direction still take over when the arrow is renormalized after every step?"
+    ],
+    "control": ["起始方向", "Starting angle"],
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "initial": 60,
+    "stops": [
+      [64, 64],
+      [64, 89],
+      [90, 90]
+    ]
+  },
+  "barycentric-coordinates": {
+    "label": [
+      "只知道一个点把三角形切成三块，能重新找到那个点吗？",
+      "Can three pieces of a split triangle locate the point that cut them?"
+    ],
+    "control": ["探针沿轨道的位置", "Probe position"],
+    "min": 0,
+    "max": 1.25,
+    "step": 0.01,
+    "initial": 0.5,
+    "stops": [
+      [0, 0.42],
+      [0.42, 1],
+      [1, 1.25]
+    ]
+  },
+  "stereographic-projection": {
+    "label": [
+      "球上的蓝点只挪一点，为什么平面落点能跑得很远？",
+      "Why can a tiny move on the sphere send its projected point much farther away?"
+    ],
+    "control": ["从北极量的角度", "Angle from north pole"],
+    "min": 28,
+    "max": 165,
+    "step": 1,
+    "initial": 65,
+    "stops": [
+      [155, 90],
+      [90, 48],
+      [48, 28]
+    ]
+  },
+  "spherical-geodesic": {
+    "label": [
+      "两个地方纬度相同，沿纬线走一定最短吗？",
+      "When two places share a latitude, is the shortest route along that parallel?"
+    ],
+    "control": ["经度差", "Longitude separation"],
+    "min": 7,
+    "max": 159,
+    "step": 1,
+    "initial": 130,
+    "stops": [
+      [138, 138],
+      [138, 138],
+      [138, 7]
+    ]
+  },
+  "conic-slices": {
+    "label": [
+      "转一下切面，封闭的圆怎么会变成两条分开的曲线？",
+      "How can a tilted slice turn a closed circle into two separate branches?"
+    ],
+    "control": ["切面坡度", "Plane slope"],
+    "min": 0,
+    "max": 1.86,
+    "step": 0.01,
+    "initial": 0.72,
+    "stops": [
+      [0, 0.5],
+      [0.5, 1],
+      [1, 1.86]
+    ]
+  },
+  "projective-cross-ratio": {
+    "label": [
+      "透视会歪曲长度和普通的比例，有什么数仍保持不变？",
+      "Perspective changes lengths and ordinary ratios. What can four points still preserve?"
+    ],
+    "control": ["投影尺倾斜量", "Receiving ruler tilt"],
+    "min": -0.28,
+    "max": 0.28,
+    "step": 0.01,
+    "initial": 0.22,
+    "stops": [
+      [0, 0],
+      [0, 0.28],
+      [0.28, -0.28]
+    ]
+  },
+  "napoleons-triangle": {
+    "label": [
+      "原三角形已经明显不对称，哪三个点还会一直等距？",
+      "Which three points stay equally spaced as the original triangle loses all symmetry?"
+    ],
+    "control": ["原三角形顶点横移", "Horizontal corner position"],
+    "min": -0.82,
+    "max": 0.82,
+    "step": 0.01,
+    "initial": 0.5,
+    "stops": [
+      [0.5, 0.5],
+      [0.5, 0.5],
+      [0.5, -0.82]
+    ]
+  },
+  "logistic-period-doubling": {
+    "label": [
+      "只把一个参数调大，为什么长期结果会从一个值分成两个、四个？",
+      "Why does raising one parameter split the long-term result into two levels, then four?"
+    ],
+    "control": ["增长参数 r", "Growth parameter r"],
+    "min": 2.6,
+    "max": 3.96,
+    "step": 0.01,
+    "initial": 3.2,
+    "stops": [
+      [2.8, 2.8],
+      [3.2, 3.2],
+      [2.83, 3.96]
+    ]
+  },
+  "irrational-circle-rotation": {
+    "label": [
+      "每一步都转同一种角度，圆周上的标记会一直增加吗？",
+      "If every step uses the same angle, will new marks keep appearing around the circle?"
+    ],
+    "control": ["旋转次数", "Rotation steps"],
+    "min": 1,
+    "max": 72,
+    "step": 1,
+    "initial": 21,
+    "stops": [
+      [1, 9],
+      [9, 28],
+      [28, 72]
+    ]
+  },
+  "baker-map": {
+    "label": [
+      "一张方形网格能回到原来的正方形，同时让里面的位置彻底重排吗？",
+      "Can a square return to the same outline while its grid is rearranged?"
+    ],
+    "control": ["展开与叠放进度", "Stretch and stack progress"],
+    "min": 0,
+    "max": 2,
+    "step": 0.01,
+    "initial": 2,
+    "stops": [
+      [0, 1],
+      [1, 2],
+      [2, 2]
+    ]
+  },
+  "bistable-phase-line": {
+    "label": [
+      "三个平衡点都能让变化率归零，为什么只有两处能吸引附近的起点？",
+      "All three equilibria have zero rate. Why do only two attract nearby starts?"
+    ],
+    "control": ["初始位置 x₀", "Initial position x₀"],
+    "min": -1.25,
+    "max": 1.25,
+    "step": 0.01,
+    "initial": -0.35,
+    "stops": [
+      [-1.2, 1.2],
+      [-0.35, -0.35],
+      [-0.07, 0.07]
+    ]
+  },
+  "predator-prey-phase-orbit": {
+    "label": [
+      "猎物和捕食者互相影响，为什么两者的高峰不同时出现？",
+      "If each population influences the other, why do their peaks occur at different times?"
+    ],
+    "control": ["初始猎物相对量", "Starting prey level"],
+    "min": 0.42,
+    "max": 2.4,
+    "step": 0.01,
+    "initial": 2.25,
+    "stops": [
+      [2.25, 2.25],
+      [2.25, 2.25],
+      [2.25, 1.35]
+    ]
+  },
+  "modular-multiplication-clock": {
+    "label": [
+      "同样在十二格上做乘法，为什么乘 5 能倒回，乘 4 却不行？",
+      "Why can multiplying by five on a twelve-position clock be undone, but multiplying by four cannot?"
+    ],
+    "control": ["乘数", "Multiplier"],
+    "min": 1,
+    "max": 11,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [5, 5],
+      [4, 4],
+      [4, 11]
+    ]
+  },
+  "continued-fraction-convergents": {
+    "label": [
+      "多写一层连分数，为什么会让近似值换到真实值的另一侧？",
+      "Why does adding one continued-fraction level flip an estimate to the other side of the true value?"
+    ],
+    "control": ["连分数截断项数", "Continued-fraction terms"],
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [1, 2],
+      [2, 5],
+      [5, 8]
+    ]
+  },
+  "mobius-strip-loop": {
+    "label": [
+      "明明沿着环走了一整圈，为什么横向箭头回来时反了？",
+      "Why does a cross-strip arrow return reversed after one trip around the loop?"
+    ],
+    "control": ["沿环走的圈数", "Turns around the band"],
+    "min": 0,
+    "max": 2,
+    "step": 0.01,
+    "initial": 1,
+    "stops": [
+      [0, 0.42],
+      [0.42, 1],
+      [1, 2]
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The top of pile k is the smallest achievable tail of a strictly increasing subsequence of length k. Binary search finds the first top at least as large as the next card.
+
+<h2 id="try">Make a prediction</h2>
+
+Pause as four replaces the third pile’s top. Compare which future cards could open a fourth pile before and after the swap.
+
+<h2 id="deeper">Model assumptions</h2>
+
+Tops alone suffice for the length; recovering a concrete subsequence also requires predecessors. Equal values replace a pile top when the increase must be strict.

@@ -1,0 +1,1421 @@
+[
+  {
+    "slug": "spectral-leakage",
+    "title": ["频谱泄漏", "Spectral leakage"],
+    "question": [
+      "一根纯音为什么摊成一排谱线？",
+      "How can one tone light up so many frequency bins?"
+    ],
+    "summary": [
+      "把同一段正弦波从整周期移到半个频格之间，看截断和加窗怎样改变频谱。",
+      "Slide a sinusoid between frequency bins and compare two ways of cutting the same recording."
+    ],
+    "control": ["窗内周期数", "Cycles in the record"],
+    "min": 5,
+    "max": 8,
+    "step": 0.05,
+    "initial": 6.5,
+    "age": 14,
+    "aliases": [
+      ["漏谱", "汉恩窗", "频率分辨率"],
+      ["DFT", "windowing", "Hann window"]
+    ],
+    "related": ["fourier-transform", "chirp-spectrogram"],
+    "sources": [
+      {
+        "title": "SciPy · Spectral analysis",
+        "url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html#spectral-analysis"
+      }
+    ],
+    "article": {
+      "understand": [
+        "频率格点对应观察窗里恰好装下整数个周期的正弦波。波落在两个格点之间时，有限记录对多个格点都有非零投影。",
+        "Each Fourier bin fits an integer number of cycles in the record. A tone between bins overlaps several of those basis waves."
+      ],
+      "try": [
+        "先停在六个周期，再增加半个周期。比较两种窗远离峰顶的竖线，同时观察峰顶占几个格。",
+        "Start at six cycles, then add half a cycle. Compare distant bars in the two spectra and count the bins near each crest."
+      ],
+      "deeper": [
+        "采用 64 点离散傅里叶变换和周期型 Hann 窗，按各窗的系数和校正幅度。曲线展示单个正频率分量的离散幅度。",
+        "The 64-point DFT uses a rectangular or periodic Hann window. Magnitudes are adjusted for coherent gain and shown at positive frequency bins."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["恰好装满", "A perfect fit"],
+        "caption": [
+          "整周期对齐时，矩形窗只留下一个主频格。",
+          "An integer-cycle record lands in one rectangular-window bin."
+        ],
+        "speech": [
+          "先看六个完整的起伏。把这一段首尾相接，正弦波仍然连续。对应的蓝色谱线只在第六格竖起。",
+          "Count six complete cycles. If you repeated this excerpt, the tone would continue smoothly. The blue spectrum concentrates in bin six."
+        ],
+        "from": 6,
+        "to": 6
+      },
+      {
+        "title": ["切开半个周期", "Cut through a cycle"],
+        "caption": [
+          "周期数偏离整数，相邻频格也量到了分量。",
+          "Between bins, adjacent frequencies acquire measurable amplitudes."
+        ],
+        "speech": [
+          "稍微提高频率，记录的长度保持原样。注意主峰两侧新冒出的细线。声音仍只有一个频率，是有限记录改变了测量结果。",
+          "Keep the record length fixed and nudge the pitch. Watch the bars appear on either side. One tone is still playing in the mathematical model. The finite measurement has spread its energy."
+        ],
+        "from": 6,
+        "to": 6.5
+      },
+      {
+        "title": ["让窗边变轻", "Taper the ends"],
+        "caption": [
+          "Hann 窗压低远处旁瓣，也使主峰变宽。",
+          "The Hann taper lowers distant sidelobes and broadens the peak."
+        ],
+        "speech": [
+          "对照橙色谱线。把记录两端的权重放轻，远处的细线变矮，峰顶却占据更多格。把两个很接近的音分开，还得考虑主峰的宽度。",
+          "Follow the amber bars as the ends of the record taper. Distant leakage drops, but the crest occupies more bins. A wider crest can make two nearby tones harder to separate."
+        ],
+        "from": 6.5,
+        "to": 7
+      }
+    ]
+  },
+  {
+    "slug": "chirp-spectrogram",
+    "title": ["扫频声的声谱图", "The spectrogram of a chirp"],
+    "question": ["怎样看出声音是什么时候升高的？", "When exactly does a sound climb in pitch?"],
+    "summary": [
+      "用一扇移动的短窗分析扫频声；把各时刻的能量谱拼成一幅时间与频率的地图。",
+      "Slide an analysis window over a chirp and assemble its changing spectrum into a time–frequency image."
+    ],
+    "control": ["窗长（采样点）", "Window size (samples)"],
+    "min": 8,
+    "max": 64,
+    "step": 1,
+    "initial": 28,
+    "age": 14,
+    "aliases": [
+      ["声纹", "扫频", "短时傅里叶变换"],
+      ["STFT", "chirp", "time frequency"]
+    ],
+    "related": ["fourier-transform", "spectral-leakage"],
+    "sources": [
+      {
+        "title": "SciPy · ShortTimeFFT.spectrogram",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.ShortTimeFFT.spectrogram.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "每一列来自一个短时间窗内的频谱。横向追踪最亮的位置，就能读取强信号的频率怎样随时间变化。",
+        "Each column describes frequencies inside a short excerpt. Following the brightest ridge across columns reveals how the strongest frequency changes."
+      ],
+      "try": [
+        "把窗调到八点，记下亮带的厚度，再拉长到六十四点。长窗内的扫频本身也在变化。",
+        "Compare the ridge at eight and sixty-four samples. Remember that the chirp changes frequency even within a long window."
+      ],
+      "deeper": [
+        "用固定扫频率的确定性信号，逐窗乘 Hann 权重，计算 64 点频率网格上的平方幅度。色阶仅用于相对比较。",
+        "A deterministic linear chirp is tapered with a Hann window. Squared magnitudes are evaluated on a 64-point frequency grid and colored on a relative scale."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["一列频谱", "One slice"],
+        "caption": [
+          "每一列颜色记录一小段声音的频率能量。",
+          "Each column encodes spectral power in one short excerpt."
+        ],
+        "speech": [
+          "先看亮起的一列。列中的高度是频率，亮度代表这一小段在该频率上有多少能量。沿横向排开的列才代表先后时刻。",
+          "Read one illuminated slice. Height stands for frequency and brightness for the power measured in that excerpt. Neighboring columns belong to neighboring moments."
+        ],
+        "from": 24,
+        "to": 24
+      },
+      {
+        "title": ["短窗里的起伏", "A short glimpse"],
+        "caption": [
+          "窗很短时，亮带沿频率方向铺开。",
+          "A short window spreads the ridge vertically."
+        ],
+        "speech": [
+          "缩短观察窗，许多频率在这几个采样点上看起来相似。亮带变厚，扫频向上爬升的走向仍然看得见。",
+          "Shorten the excerpt. Several frequencies can look much alike in just a few samples. The bright ridge grows thicker, even though you can still follow its climb."
+        ],
+        "from": 24,
+        "to": 8
+      },
+      {
+        "title": ["跨越更多时刻", "A longer glimpse"],
+        "caption": [
+          "长窗纳入更多周期，也混入更长时间的变化。",
+          "A longer window measures more cycles across a longer time span."
+        ],
+        "speech": [
+          "现在让窗口变宽。先留意亮带如何收拢，再想象一声突然停住的哨音。很长的窗会同时含有停止前后的采样，时间边界便会被摊开。",
+          "Widen the window and watch the ridge tighten. Now imagine the whistle stopping suddenly. A wide window would contain samples from both sides of that stop, smearing its time boundary."
+        ],
+        "from": 8,
+        "to": 64
+      }
+    ]
+  },
+  {
+    "slug": "echo-correlation",
+    "title": ["互相关找回声", "Finding an echo by correlation"],
+    "question": ["回声藏在起伏里，怎样量出它晚了几拍？", "How many samples late is a faint echo?"],
+    "summary": [
+      "沿记录平移已知脉冲，比较每次逐点乘积的总和，找到最匹配的延迟。",
+      "Slide a known pulse through a noisy record and find the lag with the strongest sum of products."
+    ],
+    "control": ["试探延迟（采样点）", "Trial lag (samples)"],
+    "min": 0,
+    "max": 26,
+    "step": 1,
+    "initial": 0,
+    "age": 12,
+    "aliases": [
+      ["回波", "匹配", "时差"],
+      ["matched filter", "cross correlation", "time delay"]
+    ],
+    "related": ["ultrasound", "delay-comb-filter"],
+    "sources": [
+      {
+        "title": "SciPy · Cross-correlation",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "两列采样同号的地方乘积为正，异号的地方为负。脉冲形状完整对上时，正贡献一起积累。",
+        "Products are positive when samples share a sign and negative when they disagree. Matching a whole pulse lets contributions accumulate constructively."
+      ],
+      "try": [
+        "越过最高峰，继续往后平移。虽然两条线仍有部分重叠，匹配分数已经下降。",
+        "Slide beyond the highest peak. The traces still overlap in places, yet their matching score falls."
+      ],
+      "deeper": [
+        "固定脉冲的副本衰减并延后 13 个采样点，再叠上确定性干扰。显示原始互相关值，记录外按零处理。",
+        "The echo is an attenuated copy delayed by 13 samples with deterministic interference. Scores use unnormalized cross-correlation and zero padding."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["留下指纹", "A pulse as a fingerprint"],
+        "caption": [
+          "已知脉冲带着独特的正峰和负谷。",
+          "A positive crest and negative trough identify the probe."
+        ],
+        "speech": [
+          "蓝色是收到的信号。橙色脉冲是我们知道的形状。只用单个最高点容易受干扰，所以把整段形状带去寻找回声。",
+          "The blue trace is the recording. The amber probe has a familiar crest and trough. A stray spike can fool a peak detector, so we bring the whole shape along."
+        ],
+        "from": 0,
+        "to": 7
+      },
+      {
+        "title": ["逐点相乘", "Match the signs"],
+        "caption": [
+          "波峰与波谷都对齐时，相关分数到达峰值。",
+          "Matching both crest and trough produces the score peak."
+        ],
+        "speech": [
+          "把模板一点点移到回波上。正峰对正峰给出正乘积，两个负谷相乘也加分。最高分的位置指出了十三个采样点的延迟。",
+          "Move the probe onto the echo. Crest times crest contributes positively, and so does trough times trough. The largest sum picks out a delay of thirteen samples."
+        ],
+        "from": 7,
+        "to": 13
+      },
+      {
+        "title": ["错过峰值", "Past the peak"],
+        "caption": [
+          "再移几格，异号乘积使总分下降。",
+          "Further shifts introduce opposite signs and lower the sum."
+        ],
+        "speech": [
+          "现在继续往前，两个波形并没有立刻分开，可是峰已经开始碰到谷。看分数怎样离开最高点，这就是时延峰能定位回声的原因。",
+          "Keep sliding. The curves still touch, but a crest begins to meet a trough. Their score slips away from its peak, giving us a way to locate the echo."
+        ],
+        "from": 13,
+        "to": 23
+      }
+    ]
+  },
+  {
+    "slug": "delay-comb-filter",
+    "title": ["延时梳状滤波", "Delay comb filtering"],
+    "question": [
+      "为什么混入一个微小回声，会梳走一排频率？",
+      "How can one short delay carve out a row of frequencies?"
+    ],
+    "summary": [
+      "把信号和等幅延时副本平均，沿频率寻找相消处，再改变两路的时间差。",
+      "Average a signal with its delayed copy and track the cancellation notches as the delay changes."
+    ],
+    "control": ["延时（毫秒）", "Delay (ms)"],
+    "min": 0,
+    "max": 8,
+    "step": 0.05,
+    "initial": 2,
+    "age": 12,
+    "aliases": [
+      ["回声染色", "梳状滤波器", "相消"],
+      ["comb filter", "feedforward", "phase cancellation"]
+    ],
+    "related": ["wave-interference", "echo-correlation"],
+    "sources": [
+      {
+        "title": "Julius O. Smith · Comb filters",
+        "url": "https://www.dsprelated.com/freebooks/pasp/comb_filters.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "同一个时间差在不同频率上代表不同相位。延时恰好是半周期的奇数倍时，两路等幅正弦平均后为零。",
+        "The same delay spans different phase angles at different pitches. Equal-amplitude copies cancel when separated by an odd number of half cycles."
+      ],
+      "try": [
+        "试着用两毫秒延时找出第一个谷底，再把延时加倍。第一个谷底频率和相邻谷底间距都会减半。",
+        "Find the first notch at two milliseconds, then double the delay. Both its frequency and the spacing between neighboring notches halve."
+      ],
+      "deeper": [
+        "理想两路等权前馈，没有反馈、反射衰减或房间混响。幅度增益为余弦绝对值，零延时时所有频率增益为一。",
+        "The ideal feedforward paths have equal weights and no reverberation. The gain is the absolute cosine of half the phase difference; zero delay gives unit gain everywhere."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["两路同相", "Together"],
+        "caption": [
+          "零延时下，所有频率原样通过。",
+          "With zero delay, every frequency passes at unit gain."
+        ],
+        "speech": [
+          "把同一条波平均两次，什么都不会改变。留意频响这条平直的线，它是加入回声之前的基准。",
+          "Average a wave with an identical copy and you get it back. The flat response is our reference before introducing any delay."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["半周相抵", "Half a cycle apart"],
+        "caption": [
+          "两毫秒延时让 250 赫兹的两路信号相消。",
+          "At two milliseconds, the two 250 Hz signals cancel."
+        ],
+        "speech": [
+          "盯住二百五十赫兹的标记。这个音的周期是四毫秒。当两路错开一半周期，峰正好碰到另一条的谷，平均就到零。",
+          "Track the 250 hertz marker. That tone takes four milliseconds per cycle. Delay its copy by half a cycle and a crest meets a trough, pulling their average to zero."
+        ],
+        "from": 0,
+        "to": 2
+      },
+      {
+        "title": ["间距为什么缩短", "Notches draw closer"],
+        "caption": [
+          "延时越长，等间隔的谷底越密。",
+          "Longer delays bring the equally spaced notches closer together."
+        ],
+        "speech": [
+          "还会有哪些频率也被消掉？半周、一个半周、两个半周，都能让两路反相。增加延时，更多这样的频率就挤进同样宽的频段。",
+          "Half a cycle is only the first opportunity. One and a half cycles, then two and a half, also oppose the waves. A longer delay fits more of these cancellations inside the same band."
+        ],
+        "from": 2,
+        "to": 6
+      }
+    ]
+  },
+  {
+    "slug": "median-denoising",
+    "title": ["中值去噪", "Median denoising"],
+    "question": [
+      "一粒坏点和一条细线，滤波器分得清吗？",
+      "Can a filter tell a bad pixel from a fine line?"
+    ],
+    "summary": [
+      "比较同一条扫描线和它的邻域中值，观察孤立尖峰、窄线和宽台阶怎样依次改变。",
+      "Compare a scanline with its local median as isolated spikes, a narrow stripe and a broad step compete for the middle rank."
+    ],
+    "control": ["邻域半径（像素）", "Neighborhood radius (pixels)"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 0,
+    "age": 10,
+    "aliases": [
+      ["椒盐噪声", "中值", "坏点"],
+      ["median filter", "salt and pepper", "impulse noise"]
+    ],
+    "related": ["convolution", "image-erosion"],
+    "sources": [
+      {
+        "title": "SciPy · Median filter",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.median_filter.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "每个位置先收集邻居，按亮度排序，取居中的那个值。孤立异常值很难排在中间，宽台阶内部的多数值却相同。",
+        "Sort neighboring intensities and pick the middle one. A lone outlier rarely occupies the middle rank, while the interior of a wide plateau supplies repeated values."
+      ],
+      "try": [
+        "把半径从一增到三。先找坏点，再找原来三像素宽的细线，比较二者消失的时刻。",
+        "Move from radius one to three. Find the defect and then the three-pixel stripe. Notice that they disappear at different widths."
+      ],
+      "deeper": [
+        "这里只计算一维奇数窗口，图像边界复制最近像素。二维照片的邻域形状和纹理方向也会影响结果。",
+        "The scanline uses odd one-dimensional windows and extends boundary pixels. In photographs, neighborhood shape and texture orientation matter too."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["同一条扫描线", "A shared scanline"],
+        "caption": [
+          "一条扫描线同时含孤立坏点、细线和宽台阶。",
+          "One scanline contains spikes, a narrow stripe and a broad step."
+        ],
+        "speech": [
+          "看原始曲线，孤立亮点旁边还有一条窄窄的亮带。我们想保留亮带，同时清掉坏点，两者看起来却都很尖。",
+          "Find the single bright spike and the narrow bright stripe. Both rise sharply, yet only one is supposed to disappear."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["由中间值决定", "The middle vote"],
+        "caption": [
+          "三点窗口抹掉离群值，保住三像素宽的线。",
+          "A three-pixel window removes the outlier and keeps the three-pixel stripe."
+        ],
+        "speech": [
+          "把一个像素连同左右邻居一起排序。坏点旁两个正常值占了多数。看处理后的线，孤立峰消失，宽台阶的边缘仍很陡。",
+          "Sort a pixel with its two neighbors. Around the defect the normal samples outvote it. The filtered trace loses the spike and keeps the sharp step."
+        ],
+        "from": 0,
+        "to": 1
+      },
+      {
+        "title": ["细线也会输", "A stripe can lose too"],
+        "caption": [
+          "窗口再变宽，真实细线也失去多数位置。",
+          "A wider window strips the real line of its majority."
+        ],
+        "speech": [
+          "把窗口继续撑宽。等细线在窗口里不到一半，它会像噪声一样消失。邻域中值只比较排序，无法知道这条线对照片有什么意义。",
+          "Widen the neighborhood. Once the stripe fills less than half of it, the stripe disappears too. The ranking knows nothing about which detail the photographer wanted."
+        ],
+        "from": 1,
+        "to": 4
+      }
+    ]
+  },
+  {
+    "slug": "histogram-equalization",
+    "title": ["直方图均衡化", "Histogram equalization"],
+    "question": [
+      "一张灰蒙蒙的图，如何用同一张色调表拉开层次？",
+      "How does a single tone map reveal a low-contrast landscape?"
+    ],
+    "summary": [
+      "从一幅有山脊和太阳的低对比度图出发，按灰度累计频率重新分配亮度。",
+      "Remap a low-contrast mountain image using cumulative pixel counts and inspect the resulting histogram."
+    ],
+    "control": ["映射强度（%）", "Mapping strength (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 0,
+    "age": 12,
+    "aliases": [
+      ["灰度", "对比度", "累计分布"],
+      ["CDF", "contrast stretch", "equalization"]
+    ],
+    "related": ["jpeg", "otsu-threshold"],
+    "sources": [
+      {
+        "title": "OpenCV · Histogram equalization",
+        "url": "https://docs.opencv.org/4.x/d5/daf/tutorial_py_histogram_equalization.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "计数图里拥挤的区域，累计计数上升得快。把累计计数当作新的亮度坐标，拥挤的灰度段就获得较大的输出跨度。",
+        "A crowded intensity range makes the cumulative count rise quickly. Mapping that count to brightness allocates a wider span of output codes to the crowded range."
+      ],
+      "try": [
+        "从零推到满幅，追踪同一条山脊。两处原来完全同灰的像素仍然相同；细小的亮度差却可能被放大。",
+        "Track one ridge from zero to full strength. Pixels that started at identical gray stay identical, while subtle differences can grow conspicuous."
+      ],
+      "deeper": [
+        "使用离散的 8 位灰度直方图，扣除第一个非零累计值后归一化。相同输入灰度不能拆分，因此输出柱不保证均匀。",
+        "The discrete 8-bit mapping subtracts the first occupied cumulative count before normalization. Tied input codes cannot split, so equalization need not produce a flat histogram."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["灰色挤在一起", "Crowded tones"],
+        "caption": [
+          "图像中多数像素聚在狭窄的灰度带内。",
+          "Most pixels occupy a narrow band of intensities."
+        ],
+        "speech": [
+          "山脊已经在图里，但它和天空只差几个灰度级。看亮度计数，许多柱子挤在中间，两端几乎空着。",
+          "The ridges already exist. Their intensities differ only slightly from the sky. The counts cluster tightly in the middle while most of the available range sits empty."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["累计像素数", "Count up to each tone"],
+        "caption": [
+          "累计像素越多，相应灰度映到的输出越亮。",
+          "The cumulative pixel count determines the new output tone."
+        ],
+        "speech": [
+          "从暗到亮依次累计像素。排在前面的灰被送向暗处，排在后面的被送向亮处。一个输入值始终查到同一个输出值。",
+          "Accumulate pixels from dark to light. Earlier ranks head toward shadow and later ranks toward highlights. Every instance of the same input code receives the same output."
+        ],
+        "from": 0,
+        "to": 55
+      },
+      {
+        "title": ["看山脊和空档", "Ridges and gaps"],
+        "caption": [
+          "山脊对比增强，离散的输出直方图仍留有空档。",
+          "The ridge contrast grows, yet the output histogram retains gaps."
+        ],
+        "speech": [
+          "现在看看山脊和附近的小纹理，两者的对比一起提高。直方图上的空档也保留着，有限个输入灰度无法填满每个输出格。",
+          "The ridges stand out, and so does the small texture beside them. Gaps remain in the histogram because a finite set of input codes cannot fill every output bin."
+        ],
+        "from": 55,
+        "to": 100
+      }
+    ]
+  },
+  {
+    "slug": "otsu-threshold",
+    "title": ["大津阈值", "Otsu thresholding"],
+    "question": [
+      "哪里切一刀，暗背景和亮珠子的灰度最容易分开？",
+      "Where should one threshold separate bright beads from their background?"
+    ],
+    "summary": [
+      "移动阈值切分图像，在同一灰度轴上比较两组像素的比例与均值差。",
+      "Split the same image at competing thresholds and compare class sizes and mean intensities."
+    ],
+    "control": ["灰度阈值", "Gray threshold"],
+    "min": 0,
+    "max": 255,
+    "step": 1,
+    "initial": 109,
+    "age": 12,
+    "aliases": [
+      ["自动分割", "类间方差", "二值化"],
+      ["Otsu", "between-class variance", "binarization"]
+    ],
+    "related": ["histogram-equalization", "pixel-connectivity"],
+    "sources": [
+      {
+        "title": "OpenCV · Otsu binarization",
+        "url": "https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "阈值两侧分别计算平均灰度。两组都占一定比例、均值又相距较远时，类间方差就高。扫描全部候选值，得到一个全图阈值。",
+        "Compute the mean gray code on each side. Between-class variance rewards a substantial share in both classes and a large distance between their means. Scanning every candidate gives a global threshold."
+      ],
+      "try": [
+        "把阈值移到零与二百五十五。两组中的一组变空，分离分数归零，然后回到分数最高的区间。",
+        "Move to zero and then to 255. One class empties and the separation score drops to zero. Now return to the range of maximum scores."
+      ],
+      "deeper": [
+        "示例为合成灰度珠子，分数为两组概率乘以均值差的平方。多个阈值并列最好时标记最小值。",
+        "The specimen is synthetic. The score multiplies both class probabilities by their squared mean difference. The marker picks the first maximizing threshold if tied."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["只看一次切分", "Make a cut"],
+        "caption": [
+          "阈值以下归入暗类，其余像素归入亮类。",
+          "A single threshold assigns every pixel to a dark or light class."
+        ],
+        "speech": [
+          "看亮色区域，起初几乎整幅图都被当成珠子。提高阈值，一些较暗的背景终于退出。我们的目标是选出有意义的一刀。",
+          "Nearly everything starts in the bright class. Raise the cut and darker background pixels begin to drop out. How can the data itself rank those cuts?"
+        ],
+        "from": 0,
+        "to": 65
+      },
+      {
+        "title": ["给每一刀打分", "Score the split"],
+        "caption": [
+          "两组人数和均值间隔共同决定分离分数。",
+          "Class proportions and the distance between means determine the score."
+        ],
+        "speech": [
+          "跟住移动的标线。把灰度分成两组以后，既要看均值相距多远，也要看各有多少像素。不能仅因一个孤立亮点很远就把它挑成一类。",
+          "Follow the moving marker. A large difference in group means matters, but so does the share of pixels on each side. One distant bright speck gets very little weight."
+        ],
+        "from": 65,
+        "to": 120
+      },
+      {
+        "title": ["穿过最高的平台", "Cross the best plateau"],
+        "caption": [
+          "超过合适范围后，亮珠本身也开始被切掉。",
+          "Past the good range, pieces of bright beads disappear."
+        ],
+        "speech": [
+          "观察分数最高的标记，再把阈值继续升高。珠子开始缺一块，分数也下滑。两峰之间若没有像素，移动几格其实给出完全同一幅掩膜。",
+          "Find the best-score marker and continue raising the cut. The beads start losing pieces. An empty interval between histogram peaks can give several thresholds exactly the same mask."
+        ],
+        "from": 120,
+        "to": 215
+      }
+    ]
+  },
+  {
+    "slug": "pixel-connectivity",
+    "title": ["像素连通性", "Pixel connectivity"],
+    "question": [
+      "只在角上碰一下，两个色块算不算同一个？",
+      "Do two patches touching at a corner count as one?"
+    ],
+    "summary": [
+      "保留完全相同的前景像素，改用四邻域或八邻域，沿可达路径给各连通区域着色。",
+      "Keep the foreground pixels fixed and recolor the regions reachable under four- and eight-neighbor rules."
+    ],
+    "control": ["允许角相邻（0 / 1）", "Allow diagonals (0 / 1)"],
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "initial": 0,
+    "age": 10,
+    "aliases": [
+      ["四邻域", "八邻域", "连通分量"],
+      ["connected components", "4-neighbor", "8-neighbor"]
+    ],
+    "related": ["union-find", "otsu-threshold"],
+    "sources": [
+      {
+        "title": "scikit-image · Measure and label connected regions",
+        "url": "https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.label"
+      }
+    ],
+    "article": {
+      "understand": [
+        "给一个前景像素着色，再反复沿合法邻接边向外走。最终得到的整片可达区域共用一个编号。",
+        "Color a foreground pixel and repeatedly visit its allowed neighbors. Every reachable foreground pixel belongs to that component."
+      ],
+      "try": [
+        "比较方块相碰的角和另一块孤岛。允许对角移动后，孤岛仍然分开，接触角的那一串却连了起来。",
+        "Compare the corner contacts with the distant island. Diagonal moves link the touching chain, but they still cannot jump across the gap."
+      ],
+      "deeper": [
+        "在二维二值网格上进行广度优先标号。颜色表示组件编号，编号顺序取决于首个像素的扫描顺序。",
+        "A breadth-first search labels a binary grid. Colors indicate component IDs; the assigned numbers reflect scan order."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["从一格出发", "Start at one pixel"],
+        "caption": [
+          "四邻域只允许跨过共同的边。",
+          "Four-neighbor steps always cross a shared edge."
+        ],
+        "speech": [
+          "看相碰的两个角，中间没有一条共用边。只准上下左右走，便无法从一块走到另一块，所以它们有不同的颜色。",
+          "Inspect a corner contact. The two pixels share no edge. A walk restricted to up, down, left and right cannot cross, so the patches get different colors."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["给角加一条路", "Open diagonal paths"],
+        "caption": [
+          "八邻域加入斜向一步，角接触的色块合并。",
+          "Eight-neighbor steps merge the corner-touching patches."
+        ],
+        "speech": [
+          "现在准许斜着走一步。第一处角接触打开了，沿着中间色块还能到达下一块。原来不同颜色的一串，已经能从同一个起点走遍。",
+          "Allow a diagonal move. The first corner opens a route into the middle patch and then to the next one. One seed can now reach the whole chain."
+        ],
+        "from": 0,
+        "to": 1
+      },
+      {
+        "title": ["再数孤岛", "Count the islands again"],
+        "caption": [
+          "切换规则能改变区域数，前景像素总数恒定。",
+          "Changing adjacency changes the count while preserving every foreground pixel."
+        ],
+        "speech": [
+          "留意远处那块孤岛。无论采用哪种规则，它和其他色块之间都有空白。再切换一次，改变的是允许的路径，前景面积一直相同。",
+          "Watch the isolated island through the switch. An empty gap blocks both rules. The palette reorganizes as the allowable paths change, while the foreground area stays fixed."
+        ],
+        "from": 1,
+        "to": 0
+      }
+    ]
+  },
+  {
+    "slug": "ordered-dithering",
+    "title": ["有序抖动", "Ordered dithering"],
+    "question": [
+      "只有黑白两种墨点，怎样画出半灰？",
+      "How can black and white dots describe a middle gray?"
+    ],
+    "summary": [
+      "跟踪一个四乘四阈值块，看亮度怎样变成有固定次序的点覆盖率。",
+      "Follow one four-by-four threshold tile as a continuous tone becomes a patterned area fraction."
+    ],
+    "control": ["目标亮度（%）", "Target lightness (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 50,
+    "age": 10,
+    "aliases": [
+      ["网点", "拜耳矩阵", "半色调"],
+      ["Bayer matrix", "halftone", "ordered dithering"]
+    ],
+    "related": ["jpeg", "pcm-quantization"],
+    "sources": [
+      {
+        "title": "ImageMagick · Ordered dither",
+        "url": "https://usage.imagemagick.org/quantize/#ordered-dither"
+      }
+    ],
+    "article": {
+      "understand": [
+        "每个格子有不同的点亮门槛。同一种灰落在全部格子上时，低门槛先亮。看得足够远，空间平均亮度接近目标。",
+        "Each position has a threshold. Applying one gray value to the whole tile switches low thresholds first. At a distance, the spatial average approximates the requested tone."
+      ],
+      "try": [
+        "停在 50%，数一下四乘四块。再改为 51%，看看是否真会立刻多亮一格。",
+        "Stop at 50 percent and count a four-by-four tile. Move to 51 percent. Does another dot turn on immediately?"
+      ],
+      "deeper": [
+        "使用居中的 4×4 Bayer 阈值，均匀色块仅有十七种覆盖率。示例假定黑白像素面积与发光效率相同。",
+        "A centered four-by-four Bayer matrix gives seventeen possible area fractions on a uniform field. Black and white pixels have equal area in this idealized display."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["打开最低门槛", "Switch the lowest ranks"],
+        "caption": [
+          "同一灰度同时遇到十六个不同的门槛。",
+          "One gray level meets sixteen different thresholds."
+        ],
+        "speech": [
+          "观察放大的方块。所有位置收到同一个灰度请求，但开关门槛彼此不同，最先亮起的点因此分散在整块区域。",
+          "Inspect the enlarged tile. Every site gets the same requested gray, but each has its own switch point. The first lights appear at separate positions."
+        ],
+        "from": 0,
+        "to": 25
+      },
+      {
+        "title": ["数亮格", "Count the bright sites"],
+        "caption": [
+          "半灰时每个基本块有八格亮、八格暗。",
+          "At half gray, each tile has eight light and eight dark sites."
+        ],
+        "speech": [
+          "在一半亮度暂停，数一组十六格。把许多同样的格块铺开，眼睛会混合这些黑白点，于是整片区域像一块灰色。",
+          "Pause halfway and count a set of sixteen. Repeated across a larger area, the small black and white marks blend visually into gray."
+        ],
+        "from": 25,
+        "to": 50
+      },
+      {
+        "title": ["走完门槛表", "Exhaust the threshold table"],
+        "caption": [
+          "每跨过一个门槛，覆盖率就增加十六分之一。",
+          "Each threshold crossing raises the bright fraction by one sixteenth."
+        ],
+        "speech": [
+          "慢慢提高请求值，观察一段时间内图案不动，接着一批同位置的点同时点亮。有限的门槛表把连续亮度变成离散的覆盖率。",
+          "Increase the request slowly. The pattern holds, then the same position lights in every tile. A finite threshold table turns continuous brightness into discrete area fractions."
+        ],
+        "from": 50,
+        "to": 100
+      }
+    ]
+  },
+  {
+    "slug": "alpha-compositing",
+    "title": ["透明图层叠合", "Alpha compositing"],
+    "question": [
+      "叠上两张透明色片，谁在上面为什么要紧？",
+      "Why does the order of two translucent layers matter?"
+    ],
+    "summary": [
+      "比较交换顺序的两层彩色图形，在重叠处追踪前景、后层和底色各自的贡献。",
+      "Swap two colored layers and track the contributions of the front, back and paper in their overlap."
+    ],
+    "control": ["暖色层不透明度（%）", "Warm layer opacity (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 65,
+    "age": 10,
+    "aliases": [
+      ["透明度", "图层顺序", "阿尔法"],
+      ["alpha", "source over", "layer order"]
+    ],
+    "related": ["color-mixing", "linear-light-blending"],
+    "sources": [
+      {
+        "title": "W3C · Simple alpha compositing",
+        "url": "https://www.w3.org/TR/compositing-1/#simplealphacompositing"
+      }
+    ],
+    "article": {
+      "understand": [
+        "在不透明背景上，前景按自己的 alpha 占一份，底下已经合成的颜色占剩下的一份。交换顺序，就改变了谁先取得未经衰减的份额。",
+        "Over an opaque background, the foreground contributes its alpha share and the existing composite supplies the rest. Swapping layers changes which one gets its full share first."
+      ],
+      "try": [
+        "先把暖色层调成全透明，比较两幅重叠区，再把它推到完全不透明。观察青色层放在最前面时留下的青色。",
+        "Compare the overlaps with the warm layer transparent and then opaque. Track the teal that remains when its layer is on top."
+      ],
+      "deeper": [
+        "这里按同一 RGB 数值空间逐通道计算 source-over，青色不透明度固定为 65%。图形表达图形学合成，不模拟颜料或玻璃的光谱吸收。",
+        "Source-over is evaluated channel by channel in a single RGB working space; teal opacity is fixed at 65 percent. This graphics model omits physical spectral filtering."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["透明的上层", "An invisible layer"],
+        "caption": [
+          "暖色层全透明时，两种叠放顺序给出同一颜色。",
+          "With the warm layer transparent, either order gives the same color."
+        ],
+        "speech": [
+          "两幅图形的位置相同，唯一的区别是图层顺序。现在暖色层全透明，底下那一层也就没有被它遮去任何份额。",
+          "The shapes occupy identical positions. Only their stacking order differs. For now the warm layer is transparent and takes no share away from anything underneath."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["留给后层的份额", "What the back receives"],
+        "caption": [
+          "重叠区先给前层分配颜色，再透出部分后层。",
+          "The overlap gives the front color first claim on the mixture."
+        ],
+        "speech": [
+          "让暖色慢慢出现，盯住两块重叠区。暖色在上时，它直接贡献自己的颜色；青色在上时，暖色必须先穿过青色层留下的那一份。",
+          "Bring up the warm layer and compare the overlaps. In front it contributes directly. Behind teal, its contribution is multiplied by the fraction that teal leaves visible."
+        ],
+        "from": 0,
+        "to": 65
+      },
+      {
+        "title": ["最前面的决定权", "Let the front decide"],
+        "caption": [
+          "不透明暖层在最前时，重叠区只剩暖色。",
+          "An opaque warm foreground takes the entire overlap."
+        ],
+        "speech": [
+          "现在把暖色调到完全不透明。暖色在前的重叠区全由它决定。交换次序，半透明的青色仍能盖上一层，这就解释了两幅颜色的差异。",
+          "Make the warm layer opaque. In front, it completely determines the overlap. Reverse the order and translucent teal still covers it, leaving the two results visibly different."
+        ],
+        "from": 65,
+        "to": 100
+      }
+    ]
+  },
+  {
+    "slug": "linear-light-blending",
+    "title": ["在线性光中混合", "Mixing in linear light"],
+    "question": [
+      "黑与白各取一半，屏幕应该写入 128 还是 188？",
+      "For half the light between black and white, should a screen receive 128 or 188?"
+    ],
+    "summary": [
+      "同一黑白渐变分别在 sRGB 编码值与线性光强中插值，比较灰色中点。",
+      "Interpolate black and white in encoded sRGB and in linear light, then compare the middle swatches."
+    ],
+    "control": ["白光份额（%）", "Fraction of white (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 50,
+    "age": 12,
+    "aliases": [
+      ["伽马", "线性 RGB", "灰阶"],
+      ["gamma", "sRGB", "linear light"]
+    ],
+    "related": ["color-mixing", "alpha-compositing"],
+    "sources": [
+      {
+        "title": "W3C · The predefined sRGB spaces",
+        "url": "https://www.w3.org/TR/css-color-4/#predefined-sRGB"
+      }
+    ],
+    "article": {
+      "understand": [
+        "sRGB 编码与光强之间有分段非线性关系。若目标是混合光强，先在线性坐标加权，再把结果编码给屏幕。",
+        "sRGB code values and light intensities are related by a piecewise nonlinear curve. To mix light, interpolate linear intensities and then encode the result."
+      ],
+      "try": [
+        "停在 50%，比较编码中点与光强中点。再到任一端点，两种办法都回到同一个黑或白。",
+        "Compare the midpoints at 50 percent. At either endpoint the two methods return exactly the same black or white."
+      ],
+      "deeper": [
+        "使用标准 sRGB 分段函数，数值按 8 位四舍五入。假设颜色管理正常且忽略环境光，屏幕实际亮度还受设备影响。",
+        "The standard sRGB transfer curve is rounded to 8-bit codes for display. The comparison assumes correct color management and ignores ambient light."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["沿两条灰阶走", "Follow two gray ramps"],
+        "caption": [
+          "按编码等分与按光强等分，得到两条不同灰阶。",
+          "Equal code steps and equal light steps produce different ramps."
+        ],
+        "speech": [
+          "沿两条灰阶从黑色出发。我们用相同的位置取样，只改变在哪个坐标里分配份额。靠近黑端，差异很快就能看见。",
+          "Start at black on both ramps. The pointer samples the same position. Only the coordinate in which we divide the interval changes, and the swatches soon look different."
+        ],
+        "from": 0,
+        "to": 30
+      },
+      {
+        "title": ["量一半的光", "Measure half the light"],
+        "caption": [
+          "线性光强一半编码约为 188，编码中点则为 128。",
+          "Half the linear light encodes near 188; the code midpoint is 128."
+        ],
+        "speech": [
+          "在中点停住。给八位编码取一半得到一百二十八左右，对应的线性光强只有约百分之二十一。真正一半光强需要更高的编码。",
+          "Pause halfway. The midpoint of the eight-bit codes is about 128. It represents only about twenty-one percent of the linear intensity, so half the light needs a higher code."
+        ],
+        "from": 30,
+        "to": 50
+      },
+      {
+        "title": ["端点重新重合", "The endpoints meet"],
+        "caption": ["到达纯白时，两种混合又一致。", "Both methods meet again at pure white."],
+        "speech": [
+          "继续走向白端。两种方法都必须还原原来的端点，所以差距逐渐消失。变化发生在中间灰度，这就是渐变和半透明边缘会显出差别的地方。",
+          "Move on toward white. Both paths must reproduce the original endpoint, so the gap closes. Intermediate tones are where gradients and partially transparent edges reveal the difference."
+        ],
+        "from": 50,
+        "to": 100
+      }
+    ]
+  },
+  {
+    "slug": "bilinear-resampling",
+    "title": ["双线性重采样", "Bilinear resampling"],
+    "question": [
+      "放大图像时，夹在四个像素中间的颜色从哪来？",
+      "Where does the color between four image samples come from?"
+    ],
+    "summary": [
+      "让采样点沿对角线穿过四个已知亮度，观察四个权重如何重分配。",
+      "Move a sampling point diagonally through four texels and watch the four interpolation weights redistribute."
+    ],
+    "control": ["对角行程（%）", "Diagonal position (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 50,
+    "age": 10,
+    "aliases": [
+      ["像素放大", "纹理采样", "插值"],
+      ["texture filtering", "texel", "interpolation"]
+    ],
+    "related": ["jpeg", "linear-light-blending"],
+    "sources": [
+      {
+        "title": "Physically Based Rendering · Image texture",
+        "url": "https://pbr-book.org/3ed-2018/Texture/Image_Texture"
+      }
+    ],
+    "article": {
+      "understand": [
+        "先在上下两条边分别做水平插值，再把两个结果作垂直插值。四个角的总权重始终是一，因此恒定亮度输入会原样保留。",
+        "Interpolate horizontally across each pair, then vertically between those results. The four weights sum to one, so any constant input is preserved."
+      ],
+      "try": [
+        "在格子中心暂停，读出四个相等权重。移动到角上，观察其他三格的权重都归零。",
+        "Pause at the center to find four equal weights. At a corner, three contributions vanish completely."
+      ],
+      "deeper": [
+        "演示直接插值标量亮度并沿对角线移动。它估计已有样本之间的数值，并不推断超出网格的新空间细节。",
+        "The sample follows the cell diagonal through scalar intensities. Interpolation estimates values between known samples without discovering new spatial detail."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["从像素中心离开", "Leave a known sample"],
+        "caption": [
+          "在一个角上，输出精确等于该角像素值。",
+          "At a corner, the sample exactly reproduces its texel."
+        ],
+        "speech": [
+          "四个圆点是已知亮度。先从一个圆点出发，这一格取得全部权重。稍微向内移动，邻居的亮度便开始参与。",
+          "The four corner dots hold the known samples. Start on one of them and that corner carries the entire weight. Move inward just a little and the neighbors begin to contribute."
+        ],
+        "from": 0,
+        "to": 18
+      },
+      {
+        "title": ["先横后纵", "Across, then between"],
+        "caption": [
+          "采样点到中心时，四个像素各占四分之一。",
+          "The four texels each supply one quarter at the center."
+        ],
+        "speech": [
+          "在上下两条边分别选取相同的横向位置，再在它们之间取纵向位置。中心刚好要两次各取一半，所以每个角最后各占四分之一。",
+          "Use the same horizontal fraction on the top and bottom edges. Interpolate between those two answers. At the cell center each operation is a halfway mix, leaving a quarter per corner."
+        ],
+        "from": 18,
+        "to": 50
+      },
+      {
+        "title": ["靠近另一个角", "Approach the far sample"],
+        "caption": [
+          "邻近角的权重上升，输出连续趋近它的亮度。",
+          "The approaching corner gains weight continuously."
+        ],
+        "speech": [
+          "追踪亮度样本走向终点。最远角的份额越来越小，到达对角顶点时，输出再次是一个真实记录的样本。在两个已知点之间，我们只做了平滑估计。",
+          "Follow the sample to its destination. The farthest corner loses influence until the output again equals a recorded value. Between those known points the method supplied a smooth estimate."
+        ],
+        "from": 50,
+        "to": 100
+      }
+    ]
+  },
+  {
+    "slug": "sobel-edges",
+    "title": ["Sobel 梯度方向", "Sobel gradient direction"],
+    "question": [
+      "同一条边旋转以后，横向和纵向检测器各看到了什么？",
+      "What do the two Sobel detectors see as one edge rotates?"
+    ],
+    "summary": [
+      "旋转亮暗交界，比较水平梯度、垂直梯度和二者合成的边缘幅值。",
+      "Rotate one intensity boundary and compare its horizontal derivative, vertical derivative and combined strength."
+    ],
+    "control": ["法线角度（°）", "Normal angle (°)"],
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "initial": 45,
+    "age": 12,
+    "aliases": [
+      ["边缘检测", "梯度", "索贝尔"],
+      ["Sobel", "edge detection", "image gradient"]
+    ],
+    "related": ["convolution", "unsharp-masking"],
+    "sources": [
+      {
+        "title": "SciPy · Sobel gradients",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.sobel.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "横向梯度测左右的亮度差，纵向梯度测上下的亮度差。梯度指向增亮最快的方向，也就是边缘的法线方向。",
+        "The horizontal derivative measures left-to-right intensity change; the vertical derivative measures top-to-bottom change. Their vector points along the direction of steepest brightening, normal to the boundary."
+      ],
+      "try": [
+        "把法线设为零度、四十五度和九十度。在三幅响应图中比较哪些位置变亮，哪一个分量趋于零。",
+        "Compare zero, forty-five and ninety degrees. Track the bright pixels in each response map and find the vanishing component."
+      ],
+      "deeper": [
+        "两个 3×3 Sobel 核作用于同一离散亮度场，第三图取两分量平方和的平方根。像素采样使旋转响应略有变化。",
+        "Two three-by-three Sobel kernels act on the same sampled field. The third map uses their Euclidean magnitude; discrete sampling introduces some angular variation."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["一条竖边", "A vertical boundary"],
+        "caption": [
+          "竖边左右亮度不同，只有横向分量响应。",
+          "Across a vertical edge only the horizontal derivative responds."
+        ],
+        "speech": [
+          "注意亮暗交界是一条竖线。上下移动，亮度不变；从左往右跨过去，亮度突变。因此亮起的是测横向差异的那一幅。",
+          "The boundary runs vertically. Step up and down and intensity stays constant. Step across it and intensity jumps, so the horizontal-derivative map lights up."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["同时跨过两轴", "Change along both axes"],
+        "caption": [
+          "斜边在横、纵两个方向都留下梯度。",
+          "A slanted boundary registers in both derivative maps."
+        ],
+        "speech": [
+          "现在让边缘转过一个角度。水平走会跨过边，竖直走也会跨过边。看原本安静的分量怎样获得一条亮带。",
+          "Tilt the edge. Horizontal steps can cross it and vertical steps can cross it too. The previously quiet derivative now develops its own bright stripe."
+        ],
+        "from": 0,
+        "to": 45
+      },
+      {
+        "title": ["合成边缘强度", "Combine the components"],
+        "caption": [
+          "边转成水平后，主响应从横向转到纵向。",
+          "At a horizontal edge the response has moved to the vertical derivative."
+        ],
+        "speech": [
+          "最后把两种响应当成一个向量的两个分量。各分量会随方向交接，合成幅值仍能标出边缘。离散格点会让不同角度的强度略有起伏。",
+          "Treat the derivatives as components of one vector. Their roles exchange as the edge turns, while the combined magnitude still locates the boundary, with small variations from the pixel grid."
+        ],
+        "from": 45,
+        "to": 90
+      }
+    ]
+  },
+  {
+    "slug": "unsharp-masking",
+    "title": ["反锐化掩模", "Unsharp masking"],
+    "question": [
+      "为什么从图像里减去一层模糊，反而能让边缘更清楚？",
+      "Why does subtracting a blur make an edge look sharper?"
+    ],
+    "summary": [
+      "在一条柔和亮度边界上提取原图与模糊图的差，再把这条局部差异加回去。",
+      "Subtract a smoothed edge profile, then add the residual back to inspect local contrast and halos."
+    ],
+    "control": ["细节增益", "Detail gain"],
+    "min": 0,
+    "max": 4,
+    "step": 0.05,
+    "initial": 1.5,
+    "age": 12,
+    "aliases": [
+      ["锐化", "光晕", "高频细节"],
+      ["sharpening", "halo", "high boost"]
+    ],
+    "related": ["convolution", "sobel-edges"],
+    "sources": [
+      {
+        "title": "scikit-image · Unsharp masking",
+        "url": "https://scikit-image.org/docs/stable/auto_examples/filters/plot_unsharp_mask.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "模糊值来自邻域平均。平坦处原值等于平均值，差值接近零；边缘暗侧通常低于平均，亮侧通常高于平均。把差值加回即可提高局部对比。",
+        "A local average matches a flat patch. At a transition the dark side typically falls below its average and the light side rises above. Adding that signed difference increases local contrast."
+      ],
+      "try": [
+        "把增益推向上限，找亮侧的过冲和暗侧的欠冲；再回到零，比较静止边界的位置。",
+        "Raise the gain to expose an overshoot and an undershoot. Return to zero and compare the stationary boundary location."
+      ],
+      "deeper": [
+        "使用有限的对称平滑核，在一维灰度剖面上按原值加增益乘差值。增强局部反差不能恢复已丢失的空间频率。",
+        "A finite symmetric smoother supplies the blur. The one-dimensional output adds a scaled residual to the input. Contrast enhancement cannot recover missing spatial frequencies."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["对齐两条边", "Align two profiles"],
+        "caption": [
+          "原始和模糊剖面在平坦区域重合。",
+          "The original and blurred profiles coincide on flat patches."
+        ],
+        "speech": [
+          "跟着亮度从暗处爬向亮处。模糊轮廓提早开始上升，又较晚到达平台。离开边缘，两条曲线则紧紧重合。",
+          "Follow intensity from shadow to light. The blur starts rising earlier and reaches the plateau later. Away from the edge the two profiles coincide."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["把差值加回", "Add the residual"],
+        "caption": [
+          "暗侧向下、亮侧向上，边界对比增强。",
+          "Dark-side samples dip and light-side samples rise."
+        ],
+        "speech": [
+          "取原图减模糊图。在边缘一侧得到负数，在另一侧得到正数。把差值加回原图，平坦处保持原样，边缘两侧的反差拉开。",
+          "Subtract the blur from the source. One side gives negative residuals and the other positive ones. Add them back and the flat areas hold still while edge contrast increases."
+        ],
+        "from": 0,
+        "to": 1.2
+      },
+      {
+        "title": ["过强的光晕", "Overdo the boost"],
+        "caption": [
+          "高增益把边缘两侧推到原有平台以外。",
+          "Excess gain pushes both sides past their original plateaus."
+        ],
+        "speech": [
+          "继续放大同一份差值。现在边缘旁冒出了原图没有的亮线和暗线。它们是过冲形成的光晕，不能当成被找回的真实纹理。",
+          "Amplify the same residual further. New bright and dark rims appear alongside the boundary. These halos come from overshoot and cannot be read as recovered texture."
+        ],
+        "from": 1.2,
+        "to": 4
+      }
+    ]
+  },
+  {
+    "slug": "pcm-quantization",
+    "title": ["PCM 幅度量化", "PCM amplitude quantization"],
+    "question": [
+      "采样时刻没变，为什么多几位就能把波形写得更准？",
+      "How do more bits improve amplitude accuracy without changing sample times?"
+    ],
+    "summary": [
+      "用相同的采样点逼近一段正弦波，改变每个样本的位数，逐点比较量化误差。",
+      "Quantize the same sine samples at several bit depths and inspect the signed error at each fixed instant."
+    ],
+    "control": ["量化位数（bit）", "Bit depth"],
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "initial": 3,
+    "age": 12,
+    "aliases": [
+      ["位深", "数字音频", "量化误差"],
+      ["PCM", "bit depth", "quantization error"]
+    ],
+    "related": ["sampling-aliasing", "ordered-dithering"],
+    "sources": [
+      {
+        "title": "Analog Devices · Quantization noise",
+        "url": "https://www.analog.com/media/en/training-seminars/design-handbooks/HS-Systems-Part-1-for-PrintA.pdf"
+      }
+    ],
+    "article": {
+      "understand": [
+        "位数决定可编码的幅度级数。这里把级数等距排在两个端点之间，各样本取最近一级。因此未过载时误差不超过半个级距。",
+        "Bit depth sets the number of amplitude codes. In this endpoint-inclusive quantizer, codes divide the range evenly and each sample rounds to its nearest level, bounding error by half a step."
+      ],
+      "try": [
+        "用两位数出四个幅度级，再切换到三位。比较橙色样本与原波之间的竖线，采样时刻始终相同。",
+        "Count four levels at two bits and switch to three bits. Watch the vertical errors at the same sample times."
+      ],
+      "deeper": [
+        "采用理想均匀、含端点的量化，固定 49 个时刻；不模拟重建滤波、抖动或具体 PCM 整数字码。",
+        "This ideal uniform endpoint-inclusive quantizer uses 49 fixed sample instants. Reconstruction filtering, dither and specific PCM integer encodings are omitted."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["四个幅度档", "Four possible amplitudes"],
+        "caption": [
+          "两位只能表示四个幅度，采样值落在最近一级。",
+          "Two bits offer four levels; each sample rounds to the nearest."
+        ],
+        "speech": [
+          "盯住一个橙点，它必须落到四条水平线上之一。原来的平滑曲线只供比较，两者之间的小竖线量出这一次舍入的偏差。",
+          "Choose an amber dot. It must lie on one of four levels. The smooth reference shows the intended value, and the short vertical segment measures that rounding error."
+        ],
+        "from": 2,
+        "to": 2
+      },
+      {
+        "title": ["原地增加精度", "More precision at the same times"],
+        "caption": [
+          "增加位数只加密幅度格，采样时刻仍固定。",
+          "More bits refine the amplitude grid at identical sample times."
+        ],
+        "speech": [
+          "看各个点的横向位置，它们没有移动。可用高度增加以后，每个点可以选更接近的值。变小的是最大可能幅度误差。",
+          "The sample positions never move sideways. More allowed heights give each sample a nearer candidate and reduce the maximum possible amplitude error."
+        ],
+        "from": 2,
+        "to": 4
+      },
+      {
+        "title": ["读误差的界限", "Bound the error"],
+        "caption": [
+          "八位提供 256 级，未过载时误差不超过半级距。",
+          "Eight bits offer 256 levels and at most half a step of in-range error."
+        ],
+        "speech": [
+          "把位数推到八位，竖线已经很难看见。误差并没有保证全为零，但它被更窄的级距夹住了。若输入超出量程，则另当别论。",
+          "At eight bits the vertical errors nearly disappear. They need not all vanish, but a narrower step bounds them. Inputs beyond the allowed range would be a different case."
+        ],
+        "from": 4,
+        "to": 8
+      }
+    ]
+  },
+  {
+    "slug": "dynamic-compression",
+    "title": ["音频压缩比", "Audio compression ratio"],
+    "question": [
+      "录音超过门槛后又大了十二分贝，输出为什么只大三分贝？",
+      "How can twelve extra decibels in become only three out?"
+    ],
+    "summary": [
+      "观察硬拐点压缩器如何按比例缩小门槛以上的分贝变化，同时保留较弱电平。",
+      "Follow a hard-knee compressor that scales decibel changes above threshold and passes lower levels unchanged."
+    ],
+    "control": ["压缩比（比 1）", "Compression ratio (:1)"],
+    "min": 1,
+    "max": 10,
+    "step": 0.1,
+    "initial": 4,
+    "age": 12,
+    "aliases": [
+      ["动态范围", "压缩器", "拐点"],
+      ["dynamic range", "hard knee", "compressor"]
+    ],
+    "related": ["sound-measurement-lab", "pcm-quantization"],
+    "sources": [
+      {
+        "title": "MDN · DynamicsCompressorNode ratio",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/ratio"
+      }
+    ],
+    "article": {
+      "understand": [
+        "超过固定门槛的分贝数除以压缩比，再加回门槛值。例如在负十八分贝门槛上方十二分贝，四比一压缩后只高出门槛三分贝。",
+        "Divide the decibels above threshold by the ratio and add the threshold back. Twelve decibels above a minus eighteen decibel threshold becomes three decibels above it at four to one."
+      ],
+      "try": [
+        "在一比一和四比一之间来回切换。低于门槛的点贴在同一条对角线上，较强输入的标记则向下移。",
+        "Switch between one to one and four to one. Quiet inputs remain on the diagonal, while the marked strong input moves down."
+      ],
+      "deeper": [
+        "此处只画静态电平传递特性，使用 dBFS 标度。没有起动、释放、软拐点或补偿增益。",
+        "This static transfer characteristic uses dBFS. It omits attack, release, soft knee and makeup gain."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["对角线是原样通过", "The unity diagonal"],
+        "caption": [
+          "一比一时，输入输出分贝数相同。",
+          "At one to one, output level equals input level."
+        ],
+        "speech": [
+          "选中那段峰值较强的声音。沿横轴找到输入，向上读出输出。一比一的直线让两者相等，弱声和强声都一样。",
+          "Start with the marked strong input. Read its level across and up. On the unity diagonal the output matches the input for loud and quiet sounds alike."
+        ],
+        "from": 1,
+        "to": 1
+      },
+      {
+        "title": ["只压门槛以上", "Bend above threshold"],
+        "caption": [
+          "四比一只把超过门槛的 12 分贝压成 3 分贝。",
+          "At four to one, the 12 dB excess becomes 3 dB."
+        ],
+        "speech": [
+          "先找到门槛，再看强音超出它多少。四比一作用在这段超出的分贝差上。门槛以下那段直线完全没有弯下去。",
+          "Locate the threshold before measuring the strong input. Four to one divides only the excess decibels. The entire line below threshold keeps its original slope."
+        ],
+        "from": 1,
+        "to": 4
+      },
+      {
+        "title": ["接近水平的斜率", "A shallower slope"],
+        "caption": [
+          "压缩比升高，强音的输入变化只带来更小的输出变化。",
+          "Increasing ratio makes the loud section shallower."
+        ],
+        "speech": [
+          "再提高压缩比，曲线高端变得更平。输入继续提高，输出仍会升高，只是升得少。这个静态图没有表现真实压缩器追随声音所需的时间。",
+          "Raise the ratio further. High inputs can still raise the output, but more slowly. This static curve leaves out the time a real detector takes to follow a changing sound."
+        ],
+        "from": 4,
+        "to": 10
+      }
+    ]
+  },
+  {
+    "slug": "image-erosion",
+    "title": ["二值图像腐蚀", "Binary image erosion"],
+    "question": [
+      "为什么加大一个方形探针，细桥会先断？",
+      "Why does a growing square probe sever a narrow bridge first?"
+    ],
+    "summary": [
+      "让方形邻域在同一幅二值图中寻找能完整放下的位置，看细桥和宽块留下什么。",
+      "Keep only centers where a square neighborhood fits completely inside the foreground, and watch a narrow bridge break."
+    ],
+    "control": ["探针半径（像素）", "Probe radius (pixels)"],
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "initial": 1,
+    "age": 10,
+    "aliases": [
+      ["数学形态学", "结构元素", "二值掩膜"],
+      ["erosion", "morphology", "structuring element"]
+    ],
+    "related": ["pixel-connectivity", "median-denoising"],
+    "sources": [
+      {
+        "title": "OpenCV · Erosion",
+        "url": "https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html"
+      }
+    ],
+    "article": {
+      "understand": [
+        "一次腐蚀检查每个候选中心周围的整个结构元素。只要方形有一格越过前景边界，中心就不保留；内部有余量的宽块会留下核心。",
+        "At each candidate center, erosion checks every site in the structuring element. A single background site excludes that center; wide regions retain an interior core."
+      ],
+      "try": [
+        "把探针从三乘三增到五乘五。三格宽的桥原先还留一行中心，扩大后的探针已经没有任何位置能放下。",
+        "Grow the probe from three by three to five by five. The three-pixel bridge initially retains a center line. The larger probe cannot fit there anywhere."
+      ],
+      "deeper": [
+        "前景位于有限的二值网格，网格外视为背景。用实心轴对齐方形探针，其他形状或方向可得到不同边界。",
+        "The finite binary image uses background padding and a solid axis-aligned square footprint. Other footprint shapes and orientations produce different boundaries."
+      ]
+    },
+    "chapters": [
+      {
+        "title": ["从原轮廓开始", "Start with the silhouette"],
+        "caption": [
+          "单像素探针能放在每一个前景格上。",
+          "A one-pixel probe fits at every foreground site."
+        ],
+        "speech": [
+          "看两块实心图形和把它们连在一起的桥。探针只有一格时，原图的每个前景像素都能成为一个合格中心。",
+          "Find the two solid blocks and their connecting bridge. With a single-pixel probe, every point in the foreground is an acceptable center."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["留下能容纳整块的中心", "Keep just the valid centers"],
+        "caption": [
+          "三乘三探针使外边界退一格，细桥只剩中心线。",
+          "A three-by-three square peels one pixel off each edge."
+        ],
+        "speech": [
+          "把探针扩成三乘三。贴着背景的中心都会失败，只有附近九格全在前景才保留。那条三格宽的小桥，现在只留下中间一行。",
+          "Grow to a three-by-three square. Centers beside the background fail, since all nine sites must fit. The three-pixel bridge now retains just its middle row."
+        ],
+        "from": 0,
+        "to": 1
+      },
+      {
+        "title": ["细桥断开", "Sever the bridge"],
+        "caption": [
+          "更宽的探针塞不进桥身，两块内部仍有可用中心。",
+          "A wider probe cannot fit the bridge, while the blocks retain interior cores."
+        ],
+        "speech": [
+          "继续扩大正方形。细桥没有可以放下探针的中心了，两个大块内部却还有余量。原图的连接因此被改变。",
+          "Enlarge the square again. The bridge runs out of places to center it while the larger blocks still have room. The image loses a connection as a consequence of local fit."
+        ],
+        "from": 1,
+        "to": 3
+      }
+    ]
+  }
+]

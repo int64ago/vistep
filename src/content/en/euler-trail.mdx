@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Vertices incident to an edge must be connected. With two odd-degree vertices, an Euler trail starts at one and ends at the other. With all even degrees, it can be a closed circuit.
+
+<h2 id="try">Make a prediction</h2>
+
+Return to the first recorded vertex. Identify edges that have been explored but whose positions in the final trail are still undecided.
+
+<h2 id="deeper">Model assumptions</h2>
+
+The stack implements Hierholzer’s algorithm. An exhausted stack entry is popped and prepended to the result. Adjacent vertices in the result give the actual one-stroke order.

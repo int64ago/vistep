@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The horizontal derivative measures left-to-right intensity change; the vertical derivative measures top-to-bottom change. Their vector points along the direction of steepest brightening, normal to the boundary.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare zero, forty-five and ninety degrees. Track the bright pixels in each response map and find the vanishing component.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Two three-by-three Sobel kernels act on the same sampled field. The third map uses their Euclidean magnitude; discrete sampling introduces some angular variation.

@@ -1,0 +1,258 @@
+{
+  "birthday-collision": {
+    "label": [
+      "只进来 23 个人，同生日的机会就过半了吗？",
+      "Can a room of just 23 people tip the chance of a shared birthday past half?"
+    ],
+    "control": ["房间人数", "People in the room"],
+    "min": 1,
+    "max": 55,
+    "step": 1,
+    "initial": 23,
+    "stops": [
+      [1, 6],
+      [6, 23],
+      [23, 50]
+    ]
+  },
+  "coupon-collector": {
+    "label": [
+      "六种卡片里，为什么最后一张特别难等？",
+      "Why does the last missing design take so long?"
+    ],
+    "control": ["已经集齐的款数", "Distinct designs owned"],
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [0, 2],
+      [2, 5],
+      [5, 6]
+    ]
+  },
+  "monty-hall": {
+    "label": [
+      "空门打开后，换门为什么有优势？",
+      "Why does switching help after the empty doors open?"
+    ],
+    "control": ["门的数量", "Number of doors"],
+    "min": 3,
+    "max": 8,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [3, 3],
+      [3, 3],
+      [3, 8]
+    ]
+  },
+  "hat-derangements": {
+    "label": [
+      "帽子越多，人人都拿错的机会会消失吗？",
+      "Does an all-wrong hat return become rare as more people join?"
+    ],
+    "control": ["帽子顶数", "Number of hats"],
+    "min": 1,
+    "max": 7,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [1, 2],
+      [2, 4],
+      [4, 7]
+    ]
+  },
+  "dice-sums": {
+    "label": [
+      "两个骰子摇出 7，为什么比摇出 12 更容易？",
+      "Why is seven easier to roll than twelve?"
+    ],
+    "control": ["目标点数和", "Target sum"],
+    "min": 2,
+    "max": 12,
+    "step": 1,
+    "initial": 7,
+    "stops": [
+      [2, 3],
+      [3, 7],
+      [7, 12]
+    ]
+  },
+  "finite-urn": {
+    "label": [
+      "四次抽取中，有些命中数为什么根本不可能？",
+      "Why are some hit counts impossible in four draws?"
+    ],
+    "control": ["标记球数", "Marked balls"],
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [0, 1],
+      [1, 6],
+      [6, 12]
+    ]
+  },
+  "inspection-paradox": {
+    "label": [
+      "班次一长一短，随时到站的乘客通常撞上哪一段？",
+      "Which gap does a randomly arriving passenger usually encounter?"
+    ],
+    "control": ["较长间隔（分钟）", "Long gap (minutes)"],
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "initial": 12,
+    "stops": [
+      [4, 4],
+      [4, 12],
+      [12, 20]
+    ]
+  },
+  "absorbing-walk": {
+    "label": [
+      "每一步都公平，从哪里出发会决定先到哪一端吗？",
+      "Can a fair step favor one finish when you move the starting tile?"
+    ],
+    "control": ["起点格", "Starting tile"],
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 2,
+    "stops": [
+      [2, 2],
+      [2, 2],
+      [2, 8]
+    ]
+  },
+  "leading-digits": {
+    "label": [
+      "连续翻倍，首位数字为什么常常是 1？",
+      "Why does repeated doubling often produce a leading one?"
+    ],
+    "control": ["取前多少个幂", "Powers counted"],
+    "min": 1,
+    "max": 512,
+    "step": 1,
+    "initial": 128,
+    "stops": [
+      [1, 8],
+      [8, 64],
+      [64, 512]
+    ]
+  },
+  "simpson-reversal": {
+    "label": [
+      "每类零件上甲线都更好，合起来怎么会落后？",
+      "How can line A win in each grade but lose overall?"
+    ],
+    "control": ["甲线每十批中的难件批数", "Hard batches per ten on line A"],
+    "min": 1,
+    "max": 9,
+    "step": 1,
+    "initial": 8,
+    "stops": [
+      [5, 5],
+      [5, 8],
+      [8, 9]
+    ]
+  },
+  "mean-and-median": {
+    "label": [
+      "只移动一个点，为什么两种“中间”有时只动一个？",
+      "Why can moving one observation shift just one of two centers?"
+    ],
+    "control": ["可移动数据点", "Movable observation"],
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "initial": 6,
+    "stops": [
+      [4, 6],
+      [6, 20],
+      [20, 0]
+    ]
+  },
+  "residual-squares": {
+    "label": [
+      "让直线穿过点云中心，还能怎样选出最合适的斜率？",
+      "What picks the best slope among lines through the data center?"
+    ],
+    "control": ["直线斜率", "Line slope"],
+    "min": -1,
+    "max": 2,
+    "step": 0.05,
+    "initial": 1,
+    "stops": [
+      [-1, 0],
+      [0, 1],
+      [1, 2]
+    ]
+  },
+  "pearson-correlation": {
+    "label": [
+      "所有点都严格落在一条曲线上，相关系数也会是零吗？",
+      "Can points follow an exact curve and still have zero correlation?"
+    ],
+    "control": ["叠加的线性倾斜", "Added linear tilt"],
+    "min": -1,
+    "max": 1,
+    "step": 0.05,
+    "initial": 0,
+    "stops": [
+      [-1, 0],
+      [0, 0],
+      [0, 1]
+    ]
+  },
+  "lorenz-curve": {
+    "label": [
+      "同样五十份资源，怎样用一条线读出分配集中程度？",
+      "How can one curve show the concentration of the same fifty units?"
+    ],
+    "control": ["转给第五人的总量", "Total transferred to person five"],
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "initial": 20,
+    "stops": [
+      [0, 0],
+      [0, 20],
+      [20, 40]
+    ]
+  },
+  "empirical-cdf": {
+    "label": [
+      "阈值只移动一点，累计比例为什么会一下跳三格？",
+      "How can a tiny threshold change count three observations at once?"
+    ],
+    "control": ["阈值", "Threshold"],
+    "min": 0,
+    "max": 10,
+    "step": 0.1,
+    "initial": 4,
+    "stops": [
+      [0, 1.9],
+      [1.9, 2.1],
+      [2.1, 10]
+    ]
+  },
+  "bootstrap-means": {
+    "label": [
+      "原始数据只有六个，怎么观察平均数会波动多少？",
+      "With one sample of six, how can we explore variation in its mean?"
+    ],
+    "control": ["重抽次数", "Number of resamples"],
+    "min": 1,
+    "max": 128,
+    "step": 1,
+    "initial": 32,
+    "stops": [
+      [1, 1],
+      [1, 24],
+      [24, 128]
+    ]
+  }
+}

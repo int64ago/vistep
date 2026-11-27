@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Three ideal omniwheels have rolling directions 120 degrees apart. In pure translation each motor matches the chassis velocity projected onto its rolling direction. Passive rollers accommodate the transverse motion.
+
+<h2 id="try">Make a prediction</h2>
+
+Turn the travel direction perpendicular to the amber wheel's drive axis. Look for its zero reading, then continue until its signed speed reverses.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The chassis translates at unit speed with zero yaw. Motor surface speed is a signed cosine projection. Angular speed additionally requires division by wheel radius; slip and motor limits are omitted.

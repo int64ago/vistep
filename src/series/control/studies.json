@@ -1,0 +1,1362 @@
+[
+  {
+    "slug": "differential-drive-turn",
+    "title": ["差速小车如何转弯", "How a differential drive turns"],
+    "question": [
+      "不用转动轮架，小车怎么改变朝向？",
+      "How can a cart steer with two fixed wheel axles?"
+    ],
+    "summary": [
+      "追踪同一根轮轴的两端，看轮速差如何决定车身的转角。",
+      "Follow both ends of an axle to see what sets the chassis turning rate."
+    ],
+    "control": ["右轮线速度", "Right wheel speed"],
+    "unit": "m/s",
+    "min": -1,
+    "max": 1.8,
+    "step": 0.05,
+    "initial": 0.45,
+    "age": 10,
+    "aliases": [
+      ["差速底盘", "瞬时转动中心", "轮速"],
+      ["differential drive", "instantaneous center", "wheel speed"]
+    ],
+    "related": ["differential", "wheel-odometry-bias"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Nonholonomic Wheeled Mobile Robots",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["齐步前进", "Equal strides"],
+        "caption": [
+          "两轮走过相同距离，轮轴始终平行于起点。",
+          "Matching wheel travel keeps the axle parallel to its starting position."
+        ],
+        "speech": [
+          "先看轮轴两端。两只轮子每秒走过相同距离，起点和终点的轮轴一模一样地朝向同一侧。",
+          "Watch both wheel tracks. Equal distances leave the axle facing exactly the same way at the end of the run."
+        ],
+        "from": 1.0,
+        "to": 1.0
+      },
+      {
+        "title": ["一个轮子慢下来", "An inside wheel"],
+        "caption": [
+          "慢轮的弧线较短，两端围着同一圆心转过相同角度。",
+          "The shorter inside arc shares its turning angle with the outside arc."
+        ],
+        "speech": [
+          "右轮逐渐停下。两条轨迹的长度拉开差距，车身朝短弧的一侧偏转。停住的轮子恰好成了转弯的支点。",
+          "As the right wheel slows, its track shortens and the chassis turns into the shorter arc. A stationary wheel becomes the pivot."
+        ],
+        "from": 1.0,
+        "to": 0.0
+      },
+      {
+        "title": ["让两轮反向", "Opposing wheel speeds"],
+        "caption": [
+          "两轮等速反转时，轮轴中点停在原地。",
+          "Equal and opposite wheel speeds leave the axle midpoint still."
+        ],
+        "speech": [
+          "继续把右轮速度调到负一。两轮向相反方向走过等长弧线，看车头转动时轮轴中点还能移动多远。",
+          "Reverse the right wheel until both speeds have equal magnitude. The two arcs now balance around the axle midpoint, which stays put while the nose rotates."
+        ],
+        "from": 0.0,
+        "to": -1.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "两轮相距 0.8 米。左轮以每秒 1 米滚动，右轮的线速度可以改变。轴心的前进速度取两者平均，两轮速度之差除以轮距就是角速度。",
+        "The wheels are 0.8 m apart. The left wheel rolls at 1 m/s. Their mean speed carries the axle midpoint forward, while their speed difference divided by the track width gives the yaw rate."
+      ],
+      "try": [
+        "把右轮降到零，顺着两条轮迹寻找静止点。接着让右轮倒转，观察静止点怎样移动到两轮之间。",
+        "Stop the right wheel and look for the stationary contact. Reverse it and follow the turn center as it moves between the wheels."
+      ],
+      "deeper": [
+        "模型假设硬质平面和无侧滑滚动。两轮速度相等时角速度为零，直线是圆弧半径趋于无穷的极限。",
+        "The ground is flat and the wheels roll without sideways slip. Equal speeds make the yaw rate zero, the straight-line limit of a circular arc."
+      ]
+    }
+  },
+  {
+    "slug": "omniwheel-mobility",
+    "title": ["三只全向轮怎样合成横移", "How three omniwheels translate a chassis"],
+    "question": [
+      "轮架的朝向固定，底盘为何能侧移？",
+      "How can a chassis travel sideways with fixed wheel mounts?"
+    ],
+    "summary": [
+      "把同一条速度箭头投影到三个驱动方向，追踪一个轮速何时过零。",
+      "Project one travel vector onto three drive directions and watch a wheel speed cross zero."
+    ],
+    "control": ["平移方向", "Travel direction"],
+    "unit": "°",
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "initial": 30,
+    "age": 12,
+    "aliases": [
+      ["全向底盘", "全向轮", "轮速分解"],
+      ["omniwheel", "holonomic chassis", "wheel projection"]
+    ],
+    "related": ["differential-drive-turn", "force-resultant-lab"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Omnidirectional Wheeled Mobile Robots",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["给出平移方向", "Choose a heading"],
+        "caption": [
+          "三根短线标出轮子各自能驱动的方向。",
+          "The short bars mark three distinct drive axes."
+        ],
+        "speech": [
+          "先沿第一只轮子的方向平移。另两只轮子沿自己的驱动方向反转，侧向运动则交给轮缘上的自由滚子。",
+          "Start by translating along the first wheel's drive axis. The other two motors reverse on their own axes while passive rollers permit the remaining sideways motion."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["盯住同一只轮", "Follow one wheel"],
+        "caption": [
+          "速度箭头转到与第一驱动轴垂直时，这只轮的驱动速度为零。",
+          "The first drive speed vanishes at a right angle to its axis."
+        ],
+        "speech": [
+          "把视线留在琥珀色轮速条上。速度方向渐渐转过去，到直角时投影恰好消失，底盘仍在平移。",
+          "Keep an eye on the amber speed bar. As the direction rotates through a quarter turn, its projection shrinks to zero even though the platform still translates."
+        ],
+        "from": 0.0,
+        "to": 90.0
+      },
+      {
+        "title": ["越过零点", "Cross the zero"],
+        "caption": [
+          "有符号速度翻转，底盘朝向仍固定。",
+          "The signed drive speed reverses while chassis orientation stays fixed."
+        ],
+        "speech": [
+          "继续旋转平移箭头。刚才停下的驱动轮开始倒转。三个投影一起改变，就能指定新的平移方向。",
+          "Turn the travel vector farther. The motor that stopped now reverses, with all three projections jointly specifying the new translation."
+        ],
+        "from": 90.0,
+        "to": 180.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "三只理想全向轮的驱动方向相差 120 度。底盘只做平移，每只轮子承担整车速度在自身驱动方向上的投影。旁向分量由自由滚子释放。",
+        "Three ideal omniwheels have rolling directions 120 degrees apart. In pure translation each motor matches the chassis velocity projected onto its rolling direction. Passive rollers accommodate the transverse motion."
+      ],
+      "try": [
+        "让速度方向与琥珀色轮的驱动方向成直角，观察轮速条过零。继续转动，找出同一只轮子反转的方向。",
+        "Turn the travel direction perpendicular to the amber wheel's drive axis. Look for its zero reading, then continue until its signed speed reverses."
+      ],
+      "deeper": [
+        "图中选择单位平移速度，关闭偏航。各轮的有符号速度取余弦投影；实际转速还要除以轮半径，打滑和速度上限均未计入。",
+        "The chassis translates at unit speed with zero yaw. Motor surface speed is a signed cosine projection. Angular speed additionally requires division by wheel radius; slip and motor limits are omitted."
+      ]
+    }
+  },
+  {
+    "slug": "planar-arm-ik",
+    "title": ["同一个目标，两种肘姿", "Two elbows for one target"],
+    "question": [
+      "手腕停在同一处，肘部能落在哪里？",
+      "Where can the elbow go if the wrist stays on one target?"
+    ],
+    "summary": [
+      "用两个圆的交点找肘部，再把目标移出机械臂的可达环带。",
+      "Intersect two circles to locate the elbow, then move the target outside the reach annulus."
+    ],
+    "control": ["目标距离", "Target distance"],
+    "unit": "m",
+    "min": 0.15,
+    "max": 2.25,
+    "step": 0.01,
+    "initial": 1.3,
+    "age": 12,
+    "aliases": [
+      ["机械臂", "逆运动学", "两连杆"],
+      ["inverse kinematics", "two-link arm", "elbow up"]
+    ],
+    "related": ["arm-motion-lab", "redundant-arm-nullspace"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Inverse Kinematics of Open Chains",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["找两个交点", "Find two crossings"],
+        "caption": [
+          "肩和目标的距离都已知，两个交点各给出一个肘部。",
+          "Either circle crossing can serve as the elbow."
+        ],
+        "speech": [
+          "同一目标前出现两个肘点。沿任一条折线走过去，两段杆长都没有改变，手腕也恰好到达同一处。",
+          "Trace either folded shape from shoulder to target. Both preserve the same two link lengths, and both wrists arrive at exactly the same point."
+        ],
+        "from": 1.1,
+        "to": 1.3
+      },
+      {
+        "title": ["两种姿态合并", "Branches meet"],
+        "caption": [
+          "目标推远，两个肘点在完全伸直的位置合一。",
+          "The elbow branches meet when the arm reaches full extension."
+        ],
+        "speech": [
+          "把目标往远处推。两个交点慢慢靠近，达到一米九时两圆外切，机械臂只剩完全伸直的一种形状。",
+          "Move the target outward. At 1.9 metres the circles just touch, bringing both elbows together on a single straight arm."
+        ],
+        "from": 1.3,
+        "to": 1.9
+      },
+      {
+        "title": ["越过可达边界", "Beyond reach"],
+        "caption": [
+          "圆之间出现间隙，原有杆长无法连接目标。",
+          "A gap between the circles leaves no elbow placement."
+        ],
+        "speech": [
+          "再往外挪一点。目标仍然可见，两个构造圆却已分开。无论如何转动关节，这两根杆都够不到它。",
+          "A little farther out, the target is still visible but the construction circles separate. No choice of joint angles can bridge that gap."
+        ],
+        "from": 1.9,
+        "to": 2.2
+      }
+    ],
+    "article": {
+      "understand": [
+        "从肩部画一个半径 1.1 米的圆，从目标画半径 0.8 米的圆。肘部必须同时落在两圆上。两个交点分别给出一对满足目标的关节角。",
+        "The shoulder circle has radius 1.1 m; the target circle has radius 0.8 m. The elbow must lie on both circles. Each intersection gives a valid pair of joint angles."
+      ],
+      "try": [
+        "试试目标距离 0.30 米、1.90 米，再分别往外移一点。两个边界内外的交点数怎么变化？",
+        "Try target distances of 0.30 and 1.90 m, then move just beyond either boundary. Count the possible elbow placements."
+      ],
+      "deeper": [
+        "可达距离满足两杆长度之差 ≤ 距离 ≤ 长度之和。此处关节可自由转动，忽略自碰撞和机械限位；不可达时只显示构造圆与目标。",
+        "Reachable distances run from the absolute link-length difference to their sum. Joints have unlimited rotation, with self-collision and mechanical stops omitted. An unreachable target leaves just the construction circles."
+      ]
+    }
+  },
+  {
+    "slug": "manipulability-ellipse",
+    "title": ["机械臂伸直时丢掉了哪个速度方向", "The direction a straight arm loses"],
+    "question": [
+      "两台关节电机都能转，为什么手端瞬间无法向前？",
+      "Why can two working motors lose one direction of tip velocity?"
+    ],
+    "summary": [
+      "让等长的关节速度向量扫过一圈，看手端的速度轮廓怎样被压扁。",
+      "Sweep a unit circle of joint velocities and watch the tip-velocity contour flatten."
+    ],
+    "control": ["肘部弯角", "Elbow angle"],
+    "unit": "°",
+    "min": 0,
+    "max": 110,
+    "step": 1,
+    "initial": 75,
+    "age": 14,
+    "aliases": [
+      ["雅可比", "可操作度", "奇异位形"],
+      ["Jacobian", "manipulability ellipse", "singularity"]
+    ],
+    "related": ["arm-motion-lab", "planar-arm-ik"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Manipulability",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["扫过关节速度圆", "Sweep joint rates"],
+        "caption": [
+          "弯曲的手臂把一圈速度输入映成有面积的椭圆。",
+          "With a bent elbow, the velocity locus encloses an area."
+        ],
+        "speech": [
+          "留意手端周围的速度轮廓。每一个点都来自一对关节转速，输入分配不同，速度方向和大小随之改变。",
+          "Each point on the contour around the wrist comes from one pair of joint rates. Reallocate the same input budget and the tip changes both speed and direction."
+        ],
+        "from": 85.0,
+        "to": 85.0
+      },
+      {
+        "title": ["压窄短轴", "Flatten the short axis"],
+        "caption": [
+          "肘部逐渐伸直，轴向速度能力逐渐缩小。",
+          "Straightening the elbow shrinks the available axial speed."
+        ],
+        "speech": [
+          "慢慢展开手臂。轮廓仍有一条长轴，但另一条轴越来越短，沿那一方向舒展手腕变得困难。",
+          "Unfold the elbow. One long direction remains, while the other shrinks, showing how little tip speed is available along that direction."
+        ],
+        "from": 85.0,
+        "to": 15.0
+      },
+      {
+        "title": ["只剩一个方向", "One direction remains"],
+        "caption": [
+          "完全伸直时轮廓成为线段，沿杆方向的瞬时速度为零。",
+          "At full extension the ellipse becomes a line perpendicular to the links."
+        ],
+        "speech": [
+          "两个关节此时转动造成的手端速度落在同一条线上。电机都还能转，却无法在这一瞬间沿杆长方向推动手腕。",
+          "Both motor motions now send the tip along the same line. Each motor can still turn, yet neither can produce an instantaneous velocity along the links."
+        ],
+        "from": 15.0,
+        "to": 0.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "肩部角度固定。给两个关节分配不同的瞬时转速，但保持转速向量长度为一。雅可比矩阵把这一圈输入映成手端速度椭圆，两根轴代表不同方向的速度尺度。",
+        "Hold the shoulder angle fixed. Allocate instantaneous angular velocities to the two joints while keeping the joint-rate vector at unit length. The Jacobian maps that input circle into an ellipse of tip velocities."
+      ],
+      "try": [
+        "把肘部弯角调到零，沿椭圆塌缩后的线段方向观察。此时任一个关节单独转动，手端最初的速度都垂直于连杆。",
+        "Set the elbow angle to zero and inspect the surviving line. The initial tip velocity caused by rotating either joint alone is perpendicular to the aligned links."
+      ],
+      "deeper": [
+        "模型只描述当前位置的一阶瞬时速度；改变姿态后可以沿新的方向运动。图中速度椭圆以手端为原点，按统一比例放大。",
+        "The picture concerns first-order speed at the current configuration. A later posture can allow new directions. The velocity locus is translated to the tip and drawn with a fixed velocity scale."
+      ]
+    }
+  },
+  {
+    "slug": "wrench-jacobian",
+    "title": ["同一股推力，两个关节各承担多少", "How a tip force loads two joints"],
+    "question": [
+      "手端的力大小固定，关节力矩为什么还会反向？",
+      "How can a fixed-magnitude tip force reverse a joint torque?"
+    ],
+    "summary": [
+      "转动手端的推力箭头，用关节到作用线的有符号距离读出负载。",
+      "Rotate a tip force and follow its signed moment arm about each joint."
+    ],
+    "control": ["外力方向", "Applied force direction"],
+    "unit": "°",
+    "min": -90,
+    "max": 180,
+    "step": 1,
+    "initial": 45,
+    "age": 14,
+    "aliases": [
+      ["静力学", "雅可比转置", "力臂"],
+      ["statics", "Jacobian transpose", "moment arm"]
+    ],
+    "related": ["lever", "manipulability-ellipse"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Velocity Kinematics and Statics",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["画出作用线", "Extend the force line"],
+        "caption": [
+          "同一条作用线到肩和肘的距离不同。",
+          "One force line has a different offset from each joint."
+        ],
+        "speech": [
+          "沿手端箭头延长作用线。肩和肘各自到这条线有一个垂直距离，两处外力矩可以完全不同。",
+          "Extend the tip force into a line. Each pivot has its own perpendicular offset from it, so the same force can load the two joints differently."
+        ],
+        "from": 0.0,
+        "to": 20.0
+      },
+      {
+        "title": ["穿过肘轴", "Pass through the elbow"],
+        "caption": [
+          "作用线穿过肘轴时，肘关节的外力矩降到零。",
+          "A force line through the elbow produces no elbow torque."
+        ],
+        "speech": [
+          "让推力沿着末段连杆。肘点就在作用线上，肘部的力臂收缩为零，肩部却仍与这条线相隔一段距离。",
+          "Aim the force along the last link. The elbow lies on the line and has zero lever arm, while the shoulder still sits some distance away."
+        ],
+        "from": 20.0,
+        "to": 90.0
+      },
+      {
+        "title": ["跨过支点", "Cross a pivot"],
+        "caption": [
+          "作用线越过关节后，该处力矩改变旋转方向。",
+          "Moving the line past a pivot reverses that joint's torque."
+        ],
+        "speech": [
+          "沿同一方向继续转动推力。肘点换到了作用线另一侧，观察肘部读数如何从零过渡到相反符号。",
+          "Keep rotating the arrow. Once the elbow lands on the other side of the force line, the signed torque changes through zero."
+        ],
+        "from": 90.0,
+        "to": 155.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "手端承受 1 牛顿的外力。分别从肩、肘到力的作用线作垂线，每个关节的外力矩就是力臂乘以力。逆时针为正。",
+        "Apply a 1 N external force at the wrist. The perpendicular distance from each joint to the force line sets that joint's external torque, with counterclockwise positive."
+      ],
+      "try": [
+        "把力转到 90 度，它与末段杆平行。肘部的力矩消失，再轻轻跨过这个角度，观察力矩符号。",
+        "Rotate the force to 90 degrees, parallel to the last link. Watch the elbow torque reach zero and then change sign as you cross that angle."
+      ],
+      "deeper": [
+        "形式上外力造成的关节力矩为 JᵀF。理想关节要静止保持姿态，电机需施加相反力矩；示意忽略连杆重量和其他外力。",
+        "External joint torques are JᵀF. An ideal actuator holding the pose supplies the opposite torque. Link weight and other forces are omitted."
+      ]
+    }
+  },
+  {
+    "slug": "redundant-arm-nullspace",
+    "title": ["手端钉住，机械臂为何仍能动", "Moving an arm around a fixed tip"],
+    "question": [
+      "三个转动关节怎样在保持平面手端位置的同时改变形状？",
+      "How can three revolute joints change shape around one fixed fingertip?"
+    ],
+    "summary": [
+      "转动末端工具，先反推腕点，再用两杆逆解保持指尖位置。",
+      "Rotate the tool, recover the required wrist point, and solve two links to hold the fingertip."
+    ],
+    "control": ["工具朝向", "Tool orientation"],
+    "unit": "°",
+    "min": -60,
+    "max": 100,
+    "step": 1,
+    "initial": 20,
+    "age": 14,
+    "aliases": [
+      ["冗余自由度", "零空间", "自运动"],
+      ["null space", "kinematic redundancy", "self-motion"]
+    ],
+    "related": ["arm-motion-lab", "planar-arm-ik"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Inverse Kinematics of Open Chains",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["固定指尖", "Pin the fingertip"],
+        "caption": [
+          "十字标记固定的是工具端点的位置。",
+          "The cross fixes the location of the tool tip."
+        ],
+        "speech": [
+          "盯紧十字上的指尖。工具方向只要略微转动，手腕就得移向别处，肩和肘也得一起配合。",
+          "Keep your eyes on the cross. A small change of tool direction moves the wrist, and the shoulder and elbow must move together to compensate."
+        ],
+        "from": -45.0,
+        "to": -10.0
+      },
+      {
+        "title": ["反推腕点", "Work backward to the wrist"],
+        "caption": [
+          "工具长度固定，腕点只能绕固定指尖画圆。",
+          "A fixed tool length puts the wrist on a circle around the tip."
+        ],
+        "speech": [
+          "从指尖沿着工具向后走固定距离，就找到腕点。工具每转一度，这个腕点就在同一个圆上挪一点。",
+          "Step backward one tool length from the fixed fingertip. Turning the tool slides the required wrist position around that same circle."
+        ],
+        "from": -10.0,
+        "to": 55.0
+      },
+      {
+        "title": ["改变肘姿", "Follow the elbow"],
+        "caption": [
+          "前两杆跟上腕点，三关节共同保持指尖位置。",
+          "The first two links follow the wrist while all three joints preserve the tip position."
+        ],
+        "speech": [
+          "再换一个工具角度。轮廓改变了，十字上的指尖却没有挪动；如果连工具朝向也锁定，这条自由变化的路径便会消失。",
+          "Try another tool angle. The outline changes while the fingertip stays on the cross. Locking the orientation as well would remove this free motion along the branch."
+        ],
+        "from": 55.0,
+        "to": 100.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "屏幕上的十字固定手端的两个位置坐标。三关节平面臂仍有一个局部自由度。任选工具角度，先沿工具反向退回半米找腕点，再以两根一米连杆连接它。",
+        "The cross fixes both planar coordinates of the fingertip. A three-joint arm still has a local degree of freedom. Move half a metre backward along the chosen tool direction to find the wrist; two one-metre links meet it."
+      ],
+      "try": [
+        "来回改变工具角度，分别盯住指尖、腕点和肘点。红点锁定，另外两个关节沿不同的轨迹移动。",
+        "Scrub the tool angle and track the fingertip, wrist and elbow in turn. The marked tip stays put while the other two joints trace distinct curves."
+      ],
+      "deeper": [
+        "这里只约束二维位置，不约束朝向；选择同一肘姿分支，忽略关节限位和自碰撞。沿此自运动的瞬时关节速度位于位置雅可比的零空间。",
+        "Only planar position is constrained, with tool orientation free. The film follows one inverse-kinematic branch and omits joint limits and self-collision. Its instantaneous joint rates lie in the null space of the position Jacobian."
+      ]
+    }
+  },
+  {
+    "slug": "robot-frame-composition",
+    "title": ["先转再移，还是先移再转", "When rotation and translation swap order"],
+    "question": [
+      "同样的平移和旋转，为什么会留下两个不同的标记？",
+      "Why do the same rotation and translation land a mark in different places?"
+    ],
+    "summary": [
+      "从一个偏心标记出发，比较固定世界坐标下两种执行顺序。",
+      "Track an off-center mark through two orders of world-frame operations."
+    ],
+    "control": ["绕原点转角", "Rotation about origin"],
+    "unit": "°",
+    "min": 0,
+    "max": 150,
+    "step": 1,
+    "initial": 65,
+    "age": 12,
+    "aliases": [
+      ["坐标变换", "刚体变换", "矩阵乘法"],
+      ["frame composition", "rigid transform", "noncommutativity"]
+    ],
+    "related": ["inertial-frames-lab", "planar-arm-ik"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Homogeneous Transformation Matrices",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["从同一点出发", "Start with one mark"],
+        "caption": [
+          "旋转为零时，两种顺序抵达同一平移终点。",
+          "At zero rotation the translated endpoints coincide."
+        ],
+        "speech": [
+          "两枚标记从同一点出发。先把角度留在零度，两种顺序都只剩向右平移，终点重合。",
+          "Both constructions start from the same mark. With the angle at zero, only the rightward shift matters and the endpoints coincide."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["让顺序产生差异", "Rotate the offset"],
+        "caption": [
+          "先平移的标记会带着偏移量绕原点转动。",
+          "Shifting first makes the offset rotate with the mark."
+        ],
+        "speech": [
+          "现在转动角度。橙色标记先平移，因此连这段平移也绕世界原点旋转；青色标记转完才沿水平方向平移。",
+          "Increase the angle. The amber mark is shifted first, so its offset rotates about the origin too. The teal mark receives a horizontal shift after the rotation."
+        ],
+        "from": 0.0,
+        "to": 90.0
+      },
+      {
+        "title": ["追踪两个终点", "Trace the endpoints"],
+        "caption": [
+          "两种终点分别绕不同的圆心留下弧线。",
+          "The endpoint traces swing around different centers."
+        ],
+        "speech": [
+          "超过直角以后，两条弧线的圆心更加容易分辨。改变执行顺序，会改变偏心标记最终经过的路径。",
+          "Past a quarter turn, compare the centers of the two arcs. Changing the order changes the entire path available to the offset mark."
+        ],
+        "from": 90.0,
+        "to": 145.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "从同一标记出发，使用同一向右平移和同一绕世界原点的旋转。先转后移让平移向量保持水平；先移后转则把这段偏移也绕原点转动。",
+        "Use the same rightward shift and the same rotation about the world origin. Rotating first leaves the later translation horizontal. Translating first rotates the offset together with the original mark."
+      ],
+      "try": [
+        "从零度出发，慢慢增加角度。让两枚终点短暂重合的条件是什么？在直角处比较两条终点轨迹。",
+        "Begin at zero angle and increase it. When do the endpoint marks coincide? Compare both endpoint paths at a quarter turn."
+      ],
+      "deeper": [
+        "若原始向量为 p、平移为 t，两种结果为 Rp+t 和 R(p+t)。差值只与 t 及其旋转后的方向有关；图中固定世界坐标和统一比例。",
+        "For an initial point p and translation t, the two results are Rp+t and R(p+t). The difference depends only on t and its rotated image. The world axes and scale stay fixed."
+      ]
+    }
+  },
+  {
+    "slug": "quintic-time-scaling",
+    "title": ["同一段滑轨，两种启停方式", "Two ways to start and stop on one rail"],
+    "question": [
+      "坐标和速度都匹配了，起步瞬间还会有什么区别？",
+      "If position and speed agree at launch, what can still differ?"
+    ],
+    "summary": [
+      "比较三次和五次时间标度，跟踪两条指令在起点、中点和终点的加速度。",
+      "Compare cubic and quintic time laws at launch, midpoint and arrival."
+    ],
+    "control": ["归一化时间", "Normalized time"],
+    "unit": "",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "initial": 0.3,
+    "age": 14,
+    "aliases": [
+      ["五次多项式", "轨迹规划", "时间标度"],
+      ["quintic time scaling", "cubic motion", "trajectory"]
+    ],
+    "related": ["motion-sensor-lab", "trapezoidal-motion-profile"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Point-to-Point Trajectories",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["一起起步", "Watch the launch"],
+        "caption": [
+          "三次指令以非零加速度起步，五次指令的初始加速度为零。",
+          "The cubic starts with finite acceleration; the quintic starts at zero acceleration."
+        ],
+        "speech": [
+          "两台滑块都从静止开始。留意加速度箭头，三次轨迹一开始就要求加速，五次轨迹从零加速度慢慢建立起来。",
+          "Both start at rest. Look at the acceleration arrows: the cubic asks for acceleration immediately, while the quintic builds it from zero."
+        ],
+        "from": 0.0,
+        "to": 0.15
+      },
+      {
+        "title": ["中点交会", "Meet halfway"],
+        "caption": [
+          "两个位置在中点重合，五次轨迹穿过得更快。",
+          "The positions coincide at halfway, with a higher speed on the quintic law."
+        ],
+        "speech": [
+          "最初落后的五次轨迹正在追赶。到半程，两台滑块再次对齐；这一次五次轨迹的速度更大。",
+          "The quintic carriage catches up after its gentler launch. At half time the positions agree, but the quintic passes the midpoint faster."
+        ],
+        "from": 0.15,
+        "to": 0.5
+      },
+      {
+        "title": ["滑入终点", "Arrive at rest"],
+        "caption": [
+          "两者终速均为零，只有五次轨迹的终端加速度也回到零。",
+          "Both arrive at zero speed; only the quintic also reaches zero acceleration."
+        ],
+        "speech": [
+          "跟到终点。两台滑块都停稳了，三次指令在结束前仍要求减速，五次指令的加速度也一同收回到零。",
+          "Follow them to the end. Both reach zero speed, but the cubic approaches with finite deceleration, while the quintic eases its acceleration back to zero."
+        ],
+        "from": 0.5,
+        "to": 1.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "同一条单位长度滑轨，全程用时为一个时间单位。两种多项式都在起点和终点达到零速度。五次轨迹还把两端加速度约束为零，为此要在中段追赶。",
+        "Both carriages traverse a unit rail in one time unit with zero endpoint speeds. The quintic also enforces zero endpoint acceleration, trading away some early travel and catching up later."
+      ],
+      "try": [
+        "拖到起点比较两根加速度箭头，再拖到中点。两个滑块此时重合，却会以不同速度穿过同一位置。",
+        "Inspect both acceleration arrows at launch and then move to half time. The carriages coincide at the midpoint while passing through it at different speeds."
+      ],
+      "deeper": [
+        "三次位置为 3t²−2t³；五次为 10t³−15t⁴+6t⁵。改变总时间 T 会让速度按 1/T、加速度按 1/T² 缩放。比较仅限指令轨迹。",
+        "Position is 3t²−2t³ for the cubic and 10t³−15t⁴+6t⁵ for the quintic. A duration T scales velocities by 1/T and accelerations by 1/T². These are commanded trajectories."
+      ]
+    }
+  },
+  {
+    "slug": "trapezoidal-motion-profile",
+    "title": ["滑轨太短，为什么来不及匀速", "When a speed trapezoid loses its roof"],
+    "question": [
+      "最高速度设好了，滑块每次移动都能达到它吗？",
+      "Does every move reach the chosen speed limit?"
+    ],
+    "summary": [
+      "在等加减速条件下按面积结算位移，看短行程怎样把匀速平台挤掉。",
+      "Read distance from area under a speed trace and see when a short move squeezes out cruising."
+    ],
+    "control": ["行程", "Travel distance"],
+    "unit": "m",
+    "min": 0.25,
+    "max": 3.5,
+    "step": 0.01,
+    "initial": 2.4,
+    "age": 12,
+    "aliases": [
+      ["梯形速度", "三角速度", "加速度限制"],
+      ["trapezoidal velocity", "triangular profile", "acceleration limit"]
+    ],
+    "related": ["motion-sensor-lab", "quintic-time-scaling"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Point-to-Point Trajectories",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先看长行程", "Room to cruise"],
+        "caption": [
+          "面积由加速三角形、匀速矩形和制动三角形组成。",
+          "Two sloping runs flank a constant-speed rectangle."
+        ],
+        "speech": [
+          "在长行程里，滑块可以先加速，再维持上限，最后刹停。三块面积加起来就是它走过的距离。",
+          "On a long move the carriage accelerates, cruises at the cap, then brakes. Add the three areas to recover the distance travelled."
+        ],
+        "from": 3.2,
+        "to": 2.5
+      },
+      {
+        "title": ["挤掉匀速段", "Squeeze out the cruise"],
+        "caption": [
+          "行程降到 1.44 米，两段斜坡刚好在速度上限相接。",
+          "At 1.44 m the ramps meet exactly at the speed cap."
+        ],
+        "speech": [
+          "逐渐缩短行程。最先缩短的是水平段。到一点四四米，加速到上限后立刻就要开始制动。",
+          "Shorten the distance. The horizontal interval shrinks first. At 1.44 metres braking must start the instant the carriage reaches its cap."
+        ],
+        "from": 2.5,
+        "to": 1.44
+      },
+      {
+        "title": ["压低峰值", "Lower the peak"],
+        "caption": [
+          "继续缩短时，峰速下降，斜率仍保持不变。",
+          "For shorter moves the peak falls while both slopes stay fixed."
+        ],
+        "speech": [
+          "再缩短，只剩下三角形。加速度限值没有改变，斜边角度保持原样，峰值必须下降才能准时停住。",
+          "Shorten the move again. The acceleration limit preserves the slopes, so the triangular profile must lower its peak to finish at rest."
+        ],
+        "from": 1.44,
+        "to": 0.45
+      }
+    ],
+    "article": {
+      "understand": [
+        "滑块从静止出发并停在终点。速度上限为每秒 1.2 米，加减速度的大小为每二次方秒 1 米。速度图下的面积等于总行程。",
+        "The carriage starts and finishes at rest. Its speed limit is 1.2 m/s, with acceleration and braking both limited to 1 m/s². Area under the speed trace gives travel distance."
+      ],
+      "try": [
+        "把行程调到 1.44 米。继续缩短后，观察屋顶消失时两段斜边的斜率和峰值分别怎样变化。",
+        "Set distance to 1.44 m. Shorten it farther and compare the slopes and peak as the flat roof disappears."
+      ],
+      "deeper": [
+        "达到速度上限并刹停需要距离 v²/a。短于这个阈值时，峰速为 √(aD)，无匀速段。理想分段模型允许加速度在各段边界瞬时改变。",
+        "Reaching the cap and braking consumes v²/a of distance. Below this threshold the peak is √(aD), leaving no cruise. This segmented idealization permits instantaneous acceleration changes."
+      ]
+    }
+  },
+  {
+    "slug": "configuration-obstacle",
+    "title": ["把圆形机器人缩成一个点", "Shrinking a round robot to a point"],
+    "question": [
+      "点能穿门，带宽度的机器人也一定能穿吗？",
+      "When does a gap that admits a point also admit a robot?"
+    ],
+    "summary": [
+      "固定两根圆柱，把车身半径加到障碍上，直接看中心通道会不会闭合。",
+      "Inflate both posts by the robot radius to see whether its center can pass."
+    ],
+    "control": ["机器人半径", "Robot radius"],
+    "unit": "m",
+    "min": 0.12,
+    "max": 0.84,
+    "step": 0.01,
+    "initial": 0.42,
+    "age": 10,
+    "aliases": [
+      ["构型空间", "障碍膨胀", "净空"],
+      ["configuration space", "obstacle inflation", "clearance"]
+    ],
+    "related": ["astar-search", "potential-field-trap"],
+    "sources": [
+      {
+        "title": "Modern Robotics · C-Space Obstacles",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-1-c-space-obstacles/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["找到真实间隙", "Find the physical gap"],
+        "caption": ["两根柱子的表面相隔 1.16 米。", "The two post surfaces are 1.16 m apart."],
+        "speech": [
+          "先看深色柱子之间的空隙。小圆车在中线上经过时，车身边缘与两根柱子都留有余量。",
+          "Look between the two solid posts. A small disk centered on the middle line has clearance between its body and both post surfaces."
+        ],
+        "from": 0.16,
+        "to": 0.28
+      },
+      {
+        "title": ["把车宽放到柱上", "Grow the forbidden regions"],
+        "caption": [
+          "阴影扩张一个车身半径，阴影之间留下可行的中心通道。",
+          "The shaded halos grow by one robot radius, leaving a corridor for its center."
+        ],
+        "speech": [
+          "圆车变大时，把它的半径加到每一根柱子上。检查阴影之间的窄缝，就能判断车心是否可从中穿过。",
+          "As the robot grows, add its radius to each post. A gap between the halos now tells us that a center point can pass safely through the middle."
+        ],
+        "from": 0.28,
+        "to": 0.56
+      },
+      {
+        "title": ["通道闭合", "Close the center corridor"],
+        "caption": [
+          "半径达到 0.58 米时，沿中线通过便会接触两根柱子。",
+          "At radius 0.58 m a centerline pass touches both posts."
+        ],
+        "speech": [
+          "看到阴影刚刚相切的时刻。中线在这里没有净空；再多一点点，圆车同时侵入柱子，原来的直通路线就封住了。",
+          "Catch the instant the halos meet. The centerline now has zero clearance. Grow the disk a little more and the original passage through the posts closes."
+        ],
+        "from": 0.56,
+        "to": 0.72
+      }
+    ],
+    "article": {
+      "understand": [
+        "柱子半径 0.42 米，轴心相距 2 米。圆车与某根柱子接触时，两者中心距离等于半径之和。把每根柱子的禁区向外扩张一个车身半径，车身便可用中心点代替。",
+        "The posts have radius 0.42 m and are 2 m apart center to center. Contact occurs at the sum of robot and post radii. Expanding each forbidden region by the robot radius turns the moving disk into a center point."
+      ],
+      "try": [
+        "寻找两条膨胀边界刚刚接触的半径，再把半径微调大一点。对比车轮廓与真实柱子，以及中心与阴影区的关系。",
+        "Find the radius where the expanded outlines touch, then increase it slightly. Compare the robot body against the posts and its center against the shaded regions."
+      ],
+      "deeper": [
+        "这里把接触视为碰撞，所以需要严格大于零的净空。圆形车只作平移；可旋转的非圆车还需额外的朝向坐标。",
+        "Contact counts as collision, so clearance must be strictly positive. The disk only translates. A noncircular body that can rotate needs an orientation coordinate as well."
+      ]
+    }
+  },
+  {
+    "slug": "potential-field-trap",
+    "title": ["一直沿下坡，为何到不了全局最低点", "Why downhill motion can miss the lowest well"],
+    "question": [
+      "每一步都让势能下降，机器人能否保证到达目标？",
+      "Does continuously losing potential energy guarantee arrival at the goal?"
+    ],
+    "summary": [
+      "从同一张双井势能图上不同位置释放一个点，观察分水岭两侧的终点。",
+      "Release a point on either side of a fixed divide in a double-well landscape."
+    ],
+    "control": ["释放点横坐标", "Release position x"],
+    "unit": "",
+    "min": -0.8,
+    "max": 0.65,
+    "step": 0.005,
+    "initial": -0.32,
+    "age": 14,
+    "aliases": [
+      ["人工势场", "局部极小值", "梯度下降"],
+      ["artificial potential field", "local minimum", "double well"]
+    ],
+    "related": ["gradient-descent", "configuration-obstacle"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Virtual Potential Fields",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先落进近处的井", "Fall into the nearby well"],
+        "caption": [
+          "从分界左侧出发，轨迹停在较浅的谷底。",
+          "A release left of the divide settles into the shallower well."
+        ],
+        "speech": [
+          "观察轨迹最终聚到哪里。它每一步都在下坡，却在较浅的谷底失去坡度，够不到另一侧的目标。",
+          "Follow the trace into the near basin. Every step runs downhill, yet the point runs out of slope in the shallower well before reaching the goal."
+        ],
+        "from": -0.72,
+        "to": -0.48
+      },
+      {
+        "title": ["挪近分水岭", "Approach the divide"],
+        "caption": [
+          "释放点挪近山脊，左井仍能吸引这一侧的轨迹。",
+          "Approaching the ridge from the left still feeds the same basin."
+        ],
+        "speech": [
+          "只沿横向挪动释放点，地形保持不动。靠近分界时，点会在脊线附近多逗留片刻，再落向原来的谷底。",
+          "Move only the release position. Near the divide the point lingers by the ridge before it descends into the same basin."
+        ],
+        "from": -0.48,
+        "to": -0.105
+      },
+      {
+        "title": ["从另一侧释放", "Release across the ridge"],
+        "caption": [
+          "越过分界后，下降轨迹才进入较深的目标井。",
+          "Across the divide, the downhill trace reaches the deeper goal well."
+        ],
+        "speech": [
+          "再向右挪一点。同一条下降规则现在把点带进较深的井。最终去哪儿，同时取决于局部坡度和起点所在的盆地。",
+          "Cross the ridge while keeping the same rule. This time the trace reaches the deeper goal well; its destination depends on which basin contains the start."
+        ],
+        "from": -0.105,
+        "to": 0.48
+      }
+    ],
+    "article": {
+      "understand": [
+        "在二维示意势场上，点沿负梯度移动。暖色标记是较深的目标井，另一口井也有一个零坡度的谷底。运动规则只读取当地斜率。",
+        "A point follows the negative gradient of a two-dimensional potential. The warm marker is the lower goal well; the other well also has a bottom with zero slope. The motion rule sees only the local slope."
+      ],
+      "try": [
+        "把释放点的横坐标放在 −0.0875 的两侧，各自看轨迹进入哪一口井。直接放在分水岭上时，模型的理想对称轨迹停在鞍点附近。",
+        "Place the release x coordinate on opposite sides of −0.0875 and compare destinations. Exactly on the divide, an ideal trajectory approaches the saddle."
+      ],
+      "deeper": [
+        "示意势能为 U=(x²−1)²+0.35(x³/3−x)+0.6y²。它用于隔离局部极小陷阱，不代表某台机器人或具体障碍物的势场。轨迹采用小步长数值积分。",
+        "The illustrative potential is U=(x²−1)²+0.35(x³/3−x)+0.6y². It isolates the local-minimum trap, rather than modeling a particular obstacle or platform. Trajectories use small integration steps."
+      ]
+    }
+  },
+  {
+    "slug": "wheel-odometry-bias",
+    "title": ["编码器同圈数，车为什么走弯了", "How equal encoder counts conceal a turn"],
+    "question": [
+      "两只编码器同时报出相同圈数，地图上的直线可信吗？",
+      "Can equal wheel counts conceal a curved ground track?"
+    ],
+    "summary": [
+      "给右轮的真实半径加一点偏差，比较按标称轮径推算的终点与真实轨迹。",
+      "Bias one physical wheel radius and compare integrated encoder motion with the ground track."
+    ],
+    "control": ["右轮半径偏差", "Right radius error"],
+    "unit": "%",
+    "min": -4,
+    "max": 4,
+    "step": 0.1,
+    "initial": 2,
+    "age": 12,
+    "aliases": [
+      ["轮速里程计", "航向漂移", "轮径标定"],
+      ["wheel odometry", "heading drift", "radius calibration"]
+    ],
+    "related": ["differential-drive-turn", "motion-sensor-lab"],
+    "sources": [
+      {
+        "title": "Modern Robotics · Odometry",
+        "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["标定值吻合", "Match the calibration"],
+        "caption": [
+          "真实半径与标称值相符，两条轨迹重合。",
+          "When physical and nominal radii agree, the two tracks overlap."
+        ],
+        "speech": [
+          "先让两轮真正一样大。相同编码器圈数对应相同地面距离，推算路线盖住了真实路线。",
+          "Start with physically matching wheels. Equal counts now mean equal ground distances, so the estimated and actual tracks coincide."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["一个轮径偏大", "Bias one radius"],
+        "caption": [
+          "右轮每圈多走一点，估计器却继续沿直线积分。",
+          "The right wheel goes farther per turn while the estimator still integrates a straight line."
+        ],
+        "speech": [
+          "右轮变大一点。同样转一圈，它在地面上多滚了一段。编码器依然给出相同读数，真实车身却一点点转了向。",
+          "Enlarge the right wheel slightly. Each turn covers more ground, although the encoder reports the same count. The real chassis quietly accumulates heading error."
+        ],
+        "from": 0.0,
+        "to": 3.0
+      },
+      {
+        "title": ["反转误差", "Reverse the error"],
+        "caption": [
+          "换成偏小的右轮，弯曲路线移到直线的另一侧。",
+          "Undersizing the right wheel bends the ground track to the opposite side."
+        ],
+        "speech": [
+          "将偏差从正值调到负值。观察真实轨迹先合回估计直线，再向另一侧偏离；同一组读数无法单独识别这个误差。",
+          "Move the bias through zero. The real track crosses the estimated line and drifts the other way, even though the encoder record never changes."
+        ],
+        "from": 3.0,
+        "to": -3.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "左右编码器报告同样转角，估计器用相同的标称轮径换算距离。真实右轮半径略有偏差时，每圈实际路程与估计值不同；轮距为 0.5 米。",
+        "The encoders report identical angles and the estimator uses the same nominal radius for both. A biased physical right radius makes its actual travel per turn different. Track width is 0.5 m."
+      ],
+      "try": [
+        "令两轮的标称累计行程为 6 米，把右轮半径增加百分之二。比较末端转角和横向偏移，再改成负偏差看方向是否翻转。",
+        "For 6 m of nominal wheel travel, enlarge the right wheel by two percent. Inspect final heading and lateral offset, then reverse the bias to see which signs change."
+      ],
+      "deeper": [
+        "模型假设轮子无滑动、无编码器噪声、偏差恒定。里程计航向来自两轮距离差除以轮距；本例估计器看见的距离差始终为零。",
+        "The model assumes no slip or encoder noise and a constant radius error. Heading comes from differential travel divided by track width. Here the estimator always infers zero travel difference."
+      ]
+    }
+  },
+  {
+    "slug": "proportional-load-error",
+    "title": ["比例控制为什么停在目标下面", "Why proportional control settles short"],
+    "question": [
+      "升降台已经不动了，为什么位置误差还在？",
+      "Why can a stationary lift still have position error?"
+    ],
+    "summary": [
+      "给受阻尼的升降台恒定下拉力，观察误差怎样为电机留出支撑力。",
+      "Apply a steady downward load to a damped lift and see how position error supplies holding force."
+    ],
+    "control": ["比例增益", "Proportional gain"],
+    "unit": "N/m",
+    "min": 0.4,
+    "max": 3,
+    "step": 0.05,
+    "initial": 1,
+    "age": 12,
+    "aliases": [
+      ["比例控制", "稳态误差", "扰动"],
+      ["proportional control", "steady-state error", "disturbance rejection"]
+    ],
+    "related": ["op-amp-feedback", "gravity-feedforward"],
+    "sources": [
+      {
+        "title": "WPILib · Introduction to PID",
+        "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["标出目标线", "Mark the target"],
+        "caption": [
+          "恒载将平衡位置拉到目标线下方。",
+          "A constant load places the equilibrium below the target line."
+        ],
+        "speech": [
+          "横线是目标，平台逐渐逼近另一条较低的平衡线。若真的恰好到达目标，误差归零，电机就失去了支撑力。",
+          "The lift approaches a level below the target line. Exactly at the target, error would vanish and so would the motor's only source of holding force."
+        ],
+        "from": 0.5,
+        "to": 0.5
+      },
+      {
+        "title": ["增大增益", "Raise the gain"],
+        "caption": [
+          "同样的负载只需较小误差便能获得相同支撑力。",
+          "More gain generates the same holding force from less error."
+        ],
+        "speech": [
+          "现在提高增益。电机托住的负载还是原来那一份，但同样推力只需一半的位置误差，新的平衡点就更高。",
+          "Raise the gain. The motor still holds the same load, yet the same force now needs half the error, moving the equilibrium closer to the target."
+        ],
+        "from": 0.5,
+        "to": 1.0
+      },
+      {
+        "title": ["再翻一倍", "Double it again"],
+        "caption": [
+          "增益再加倍，残留位置误差再次减半。",
+          "Doubling gain again halves the remaining position error."
+        ],
+        "speech": [
+          "再把增益翻倍，拿平衡标记与目标比较。平台更接近目标，只要负载仍由比例误差单独支撑，有限增益下仍会留下间距。",
+          "Double gain again and compare the equilibrium mark to the target. With proportional error alone supporting a nonzero load, finite gain still leaves a gap."
+        ],
+        "from": 1.0,
+        "to": 2.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "目标高度 1 米，向下的恒载为 0.2 牛顿。控制器只按高度误差生成向上力。稳定后电机力等于负载，因此必须留下负载除以增益那么大的高度差。",
+        "The target height is 1 m and a constant load pulls down with 0.2 N. A proportional controller generates upward force from height error. At equilibrium it must support the load, leaving an offset equal to load divided by gain."
+      ],
+      "try": [
+        "把增益从 0.5 增加到 1。读出平衡高度与目标的间距，再增加到 2，验证高度误差是否依次减半。",
+        "Double gain from 0.5 to 1 and then to 2. Read the equilibrium gap to the target each time and check whether it halves."
+      ],
+      "deeper": [
+        "采用单位黏性阻尼、忽略惯性，运动方程为 ẋ=K(1−x)−0.2。这个一阶模型没有超调，也不模拟高增益带来的延迟不稳定。",
+        "The ideal first-order lift has unit viscous damping and negligible inertia, so ẋ=K(1−x)−0.2. It has no overshoot and does not model delay-induced instability at high gain."
+      ]
+    }
+  },
+  {
+    "slug": "integrator-windup",
+    "title": [
+      "指令已经回落，积分器为什么还在推",
+      "Why an integrator keeps pushing after a reversal"
+    ],
+    "question": [
+      "执行器力量已经封顶，控制器积下的误差会去哪里？",
+      "Where does accumulated error go when an actuator hits its limit?"
+    ],
+    "summary": [
+      "让两个相同系统经历同一段过高目标，对比普通积分与条件积分如何恢复。",
+      "Demand an unreachable target from two identical systems, then compare plain and conditional integration."
+    ],
+    "control": ["观察时刻", "Inspection time"],
+    "unit": "s",
+    "min": 0,
+    "max": 9,
+    "step": 0.025,
+    "initial": 4.6,
+    "age": 14,
+    "aliases": [
+      ["积分饱和", "抗积分饱和", "条件积分"],
+      ["integrator windup", "anti-windup", "conditional integration"]
+    ],
+    "related": ["op-amp-feedback", "proportional-load-error"],
+    "sources": [
+      {
+        "title": "WPILib · Common Control Loop Tuning Issues",
+        "url": "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/common-control-issues.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["触到命令上限", "Hit the command limit"],
+        "caption": [
+          "目标暂时不可达，两路输出都被相同执行器限制。",
+          "An unreachable demand drives both commands to the same limit."
+        ],
+        "speech": [
+          "观察最初的两条轨迹，它们几乎重合。执行器已经尽力推动，但橙色控制器还在把没消掉的误差存入积分项。",
+          "The output traces initially coincide. Both actuators are pushing as hard as possible, yet the amber controller keeps storing the unresolved error."
+        ],
+        "from": 0.0,
+        "to": 2.95
+      },
+      {
+        "title": ["目标突然下降", "Drop the target"],
+        "caption": [
+          "较低目标已可达，积存的误差仍让普通积分一路饱和。",
+          "After the target falls, accumulated error keeps the plain integrator saturated."
+        ],
+        "speech": [
+          "目标在第三秒突然下降。青色一路开始作出反应，而橙色一路仍带着刚才累积的积分，暂时维持过大的推力。",
+          "At three seconds the target drops to a reachable value. The teal loop responds, while stored error in the amber loop keeps its actuator pushing too hard."
+        ],
+        "from": 2.95,
+        "to": 4.7
+      },
+      {
+        "title": ["等待积分卸去", "Unwind the stored error"],
+        "caption": [
+          "持续的反向误差慢慢抵消旧积分，恢复因此滞后。",
+          "Opposite-signed error gradually removes the old integral, delaying recovery."
+        ],
+        "speech": [
+          "拖动观察线往后看。旧积分要靠方向相反的误差一点点抵消，才会让命令退出上限。这个等待就是积分饱和带来的恢复延迟。",
+          "Move the time cursor forward. Opposite-signed error must erase the stored integral before the command can leave its limit. That waiting time delays recovery."
+        ],
+        "from": 4.7,
+        "to": 9.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "两路 PI 控制完全相同，只在积分更新上有一处差别。命令被限制在 ±1；橙色一路持续积分，青色一路在饱和且误差会使饱和加深时暂停积分。",
+        "Both PI controllers use the same gains and command limits of ±1. The amber loop integrates continuously. The teal loop freezes its integrator only while a saturated command would be pushed farther into saturation."
+      ],
+      "try": [
+        "在第 3 秒前后拖动。比较阶跃之后两路的积分存量，再观察命令和实际输出何时分开。",
+        "Scrub across the 3-second transition. Compare both stored integrals around the step, then follow the divergence of their outputs."
+      ],
+      "deeper": [
+        "被控对象满足 ẋ=u−x，初态为零。目标前三秒为 3，随后降到 0.35。时间积分步长为 0.01 秒；条件积分只是一种抗饱和策略。",
+        "The plant is ẋ=u−x and starts at zero. The target is 3 for three seconds, then 0.35. Integration uses a 0.01 s step. Conditional integration is one anti-windup strategy."
+      ]
+    }
+  },
+  {
+    "slug": "gravity-feedforward",
+    "title": ["机械臂怎样预先托住重力", "Predicting the torque that holds an arm"],
+    "question": [
+      "同一块配重，电机为什么要随角度改变托举力矩？",
+      "Why does the required holding torque change with arm angle?"
+    ],
+    "summary": [
+      "沿配重的竖直重力线量水平力臂，预测完全静止时电机应补多少力矩。",
+      "Measure the horizontal offset of the weight line to predict static motor torque."
+    ],
+    "control": ["相对水平的仰角", "Angle above horizontal"],
+    "unit": "°",
+    "min": -90,
+    "max": 90,
+    "step": 1,
+    "initial": 25,
+    "age": 12,
+    "aliases": [
+      ["重力补偿", "前馈控制", "静态力矩"],
+      ["gravity compensation", "feedforward", "holding torque"]
+    ],
+    "related": ["lever", "proportional-load-error"],
+    "sources": [
+      {
+        "title": "WPILib · Tuning a Vertical Arm Position Controller",
+        "url": "https://docs.wpilib.org/en/2024/docs/software/advanced-controls/introduction/tuning-vertical-arm.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["水平伸出", "Hold the arm level"],
+        "caption": [
+          "水平伸出时，重力的力臂等于整段杆长。",
+          "A horizontal link exposes its entire length as the gravity moment arm."
+        ],
+        "speech": [
+          "先看竖直向下的重力箭头。从转轴到它的作用线，水平距离恰好是整根杆长，电机此时需要最大的静态托举力矩。",
+          "Look at the downward weight arrow. With the link horizontal its line of action is a full link length from the pivot, producing the greatest static torque demand."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["抬起配重", "Raise the mass"],
+        "caption": [
+          "仰角增加，配重没有变轻，水平力臂却在缩短。",
+          "Raising the arm shortens the horizontal offset without changing the weight."
+        ],
+        "speech": [
+          "慢慢抬高杆端。重力箭头一直竖直，配重也没有变轻；缩短的是作用线到转轴的水平距离。六十度时这段距离只剩一半。",
+          "Raise the arm without changing its mass. The weight arrow stays vertical, but its horizontal offset from the pivot shrinks. At sixty degrees that offset has halved."
+        ],
+        "from": 0.0,
+        "to": 60.0
+      },
+      {
+        "title": ["对准转轴", "Align the force line"],
+        "caption": [
+          "竖直时重力穿过转轴，静态重力补偿项降到零。",
+          "With the link vertical, gravity passes through the pivot and its torque vanishes."
+        ],
+        "speech": [
+          "最后让杆竖直。重力线落到转轴上，力臂消失。知道姿态和质量，就可以提前算出这个补偿量。",
+          "Bring the link upright. The gravity line now crosses the pivot, erasing the lever arm. Pose and mass alone predict this static compensation term."
+        ],
+        "from": 60.0,
+        "to": 90.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "一根理想轻杆长 0.8 米，端部集中质量 1 千克。重力方向在世界坐标中保持竖直。水平力臂为 0.8 cosθ，所需的静态反向电机力矩随余弦改变。",
+        "A massless 0.8 m link carries a 1 kg point mass. Gravity remains vertical in world coordinates. Its horizontal moment arm is 0.8 cos θ, and the opposing static motor torque follows the same cosine."
+      ],
+      "try": [
+        "比较水平、上仰 60 度和竖直三个姿态。相同配重在这三处的力矩比分别为一、二分之一和零。",
+        "Compare horizontal, 60 degrees upward and vertical. The same weight demands torque in the ratio one, one half and zero at those three poses."
+      ],
+      "deeper": [
+        "使用 g=9.81 m/s²。真实机构还会受到自身质量、摩擦和加减速所需力矩影响。前馈用模型预测静态负载，反馈可修正预测偏差。",
+        "Gravity is 9.81 m/s². Actual arms also have distributed mass, friction and inertial torque. Feedforward anticipates the static load from a model; feedback can correct model errors."
+      ]
+    }
+  },
+  {
+    "slug": "pure-pursuit-steering",
+    "title": ["纯追踪怎样用一个目标点决定转弯", "Steering a tangent arc toward one point"],
+    "question": [
+      "同一条路上，为什么瞄得越远，当前的转向可能越缓？",
+      "Why can a farther lookahead point call for a gentler turn on the same road?"
+    ],
+    "summary": [
+      "以车头切向和一个前视点构造唯一圆弧，比较前视距离与曲率。",
+      "Construct a tangent arc through a lookahead point and compare distance with curvature."
+    ],
+    "control": ["前视弦长", "Lookahead chord length"],
+    "unit": "m",
+    "min": 0.65,
+    "max": 2.8,
+    "step": 0.01,
+    "initial": 1.2,
+    "age": 12,
+    "aliases": [
+      ["纯追踪", "前视距离", "曲率控制"],
+      ["pure pursuit", "lookahead", "steering curvature"]
+    ],
+    "related": ["curved-motion-lab", "differential-drive-turn"],
+    "sources": [
+      {
+        "title": "R. Craig Coulter · Implementation of the Pure Pursuit Path Tracking Algorithm",
+        "url": "https://publications.ri.cmu.edu/implementation-of-the-pure-pursuit-path-tracking-algorithm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["选中路上的一点", "Pick a point on the road"],
+        "caption": [
+          "前视圆与参考线在前方相交，交点成为当前目标。",
+          "The forward crossing of lookahead circle and road selects the target."
+        ],
+        "speech": [
+          "从车的位置画出前视圆。圆与参考道路的前方交点，就是这一刻要追的点。道路不动，圆半径决定瞄准哪里。",
+          "Draw a lookahead circle around the vehicle. Its forward crossing with the road marks the current target. The road is fixed; the circle radius selects where to aim."
+        ],
+        "from": 0.8,
+        "to": 1.0
+      },
+      {
+        "title": ["作一条相切的弧", "Construct a tangent arc"],
+        "caption": [
+          "经过目标且与车头相切的圆弧确定当前曲率。",
+          "The arc tangent to the heading and passing through the target fixes the curvature."
+        ],
+        "speech": [
+          "跟着实线圆弧走一遍。它从车头的方向出发，恰好穿过目标。把这个几何要求交给底盘，就得到当前的转弯曲率。",
+          "Follow the solid arc from the vehicle to the target. It departs tangent to the heading and reaches the selected point, determining this steering curvature."
+        ],
+        "from": 1.0,
+        "to": 1.5
+      },
+      {
+        "title": ["把目光放远", "Lengthen the lookahead"],
+        "caption": [
+          "目标横向偏移相同，较长弦长给出较小曲率。",
+          "At the same lateral offset, a longer chord requires lower curvature."
+        ],
+        "speech": [
+          "继续放大前视圆。目标沿着道路移远，而横向距离保持不变。弧线越走越缓；前视距离翻倍，对应曲率变成原来的四分之一。",
+          "Enlarge the lookahead circle. The goal moves farther along the same road at the same lateral offset. A doubling of lookahead now divides curvature by four."
+        ],
+        "from": 1.5,
+        "to": 2.8
+      }
+    ],
+    "article": {
+      "understand": [
+        "参考直线与车头方向平行，横向相距 0.6 米。前视圆与这条路的前向交点就是目标。满足起始切线并通过目标的圆，其曲率为横向距离的两倍除以前视弦长的平方。",
+        "A reference line runs parallel to the current heading, 0.6 m to the side. Its forward intersection with the lookahead circle is the target. The circular arc tangent to the heading through that point has curvature twice the lateral offset divided by squared chord length."
+      ],
+      "try": [
+        "把前视距离从 1 米调到 2 米，记录当前曲率。保持横向偏移不变时，前视距离翻倍会让曲率降到四分之一。",
+        "Compare curvature at lookahead distances of 1 and 2 m. Doubling the chord length at fixed lateral error reduces curvature to one quarter."
+      ],
+      "deeper": [
+        "这是单次几何转向决策，不是完整闭环行驶轨迹。车以理想无侧滑模型前进，前视距离始终大于横向距离，保证前方存在交点。",
+        "This view freezes one geometric steering decision. A closed-loop vehicle would select new targets as it moves. The ideal model has no sideslip, and lookahead exceeds the lateral offset so a forward intersection exists."
+      ]
+    }
+  }
+]

@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The target height is 1 m and a constant load pulls down with 0.2 N. A proportional controller generates upward force from height error. At equilibrium it must support the load, leaving an offset equal to load divided by gain.
+
+<h2 id="try">Make a prediction</h2>
+
+Double gain from 0.5 to 1 and then to 2. Read the equilibrium gap to the target each time and check whether it halves.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The ideal first-order lift has unit viscous damping and negligible inertia, so ẋ=K(1−x)−0.2. It has no overshoot and does not model delay-induced instability at high gain.

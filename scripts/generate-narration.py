@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RATE = 44100
 VOICES = {'zh': 'zh-CN-XiaoxiaoNeural', 'en': 'en-US-AvaMultilingualNeural'}
 parser = argparse.ArgumentParser()
-parser.add_argument('--only', nargs='+', help='One or more topic slugs; omit to produce the whole collection')
+scope = parser.add_mutually_exclusive_group()
+scope.add_argument('--missing', action='store_true', help='Only render films missing a committed soundtrack in either language')
+scope.add_argument('--only', nargs='+', help='One or more topic slugs; omit to produce the whole collection')
 parser.add_argument('--workers', type=int, default=3)
 args = parser.parse_args()
 ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
@@ -25,6 +27,19 @@ unknown = selected - scripts.keys()
 if unknown: raise SystemExit('Unknown topics: '+', '.join(sorted(unknown)))
 manifest_path = ROOT/'src/data/audio-manifest.json'
 manifest = json.loads(manifest_path.read_text())
+if args.missing:
+    selected = {
+        slug for slug in scripts
+        if any(
+            not (src := manifest.get(slug, {}).get(locale, {}).get('src'))
+            or not (ROOT / 'public' / src.lstrip('/')).is_file()
+            for locale in VOICES
+        )
+    }
+    if not selected:
+        print('All recorded soundtracks are present.')
+        raise SystemExit(0)
+    print(f'Recording {len(selected)} films with missing soundtracks.', flush=True)
 
 def command(*values):
     result = subprocess.run([ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', *map(str, values)], capture_output=True)

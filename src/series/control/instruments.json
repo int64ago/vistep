@@ -1,0 +1,272 @@
+{
+  "differential-drive-turn": {
+    "label": [
+      "不用转动轮架，小车怎么改变朝向？",
+      "How can a cart steer with two fixed wheel axles?"
+    ],
+    "control": ["右轮线速度", "Right wheel speed"],
+    "min": -1,
+    "max": 1.8,
+    "step": 0.05,
+    "initial": 0.45,
+    "unit": "m/s",
+    "stops": [
+      [1, 1],
+      [1, 0],
+      [0, -1]
+    ]
+  },
+  "omniwheel-mobility": {
+    "label": [
+      "轮架的朝向固定，底盘为何能侧移？",
+      "How can a chassis travel sideways with fixed wheel mounts?"
+    ],
+    "control": ["平移方向", "Travel direction"],
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "initial": 30,
+    "unit": "°",
+    "stops": [
+      [0, 0],
+      [0, 90],
+      [90, 180]
+    ]
+  },
+  "planar-arm-ik": {
+    "label": [
+      "手腕停在同一处，肘部能落在哪里？",
+      "Where can the elbow go if the wrist stays on one target?"
+    ],
+    "control": ["目标距离", "Target distance"],
+    "min": 0.15,
+    "max": 2.25,
+    "step": 0.01,
+    "initial": 1.3,
+    "unit": "m",
+    "stops": [
+      [1.1, 1.3],
+      [1.3, 1.9],
+      [1.9, 2.2]
+    ]
+  },
+  "manipulability-ellipse": {
+    "label": [
+      "两台关节电机都能转，为什么手端瞬间无法向前？",
+      "Why can two working motors lose one direction of tip velocity?"
+    ],
+    "control": ["肘部弯角", "Elbow angle"],
+    "min": 0,
+    "max": 110,
+    "step": 1,
+    "initial": 75,
+    "unit": "°",
+    "stops": [
+      [85, 85],
+      [85, 15],
+      [15, 0]
+    ]
+  },
+  "wrench-jacobian": {
+    "label": [
+      "手端的力大小固定，关节力矩为什么还会反向？",
+      "How can a fixed-magnitude tip force reverse a joint torque?"
+    ],
+    "control": ["外力方向", "Applied force direction"],
+    "min": -90,
+    "max": 180,
+    "step": 1,
+    "initial": 45,
+    "unit": "°",
+    "stops": [
+      [0, 20],
+      [20, 90],
+      [90, 155]
+    ]
+  },
+  "redundant-arm-nullspace": {
+    "label": [
+      "三个转动关节怎样在保持平面手端位置的同时改变形状？",
+      "How can three revolute joints change shape around one fixed fingertip?"
+    ],
+    "control": ["工具朝向", "Tool orientation"],
+    "min": -60,
+    "max": 100,
+    "step": 1,
+    "initial": 20,
+    "unit": "°",
+    "stops": [
+      [-45, -10],
+      [-10, 55],
+      [55, 100]
+    ]
+  },
+  "robot-frame-composition": {
+    "label": [
+      "同样的平移和旋转，为什么会留下两个不同的标记？",
+      "Why do the same rotation and translation land a mark in different places?"
+    ],
+    "control": ["绕原点转角", "Rotation about origin"],
+    "min": 0,
+    "max": 150,
+    "step": 1,
+    "initial": 65,
+    "unit": "°",
+    "stops": [
+      [0, 0],
+      [0, 90],
+      [90, 145]
+    ]
+  },
+  "quintic-time-scaling": {
+    "label": [
+      "坐标和速度都匹配了，起步瞬间还会有什么区别？",
+      "If position and speed agree at launch, what can still differ?"
+    ],
+    "control": ["归一化时间", "Normalized time"],
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "initial": 0.3,
+    "stops": [
+      [0, 0.15],
+      [0.15, 0.5],
+      [0.5, 1]
+    ]
+  },
+  "trapezoidal-motion-profile": {
+    "label": [
+      "最高速度设好了，滑块每次移动都能达到它吗？",
+      "Does every move reach the chosen speed limit?"
+    ],
+    "control": ["行程", "Travel distance"],
+    "min": 0.25,
+    "max": 3.5,
+    "step": 0.01,
+    "initial": 2.4,
+    "unit": "m",
+    "stops": [
+      [3.2, 2.5],
+      [2.5, 1.44],
+      [1.44, 0.45]
+    ]
+  },
+  "configuration-obstacle": {
+    "label": [
+      "点能穿门，带宽度的机器人也一定能穿吗？",
+      "When does a gap that admits a point also admit a robot?"
+    ],
+    "control": ["机器人半径", "Robot radius"],
+    "min": 0.12,
+    "max": 0.84,
+    "step": 0.01,
+    "initial": 0.42,
+    "unit": "m",
+    "stops": [
+      [0.16, 0.28],
+      [0.28, 0.56],
+      [0.56, 0.72]
+    ]
+  },
+  "potential-field-trap": {
+    "label": [
+      "每一步都让势能下降，机器人能否保证到达目标？",
+      "Does continuously losing potential energy guarantee arrival at the goal?"
+    ],
+    "control": ["释放点横坐标", "Release position x"],
+    "min": -0.8,
+    "max": 0.65,
+    "step": 0.005,
+    "initial": -0.32,
+    "stops": [
+      [-0.72, -0.48],
+      [-0.48, -0.105],
+      [-0.105, 0.48]
+    ]
+  },
+  "wheel-odometry-bias": {
+    "label": [
+      "两只编码器同时报出相同圈数，地图上的直线可信吗？",
+      "Can equal wheel counts conceal a curved ground track?"
+    ],
+    "control": ["右轮半径偏差", "Right radius error"],
+    "min": -4,
+    "max": 4,
+    "step": 0.1,
+    "initial": 2,
+    "unit": "%",
+    "stops": [
+      [0, 0],
+      [0, 3],
+      [3, -3]
+    ]
+  },
+  "proportional-load-error": {
+    "label": [
+      "升降台已经不动了，为什么位置误差还在？",
+      "Why can a stationary lift still have position error?"
+    ],
+    "control": ["比例增益", "Proportional gain"],
+    "min": 0.4,
+    "max": 3,
+    "step": 0.05,
+    "initial": 1,
+    "unit": "N/m",
+    "stops": [
+      [0.5, 0.5],
+      [0.5, 1],
+      [1, 2]
+    ]
+  },
+  "integrator-windup": {
+    "label": [
+      "执行器力量已经封顶，控制器积下的误差会去哪里？",
+      "Where does accumulated error go when an actuator hits its limit?"
+    ],
+    "control": ["观察时刻", "Inspection time"],
+    "min": 0,
+    "max": 9,
+    "step": 0.025,
+    "initial": 4.6,
+    "unit": "s",
+    "stops": [
+      [0, 2.95],
+      [2.95, 4.7],
+      [4.7, 9]
+    ]
+  },
+  "gravity-feedforward": {
+    "label": [
+      "同一块配重，电机为什么要随角度改变托举力矩？",
+      "Why does the required holding torque change with arm angle?"
+    ],
+    "control": ["相对水平的仰角", "Angle above horizontal"],
+    "min": -90,
+    "max": 90,
+    "step": 1,
+    "initial": 25,
+    "unit": "°",
+    "stops": [
+      [0, 0],
+      [0, 60],
+      [60, 90]
+    ]
+  },
+  "pure-pursuit-steering": {
+    "label": [
+      "同一条路上，为什么瞄得越远，当前的转向可能越缓？",
+      "Why can a farther lookahead point call for a gentler turn on the same road?"
+    ],
+    "control": ["前视弦长", "Lookahead chord length"],
+    "min": 0.65,
+    "max": 2.8,
+    "step": 0.01,
+    "initial": 1.2,
+    "unit": "m",
+    "stops": [
+      [0.8, 1],
+      [1, 1.5],
+      [1.5, 2.8]
+    ]
+  }
+}

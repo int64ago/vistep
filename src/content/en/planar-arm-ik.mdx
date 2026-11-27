@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The shoulder circle has radius 1.1 m; the target circle has radius 0.8 m. The elbow must lie on both circles. Each intersection gives a valid pair of joint angles.
+
+<h2 id="try">Make a prediction</h2>
+
+Try target distances of 0.30 and 1.90 m, then move just beyond either boundary. Count the possible elbow placements.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Reachable distances run from the absolute link-length difference to their sum. Joints have unlimited rotation, with self-collision and mechanical stops omitted. An unreachable target leaves just the construction circles.

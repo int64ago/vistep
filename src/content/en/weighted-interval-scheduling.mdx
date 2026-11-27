@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Sort by end time. To take booking i, add its value to the best prefix ending at the latest job that finishes by its start. Skipping keeps the previous prefix optimum.
+
+<h2 id="try">Make a prediction</h2>
+
+Stop just as D is considered. Find which earlier schedules it can follow, then consider E and F.
+
+<h2 id="deeper">Model assumptions</h2>
+
+A booking can start exactly when another ends. This small example scans for the compatible prefix; on larger inputs a binary search can find it for each booking.

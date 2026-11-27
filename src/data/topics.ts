@@ -12,6 +12,3453 @@ export type Topic = {
 };
 export const topics: Topic[] = [
   {
+    slug: 'tournament-second',
+    name: '亚军一定输给过冠军吗？',
+    title: '八个数字两两胜出，找第二大还要把其余七个重新比较吗？',
+    question: '八个数字两两胜出，找第二大还要把其余七个重新比较吗？',
+    description: '沿冠军经过的三场对决回放，只复查它直接击败的对手。',
+    color: '#9bb7a9',
+    number: '635',
+    tag: '算法与数据结构',
+    related: ['quickselect-partition', 'heap-priority-queue'],
+    sources: [
+      {
+        title: 'Saint Louis University CSCI 314 · Second Largest',
+        url: 'https://cs.slu.edu/~goldwasser/courses/slu/csci314/2014_Fall/handouts/secondLargest.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'quickselect-partition',
+    name: '找第 k 小，不必把两边都排完',
+    title: '想找一组数的中位数时，能否只处理它所在的一部分？',
+    question: '想找一组数的中位数时，能否只处理它所在的一部分？',
+    description: '用枢轴切出小、等、大三组，再按大小名次选择唯一还要检查的一组。',
+    color: '#9bb7a9',
+    number: '634',
+    tag: '算法与数据结构',
+    related: ['quicksort', 'tournament-second'],
+    sources: [
+      {
+        title: 'C. A. R. Hoare · Algorithm 65: Find',
+        url: 'https://doi.org/10.1145/366622.366647',
+      },
+    ],
+  },
+  {
+    slug: 'binary-exponentiation',
+    name: '只靠平方，怎样算到第十三次方',
+    title: '算整数幂时，怎样把已经得到的乘积整段重用？',
+    question: '算整数幂时，怎样把已经得到的乘积整段重用？',
+    description: '把指数拆成 1、2、4、8 的组合，再乘入对应的已算幂。',
+    color: '#9bb7a9',
+    number: '633',
+    tag: '算法与数据结构',
+    related: ['radix-sort', 'memoized-stairs'],
+    sources: [
+      {
+        title: 'MIT 18.200 · Repeated squaring',
+        url: 'https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec23-24.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'deferred-acceptance',
+    name: '暂时录取，直到没人想换',
+    title: '双方都有偏好时，怎样分配才不会留下互相更喜欢的两个人？',
+    question: '双方都有偏好时，怎样分配才不会留下互相更喜欢的两个人？',
+    description: '跟随被拒绝的申请者，看暂时保留和继续申请怎样排除会反悔的组合。',
+    color: '#9bb7a9',
+    number: '632',
+    tag: '算法与数据结构',
+    related: ['bipartite-matching', 'weighted-interval-scheduling'],
+    sources: [
+      {
+        title: 'Gale and Shapley · College Admissions and the Stability of Marriage',
+        url: 'https://www-users.cse.umn.edu/~reiner/Classes/GaleShapleyOriginalArticle.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'reservoir-sampling',
+    name: '不知道流有多长，也能公平抽样',
+    title: '只保留三个位置，怎样让第一项和最后一项机会一样？',
+    question: '只保留三个位置，怎样让第一项和最后一项机会一样？',
+    description: '顺序读入一串物品，用一次抽签决定新物品是否顶替旧样本。',
+    color: '#9bb7a9',
+    number: '631',
+    tag: '算法与数据结构',
+    related: ['finite-urn', 'uniform-disk-sampling'],
+    sources: [
+      {
+        title: 'Jeffrey Scott Vitter · Random Sampling with a Reservoir',
+        url: 'https://www.cs.emory.edu/~cheung/Courses/584/Syllabus/papers/RandomSampling/1985-Vitter-Random-sampling-with-reservior.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'rabin-karp',
+    name: '字符串滑窗的指纹怎样滚动',
+    title: '窗口只移走一个字、加进一个字，还要重新读整段吗？',
+    question: '窗口只移走一个字、加进一个字，还要重新读整段吗？',
+    description: '让滚动哈希随窗口移动，再用实际字符分辨真假命中。',
+    color: '#9bb7a9',
+    number: '630',
+    tag: '算法与数据结构',
+    related: ['kmp-search', 'hash'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Rabin–Karp substring search',
+        url: 'https://algs4.cs.princeton.edu/53substring/RabinKarp.java.html',
+      },
+    ],
+  },
+  {
+    slug: 'room-reverberation-decay',
+    name: '墙面多吸一点声，尾音会短多少',
+    title: '声源早已停下，为什么还能听到一阵尾音？',
+    question: '声源早已停下，为什么还能听到一阵尾音？',
+    description: '比较同一个房间在两种吸声设置下的尾音，找到下降 60 dB 的时刻。',
+    color: '#a5accb',
+    number: '629',
+    tag: '光电与波动',
+    related: ['acoustic-reflection', 'sound-measurement-lab', 'noise'],
+    sources: [
+      {
+        title: 'MIT Music and Technology · Room acoustics and reverberation',
+        url: 'https://ocw.mit.edu/courses/21m-380-music-and-technology-recording-techniques-and-audio-production-fall-2016/d315c75efb01cb76ca897958570bab87_MIT21M_380F16_ses18_note.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'circular-drum-modes',
+    name: '鼓面上哪里始终不动',
+    title: '鼓边已经固定，鼓面内部为什么也会出现一动不动的线和圆？',
+    question: '鼓边已经固定，鼓面内部为什么也会出现一动不动的线和圆？',
+    description: '用位移的正反两色和精确节点轨迹观察圆鼓的正常模。',
+    color: '#a5accb',
+    number: '628',
+    tag: '光电与波动',
+    related: ['standing-wave', 'spring-oscillation-lab', 'alternating-mass-chain'],
+    sources: [
+      {
+        title: 'Penn State acoustics · Vibrational modes of a circular membrane',
+        url: 'https://www.acs.psu.edu/drussell/demos/membranecircle/circle.html',
+      },
+    ],
+  },
+  {
+    slug: 'coupled-pendulum-energy',
+    name: '两只摆怎样把能量来回交接',
+    title: '只拉开左摆，右摆为何会接过几乎全部运动？',
+    question: '只拉开左摆，右摆为何会接过几乎全部运动？',
+    description: '观察轻弹簧的拉伸和两只摆的能量份额，从起摆追踪到回流。',
+    color: '#a5accb',
+    number: '627',
+    tag: '光电与波动',
+    related: ['pendulum', 'resonance', 'beats'],
+    sources: [
+      {
+        title: 'Penn State acoustics · Coupled oscillators demonstration',
+        url: 'https://www.acs.psu.edu/drussell/Demos/coupled/coupled.html',
+      },
+    ],
+  },
+  {
+    slug: 'alternating-mass-chain',
+    name: '轻重交替的链条为什么有频率空档',
+    title: '同一条弹簧链，为何某些振动频率没有对应的行波？',
+    question: '同一条弹簧链，为何某些振动频率没有对应的行波？',
+    description: '跟踪同一组轻重质量在两条振动分支中的运动与频率。',
+    color: '#a5accb',
+    number: '626',
+    tag: '光电与波动',
+    related: ['standing-wave', 'dispersive-wave-packet', 'coupled-pendulum-energy'],
+    sources: [
+      {
+        title: 'Oregon State physics course · Infinite one-dimensional diatomic chain',
+        url: 'https://sites.science.oregonstate.edu/physics/coursewikis/portfolioswiki/courses_lecture_pplec_pplecinf1ddiachain.html',
+      },
+    ],
+  },
+  {
+    slug: 'dispersive-wave-packet',
+    name: '波峰与波包为什么走不同的速度',
+    title: '一列移动的波究竟有多快，要追踪波峰还是整个波包？',
+    question: '一列移动的波究竟有多快，要追踪波峰还是整个波包？',
+    description: '标记同一个载波波峰和包络中心，再用色散观察波包展宽。',
+    color: '#a5accb',
+    number: '625',
+    tag: '光电与波动',
+    related: ['mechanical-wave-lab', 'surface-waves', 'alternating-mass-chain'],
+    sources: [
+      {
+        title: 'MIT 8.03 · Vibrations and waves, dispersive waves',
+        url: 'https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ef731c1b91d77a6db003f6c27e300d25_MIT8_03SCF16_Textbook.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'quarter-wave-retarder',
+    name: '波片怎样把直线振动变成圆',
+    title: '两分量的振幅没变，光的电场方向为什么开始转圈？',
+    question: '两分量的振幅没变，光的电场方向为什么开始转圈？',
+    description: '迎着光跟踪同一个电场箭头，从直线、椭圆看到圆。',
+    color: '#a5accb',
+    number: '624',
+    tag: '光电与波动',
+    related: ['polarization', 'polarization-evidence-lab', 'mach-zehnder-ports'],
+    sources: [
+      {
+        title: 'MIT 2.71 · Maxwell equations and polarization',
+        url: 'https://ocw.mit.edu/courses/2-71-optics-spring-2009/resources/mit2_71s09_lec14/',
+      },
+    ],
+  },
+  {
+    slug: 'michelson-coherence-envelope',
+    name: '白光干涉条纹为何只在一小段出现',
+    title: '光程差很小时能看见条纹，镜子多移一点，宽谱光为什么变成一片灰？',
+    question: '光程差很小时能看见条纹，镜子多移一点，宽谱光为什么变成一片灰？',
+    description: '以同一把光程尺对比宽谱和窄谱的条纹包络。',
+    color: '#a5accb',
+    number: '623',
+    tag: '光电与波动',
+    related: ['double-slit', 'mach-zehnder-ports', 'fabry-perot-etalon'],
+    sources: [
+      {
+        title: 'MIT optics demonstration · Coherence length and source spectrum',
+        url: 'https://ocw.mit.edu/courses/res-6-006-video-demonstrations-in-lasers-and-optics-spring-2008/resources/coherence-length-and-source-spectrum/',
+      },
+    ],
+  },
+  {
+    slug: 'fourier-plane-stop',
+    name: '在镜头之间滤掉细纹',
+    title: '挡在两枚镜头中间的遮光片，为什么能抹掉细纹，却留下大的明暗起伏？',
+    question: '挡在两枚镜头中间的遮光片，为什么能抹掉细纹，却留下大的明暗起伏？',
+    description: '把细纹对应到傅里叶面更远的光点，再看第二枚镜头重新组合它们。',
+    color: '#a5accb',
+    number: '622',
+    tag: '光电与波动',
+    related: ['fourier-transform', 'diffraction-grating', 'sobel-edges'],
+    sources: [
+      {
+        title: 'MIT 2.71 · The 4F system, binary amplitude and pupil masks',
+        url: 'https://ocw.mit.edu/courses/2-71-optics-spring-2009/resources/mit2_71s09_lec19/',
+      },
+    ],
+  },
+  {
+    slug: 'fresnel-zone-plate',
+    name: '透明和不透明的圆环怎样聚光',
+    title: '挡住一半环带，为什么某个位置的光反而更亮？',
+    question: '挡住一半环带，为什么某个位置的光反而更亮？',
+    description: '从开口环带追踪每个复振幅，让它们在指定距离同向相加。',
+    color: '#a5accb',
+    number: '621',
+    tag: '光电与波动',
+    related: ['airy-diffraction-rings', 'diffraction', 'fresnel-lens'],
+    sources: [
+      {
+        title: 'J. Wyant · Fresnel diffraction course notes',
+        url: 'https://wp.optics.arizona.edu/jcwyant/wp-content/uploads/sites/13/2016/08/FresnelDiffraction.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'achromatic-doublet',
+    name: '两枚透镜如何让红蓝光对上焦点',
+    title: '一种玻璃已经让红蓝光走散，为什么再添一枚透镜反而能把它们对齐？',
+    question: '一种玻璃已经让红蓝光走散，为什么再添一枚透镜反而能把它们对齐？',
+    description: '先测单片透镜的焦距差，再加上另一种玻璃的相反色散。',
+    color: '#a5accb',
+    number: '620',
+    tag: '光电与波动',
+    related: ['camera-lens', 'prism-dispersion', 'spherical-aberration'],
+    sources: [
+      {
+        title: 'MIT 2.71 · Chromatic aberration',
+        url: 'https://ocw.mit.edu/courses/2-71-optics-spring-2009/resources/mit2_71s09_lec08/',
+      },
+      {
+        title: 'SCHOTT · N-BK7 indices',
+        url: 'https://us.shop.schott.com/advanced-optics/en/Optical-Glass/SCHOTT-N-BK7/c/glass-SCHOTT%20N-BK7%C2%AE',
+      },
+      {
+        title: 'SCHOTT · N-F2 indices',
+        url: 'https://us.shop.schott.com/advanced-optics/en/Optical-Glass/N-F2/c/glass-N-F2',
+      },
+    ],
+  },
+  {
+    slug: 'coffee-cup-caustic',
+    name: '杯底那道弯弯的亮线',
+    title: '光几乎平行照进杯子，反射的亮线为什么会弯出尖端？',
+    question: '光几乎平行照进杯子，反射的亮线为什么会弯出尖端？',
+    description: '沿杯壁找相邻反射线几乎重合的地方，拼出那条亮痕。',
+    color: '#a5accb',
+    number: '619',
+    tag: '光电与波动',
+    related: ['spherical-aberration', 'refraction', 'fresnel-zone-plate'],
+    sources: [
+      {
+        title: 'Kicker · The caustic curve of a coffee cup',
+        url: 'https://people.math.harvard.edu/archive/21a_spring_06/exhibits/coffeecup/index.html',
+      },
+    ],
+  },
+  {
+    slug: 'mach-zehnder-ports',
+    name: '干涉让光换一个出口',
+    title: '在一条路里只改相位，为什么另一个出口会由暗变亮？',
+    question: '在一条路里只改相位，为什么另一个出口会由暗变亮？',
+    description: '跟一束光走过两个分束器，查看两条路怎样在两个出口分别相加。',
+    color: '#a5accb',
+    number: '618',
+    tag: '光电与波动',
+    related: ['quarter-wave-retarder', 'double-slit', 'fabry-perot-etalon'],
+    sources: [
+      {
+        title: 'MIT · Mach–Zehnder experiment',
+        url: 'https://www.mit.edu/~ashrstnv/mach-zehnder-interferometer.html',
+      },
+    ],
+  },
+  {
+    slug: 'fabry-perot-etalon',
+    name: '两面镜子怎样选出很窄的频率',
+    title: '如果镜子更容易反光，为什么透射峰仍能很高，还会更窄？',
+    question: '如果镜子更容易反光，为什么透射峰仍能很高，还会更窄？',
+    description: '扫过平行镜之间的多个共振，分开观察峰宽与峰间距。',
+    color: '#a5accb',
+    number: '617',
+    tag: '光电与波动',
+    related: ['thin-film-interference', 'mach-zehnder-ports', 'michelson-coherence-envelope'],
+    sources: [
+      {
+        title: 'MIT 6.974 · Resonator and interferometer notes',
+        url: 'https://live.ocw.mit.edu/courses/6-974-fundamentals-of-photonics-quantum-electronics-spring-2006/98fcc94d2216c26db424e294c28d459a_mirror_inter_thn.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'airy-diffraction-rings',
+    name: '圆孔怎样在光斑周围画出暗环',
+    title: '只打开一个圆孔，为什么中心亮斑外还有同心环？',
+    question: '只打开一个圆孔，为什么中心亮斑外还有同心环？',
+    description: '在同一观察平面追踪第一道暗环，看看孔缩小时整个光斑如何扩展。',
+    color: '#a5accb',
+    number: '616',
+    tag: '光电与波动',
+    related: ['diffraction', 'aperture', 'fresnel-zone-plate'],
+    sources: [
+      {
+        title: 'MIT 2.71 · Fraunhofer diffraction',
+        url: 'https://ocw.mit.edu/courses/2-71-optics-spring-2009/resources/mit2_71s09_lec17/',
+      },
+    ],
+  },
+  {
+    slug: 'optical-tunneling-gap',
+    name: '全反射留下的场怎样穿过空气隙',
+    title: '第一块玻璃本来会全反射，靠近第二块为什么又能透光？',
+    question: '第一块玻璃本来会全反射，靠近第二块为什么又能透光？',
+    description: '固定入射角，只挪动另一块玻璃，比较空气隙内的场与透射。',
+    color: '#a5accb',
+    number: '615',
+    tag: '光电与波动',
+    related: ['total-internal-reflection', 'optical-fiber', 'rectangular-waveguide-cutoff'],
+    sources: [
+      {
+        title:
+          'Azzam · Polarizing properties of symmetric trilayer stacks under frustrated total internal reflection',
+        url: 'https://opg.optica.org/ao/abstract.cfm?uri=ao-45-7-1650',
+      },
+    ],
+  },
+  {
+    slug: 'memoized-stairs',
+    name: '同一段台阶，为什么反复算？',
+    title: '每次能走一级或两级，怎样避免重复数同一段台阶的走法？',
+    question: '每次能走一级或两级，怎样避免重复数同一段台阶的走法？',
+    description: '打开递归调用树，找到重复出现的剩余台阶，再用缓存缩短树。',
+    color: '#9bb7a9',
+    number: '614',
+    tag: '算法与数据结构',
+    related: ['hanoi-recursion', 'coin-change-combinations'],
+    sources: [
+      {
+        title: 'MIT 6.006 · Memoization and subproblems',
+        url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2008/resources/lec19/',
+      },
+    ],
+  },
+  {
+    slug: 'coin-change-combinations',
+    name: '同一把硬币，为什么只数一次？',
+    title: '1 加 3 与 3 加 1 是同一种付法，怎样避免把次序也数进去？',
+    question: '1 加 3 与 3 加 1 是同一种付法，怎样避免把次序也数进去？',
+    description: '按面额逐行扩展计数，同一手硬币只会在一种递推路径中出现。',
+    color: '#9bb7a9',
+    number: '613',
+    tag: '算法与数据结构',
+    related: ['zero-one-knapsack', 'counting-sort'],
+    sources: [
+      {
+        title: 'University of Washington Bothell · Coin-change dynamic programming',
+        url: 'https://mgav-uwb.github.io/UWB-CSS-343-AU26/textbook/dp/algo-dp-patterns.html',
+      },
+    ],
+  },
+  {
+    slug: 'matrix-chain-order',
+    name: '矩阵乘积不变，工作量会变',
+    title: '三个矩阵乘在一起，为什么换括号能少算许多次？',
+    question: '三个矩阵乘在一起，为什么换括号能少算许多次？',
+    description: '用中间产物的尺寸解释两种乘法顺序的成本差。',
+    color: '#9bb7a9',
+    number: '612',
+    tag: '算法与数据结构',
+    related: ['heap-priority-queue', 'zero-one-knapsack'],
+    sources: [
+      {
+        title: 'MIT 6.006 · Matrix multiplication order and cost',
+        url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/3484e876d81aba07911a1109f5b5e81e_MIT6_006F11_lec21.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'patience-lis',
+    name: '一排牌堆藏着最长递增子序列',
+    title: '遇到小牌就盖住大牌，为什么反而能算出最长的递增子序列？',
+    question: '遇到小牌就盖住大牌，为什么反而能算出最长的递增子序列？',
+    description: '依次读牌，用各堆的最小末尾保留继续增长的机会。',
+    color: '#9bb7a9',
+    number: '611',
+    tag: '算法与数据结构',
+    related: ['longest-common-subsequence', 'binary-search'],
+    sources: [
+      {
+        title: 'Aldous and Diaconis · Patience sorting',
+        url: 'https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'weighted-interval-scheduling',
+    name: '时间表里，最早结束未必赢',
+    title: '预约之间不能重叠时，接到最多单和赚得最多是同一回事吗？',
+    question: '预约之间不能重叠时，接到最多单和赚得最多是同一回事吗？',
+    description: '在同一条时间轴上读出两种安排，比较“按结束时间挑”和“按总价值挑”。',
+    color: '#9bb7a9',
+    number: '610',
+    tag: '算法与数据结构',
+    related: ['interval-scheduling', 'zero-one-knapsack'],
+    sources: [
+      {
+        title: 'Cornell CS 4820 · Dynamic Programming I: Weighted Interval Scheduling',
+        url: 'https://courses.cs.cornell.edu/cs4820/2026fa/lectures/',
+      },
+    ],
+  },
+  {
+    slug: 'zero-one-knapsack',
+    name: '背包里每件物品只能拿一次',
+    title: '只看最贵的一件，为什么会错过更值钱的装法？',
+    question: '只看最贵的一件，为什么会错过更值钱的装法？',
+    description: '在同一张表里比较“装下这一件”和“把空间留给以前的物品”。',
+    color: '#9bb7a9',
+    number: '609',
+    tag: '算法与数据结构',
+    related: ['weighted-interval-scheduling', 'coin-change-combinations'],
+    sources: [
+      {
+        title: 'MIT 6.006 · Lecture 21: Knapsack',
+        url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2008/resources/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'mobius-strip-loop',
+    name: '沿莫比乌斯带绕一圈，怎样走到另一边',
+    title: '明明沿着环走了一整圈，为什么横向箭头回来时反了？',
+    question: '明明沿着环走了一整圈，为什么横向箭头回来时反了？',
+    description: '在扭转半圈、两端相接的曲面上搬运一枚标记，比较起始断面的一圈与两圈。',
+    color: '#b6a4c4',
+    number: '608',
+    tag: '数学与系统',
+    related: ['circle-inversion', 'spherical-geodesic'],
+    sources: [
+      {
+        title: 'UCLA Math 120A · Orientation and the Möbius band',
+        url: 'https://math.ucla.edu/~sucharit/120A-notes.html',
+      },
+    ],
+  },
+  {
+    slug: 'continued-fraction-convergents',
+    name: '怎样用分数从两边夹住根号二',
+    title: '多写一层连分数，为什么会让近似值换到真实值的另一侧？',
+    question: '多写一层连分数，为什么会让近似值换到真实值的另一侧？',
+    description: '在误差轴上交替放下根号二的有理近似，观察每轮变化把空隙缩短多少。',
+    color: '#b6a4c4',
+    number: '607',
+    tag: '数学与系统',
+    related: ['euclidean-algorithm', 'irrational-circle-rotation'],
+    sources: [
+      {
+        title: 'MIT OpenCourseWare · Periodic continued fractions',
+        url: 'https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/resources/mit18_781s12_lec20/',
+      },
+    ],
+  },
+  {
+    slug: 'modular-multiplication-clock',
+    name: '钟面上有的乘法为什么没法倒回去',
+    title: '同样在十二格上做乘法，为什么乘 5 能倒回，乘 4 却不行？',
+    question: '同样在十二格上做乘法，为什么乘 5 能倒回，乘 4 却不行？',
+    description: '用两排列线追踪十二个余数，辨认每个落点是否能找回唯一来源。',
+    color: '#b6a4c4',
+    number: '606',
+    tag: '数学与系统',
+    related: ['euclidean-algorithm', 'finite-urn'],
+    sources: [
+      {
+        title: 'MIT OpenCourseWare · Linear congruences',
+        url: 'https://ocw.mit.edu/courses/18-781-theory-of-numbers-spring-2012/resources/mit18_781s12_lec5/',
+      },
+    ],
+  },
+  {
+    slug: 'predator-prey-phase-orbit',
+    name: '捕食者为什么总要晚一点到峰值',
+    title: '猎物和捕食者互相影响，为什么两者的高峰不同时出现？',
+    question: '猎物和捕食者互相影响，为什么两者的高峰不同时出现？',
+    description: '把两种数量合成一枚相图上的标记，再用两条时间曲线找回先后关系。',
+    color: '#b6a4c4',
+    number: '605',
+    tag: '数学与系统',
+    related: ['bistable-phase-line', 'growth-logistic'],
+    sources: [
+      {
+        title: 'Harvard Math 1b · Systems of differential equations',
+        url: 'https://people.math.harvard.edu/~knill/teaching/fall2021/handouts/lecture34.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'bistable-phase-line',
+    name: '只看变化方向，能判断最后停在哪吗',
+    title: '三个平衡点都能让变化率归零，为什么只有两处能吸引附近的起点？',
+    question: '三个平衡点都能让变化率归零，为什么只有两处能吸引附近的起点？',
+    description: '把三次变化率曲线转成一条方向线，观察微小的起点偏差被推向不同结局。',
+    color: '#b6a4c4',
+    number: '604',
+    tag: '数学与系统',
+    related: ['forward-euler', 'potential-field-trap'],
+    sources: [
+      {
+        title: 'MIT OpenCourseWare · First order autonomous differential equations',
+        url: 'https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/first-order-autonomous-differential-equations/',
+      },
+    ],
+  },
+  {
+    slug: 'baker-map',
+    name: '把方形拉开、切开再叠回去',
+    title: '一张方形网格能回到原来的正方形，同时让里面的位置彻底重排吗？',
+    question: '一张方形网格能回到原来的正方形，同时让里面的位置彻底重排吗？',
+    description: '追踪面包师映射里两个半块和四枚标记的移动，验证面积守恒与位置重排。',
+    color: '#b6a4c4',
+    number: '603',
+    tag: '数学与系统',
+    related: ['affine-shear', 'determinant-orientation'],
+    sources: [
+      {
+        title: 'Daniel Arovas · Ergodicity and the approach to equilibrium',
+        url: 'https://courses.physics.ucsd.edu/2016/Winter/physics200b/LECTURES/CH05_ERGODIC.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'irrational-circle-rotation',
+    name: '同样顺着圆转，为什么有的步子不会回家',
+    title: '每一步都转同一种角度，圆周上的标记会一直增加吗？',
+    question: '每一步都转同一种角度，圆周上的标记会一直增加吗？',
+    description: '给两只转盘同样的步数，比较有理旋转的重复与无理旋转的新落点。',
+    color: '#b6a4c4',
+    number: '602',
+    tag: '数学与系统',
+    related: ['complex-roots-unity', 'continued-fraction-convergents'],
+    sources: [
+      {
+        title: 'University of Manchester · Examples of dynamical systems',
+        url: 'https://personalpages.manchester.ac.uk/staff/Charles.Walkden/ergodic-theory/lecture02.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'logistic-period-doubling',
+    name: '同一条递推式怎样分出周期',
+    title: '只把一个参数调大，为什么长期结果会从一个值分成两个、四个？',
+    question: '只把一个参数调大，为什么长期结果会从一个值分成两个、四个？',
+    description: '查看离散逻辑斯蒂映射的晚期轨迹，再把许多参数的轨迹叠成分岔图。',
+    color: '#b6a4c4',
+    number: '601',
+    tag: '数学与系统',
+    related: ['growth-logistic', 'newton-cycle'],
+    sources: [
+      {
+        title: 'Robert M. May · Simple mathematical models with very complicated dynamics',
+        url: 'https://mym.iimas.unam.mx/ramon/docs/May76.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'droplet-evaporation-square',
+    name: '半径翻倍的水滴能多活多久',
+    title: '空气条件相同，一滴水的半径翻倍，会晚多久消失？',
+    question: '空气条件相同，一滴水的半径翻倍，会晚多久消失？',
+    description: '并排跟踪两滴球形水滴，让半径与半径平方的变化互相校验。',
+    color: '#83aeb3',
+    number: '600',
+    tag: '热学与流体',
+    related: ['evaporative-cooling', 'diffusion'],
+    sources: [
+      {
+        title: 'Revisiting the d²-law for the evaporation of dilute droplets',
+        url: 'https://arxiv.org/abs/2104.06884',
+      },
+    ],
+  },
+  {
+    slug: 'hindered-settling',
+    name: '颗粒聚成一群为什么沉得更慢',
+    title: '同样大的颗粒，一起往下掉会和单颗一样快吗？',
+    question: '同样大的颗粒，一起往下掉会和单颗一样快吗？',
+    description: '让两支沉降柱以同一时间比较单颗与悬浮群体的平均沉速。',
+    color: '#83aeb3',
+    number: '599',
+    tag: '热学与流体',
+    related: ['stokes-drag', 'buoyancy'],
+    sources: [
+      {
+        title: 'J. F. Richardson and W. N. Zaki · Sedimentation and fluidisation',
+        url: 'https://garfield.library.upenn.edu/classics1979/A1979HZ20300001.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'lock-exchange-current',
+    name: '咸水放开后为什么贴着底部流',
+    title: '两边水面同高，抽开中间隔板后哪条流会在下面走？',
+    question: '两边水面同高，抽开中间隔板后哪条流会在下面走？',
+    description: '跟踪等深水槽中的密度分层和反向交换前沿。',
+    color: '#83aeb3',
+    number: '598',
+    tag: '热学与流体',
+    related: ['buoyancy', 'hydraulic-jump'],
+    sources: [
+      {
+        title: 'T. B. Benjamin · Gravity currents and related phenomena',
+        url: 'https://doi.org/10.1017/S0022112068000133',
+      },
+    ],
+  },
+  {
+    slug: 'layered-groundwater-flow',
+    name: '地下水沿层走和穿层走有何不同',
+    title: '每一层本身各向相同，叠在一起为何就沿层更好流？',
+    question: '每一层本身各向相同，叠在一起为何就沿层更好流？',
+    description: '在同一份双层剖面里，对照并联供水和串联穿层的有效导水率。',
+    color: '#83aeb3',
+    number: '597',
+    tag: '热学与流体',
+    related: ['soil-water-bucket', 'parallel-pipe-flow'],
+    sources: [
+      {
+        title: 'USGS · Hydraulic properties of layered sediments',
+        url: 'https://pubs.usgs.gov/wri/2001/4257/report.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'pipe-taylor-dispersion',
+    name: '示踪剂为什么沿管道越摊越开',
+    title: '同一股平均流速下，染料脉冲为何会变得更宽？',
+    question: '同一股平均流速下，染料脉冲为何会变得更宽？',
+    description: '把径向速度差和跨流线扩散接起来，观察长时间的轴向展宽。',
+    color: '#83aeb3',
+    number: '596',
+    tag: '热学与流体',
+    related: ['poiseuille-radius', 'diffusion'],
+    sources: [
+      {
+        title: 'MIT 1.061 · Shear Dispersion',
+        url: 'https://ocw.mit.edu/courses/1-061-transport-processes-in-the-environment-fall-2008/d5a72d6dea5a6c7bb24520939052812b_lec_08.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'liquid-jet-breakup',
+    name: '水线表面的哪些波纹会越长越大',
+    title: '表面张力通常抹平起伏，为什么一根液柱有时反而会长出细颈？',
+    question: '表面张力通常抹平起伏，为什么一根液柱有时反而会长出细颈？',
+    description: '比较相同液柱上的长波和短波，用线性模型找出不稳定边界。',
+    color: '#83aeb3',
+    number: '595',
+    tag: '热学与流体',
+    related: ['surface-tension-lab', 'capillary'],
+    sources: [
+      {
+        title: 'MIT · John W. M. Bush, Fluid Jets',
+        url: 'https://thales.mit.edu/bush/wp-content/uploads/2021/03/Lec11-slides.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'rotating-bucket-surface',
+    name: '旋转的水面为什么凹下去',
+    title: '一桶水和桶一起匀速转时，为什么中间低、边上高？',
+    question: '一桶水和桶一起匀速转时，为什么中间低、边上高？',
+    description: '以圆桶轴心为参照，追踪维持圆周运动的压力梯度如何改变液面。',
+    color: '#83aeb3',
+    number: '594',
+    tag: '热学与流体',
+    related: ['centripetal-force-lab', 'hydrostatic-pressure'],
+    sources: [
+      {
+        title: 'MIT OpenCourseWare · Rotating bucket demonstration',
+        url: 'https://www.youtube.com/watch?v=WLHAaaGHfe8',
+      },
+    ],
+  },
+  {
+    slug: 'oscillatory-stokes-layer',
+    name: '来回推的底板能带动多深',
+    title: '底板改成反复来回运动，为什么流体深处几乎不动？',
+    question: '底板改成反复来回运动，为什么流体深处几乎不动？',
+    description: '跟踪流体速度的换向和相位，比较往复频率对受影响液层的作用。',
+    color: '#83aeb3',
+    number: '593',
+    tag: '热学与流体',
+    related: ['impulsive-plate-flow', 'daily-ground-temperature'],
+    sources: [
+      {
+        title: 'MIT 2.25 · Stokes problems, solution notes',
+        url: 'https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/resources/problem-set-solutions/',
+      },
+    ],
+  },
+  {
+    slug: 'impulsive-plate-flow',
+    name: '板先动，流体多快跟上',
+    title: '一块底板突然启动，远处的液体会立刻一起动吗？',
+    question: '一块底板突然启动，远处的液体会立刻一起动吗？',
+    description: '在液体剖面上追踪速度从壁面向内扩散的过程。',
+    color: '#83aeb3',
+    number: '592',
+    tag: '热学与流体',
+    related: ['viscosity-layers', 'heat-conduction'],
+    sources: [
+      {
+        title: 'MIT 2.25 · Stokes problems, solution notes',
+        url: 'https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/resources/problem-set-solutions/',
+      },
+    ],
+  },
+  {
+    slug: 'skip-list',
+    name: '跳表的快车道什么时候该下去',
+    title: '一条有序链表怎样用几层捷径跳过大部分元素？',
+    question: '一条有序链表怎样用几层捷径跳过大部分元素？',
+    description: '从最高层出发，在下一步会越过目标时下降一层。',
+    color: '#9bb7a9',
+    number: '591',
+    tag: '算法与数据结构',
+    related: ['binary-search', 'avl-tree-rotation'],
+    sources: [
+      {
+        title: 'Pat Morin · SkiplistSSet search',
+        url: 'https://opendatastructures.org/ods-java/4_2_SkiplistSSet_Efficient_.html',
+      },
+      {
+        title: 'William Pugh · Skip Lists',
+        url: 'https://doi.org/10.1145/78973.78977',
+      },
+    ],
+  },
+  {
+    slug: 'monotone-stack',
+    name: '单调栈怎样跳过不会挡路的柱子',
+    title: '怎样知道今天的价格，已经连续超过了之前几天？',
+    question: '怎样知道今天的价格，已经连续超过了之前几天？',
+    description: '追踪上一个更高的价格，看较矮的障碍为何可以从栈中移除。',
+    color: '#9bb7a9',
+    number: '590',
+    tag: '算法与数据结构',
+    related: ['depth-first-search', 'prefix-sums'],
+    sources: [
+      {
+        title: 'University of Chicago · Stacks and Stock Span',
+        url: 'https://classes.cs.uchicago.edu/archive/2019/fall/30121-1/lecture-examples/Stacks_and_Stock_Span.html',
+      },
+    ],
+  },
+  {
+    slug: 'ring-buffer',
+    name: '固定数组怎样绕回去排队',
+    title: '前面的物品取走以后，后面的物品是否要整个向前挪？',
+    question: '前面的物品取走以后，后面的物品是否要整个向前挪？',
+    description: '让读写位置沿槽位绕行，观察物理地址改变时先进先出怎样保持。',
+    color: '#9bb7a9',
+    number: '589',
+    tag: '算法与数据结构',
+    related: ['dynamic-array-growth', 'memory-cache'],
+    sources: [
+      {
+        title: 'Pat Morin · ArrayQueue',
+        url: 'https://opendatastructures.org/ods-java/2_3_ArrayQueue_Array_Based_.html',
+      },
+    ],
+  },
+  {
+    slug: 'dynamic-array-growth',
+    name: '动态数组为什么成倍扩容',
+    title: '偶尔要把全部物品搬一遍，为何平均下来追加仍然很便宜？',
+    question: '偶尔要把全部物品搬一遍，为何平均下来追加仍然很便宜？',
+    description: '把追加变成看得见的搬运，比较单次尖峰和整段累计成本。',
+    color: '#9bb7a9',
+    number: '588',
+    tag: '算法与数据结构',
+    related: ['ring-buffer', 'memory-cache'],
+    sources: [
+      {
+        title: 'Pat Morin · ArrayStack · Growing and Shrinking',
+        url: 'https://opendatastructures.org/ods-java/2_1_ArrayStack_Fast_Stack_O.html',
+      },
+    ],
+  },
+  {
+    slug: 'linear-probing',
+    name: '哈希槽冲突后，查找该走多远？',
+    title: '两个键跳到同一个槽，后放进去的键还能被准确找到吗？',
+    question: '两个键跳到同一个槽，后放进去的键还能被准确找到吗？',
+    description: '让冲突的键向后探测，跟到数组尾端，再绕回第一个槽。',
+    color: '#9bb7a9',
+    number: '587',
+    tag: '算法与数据结构',
+    related: ['hash', 'dynamic-array-growth'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Hash tables',
+        url: 'https://algs4.cs.princeton.edu/34hash/',
+      },
+    ],
+  },
+  {
+    slug: 'avl-tree-rotation',
+    name: '二叉搜索树怎样原地转身',
+    title: '把一段搜索树转过来，为什么仍然能按原来的顺序查找？',
+    question: '把一段搜索树转过来，为什么仍然能按原来的顺序查找？',
+    description: '跟住三个键的横向次序，看两次局部旋转怎样消除失衡。',
+    color: '#9bb7a9',
+    number: '586',
+    tag: '算法与数据结构',
+    related: ['binary-search', 'heap-priority-queue'],
+    sources: [
+      {
+        title: 'MIT 6.006 · Lecture 4: Balanced Binary Search Trees',
+        url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2008/resources/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'napoleons-triangle',
+    name: '任意三角形里藏着一个等边三角形',
+    title: '原三角形已经明显不对称，哪三个点还会一直等距？',
+    question: '原三角形已经明显不对称，哪三个点还会一直等距？',
+    description: '把等边三角形外建在三条边上，让三个中心的距离接受同一把尺的检验。',
+    color: '#b6a4c4',
+    number: '585',
+    tag: '数学与系统',
+    related: ['euler-line', 'pythagorean-dissection'],
+    sources: [
+      {
+        title: 'University of Washington · Napoleon’s Theorem',
+        url: 'https://sites.math.washington.edu/~king/coursedir/m444a03/notes/12-05-Napoleon-Fermat.html',
+      },
+    ],
+  },
+  {
+    slug: 'projective-cross-ratio',
+    name: '透视压缩后，四个点还保留什么',
+    title: '透视会歪曲长度和普通的比例，有什么数仍保持不变？',
+    question: '透视会歪曲长度和普通的比例，有什么数仍保持不变？',
+    description: '沿共点射线投影四枚等距标记，比较随着接收尺转角变化的间隔与交比。',
+    color: '#b6a4c4',
+    number: '584',
+    tag: '数学与系统',
+    related: ['stereographic-projection', 'camera-lens'],
+    sources: [
+      {
+        title: 'Clemson University · Demonstration of Cross Ratio',
+        url: 'https://cecas.clemson.edu/~stb/projective/node25.html',
+      },
+    ],
+  },
+  {
+    slug: 'conic-slices',
+    name: '同一只圆锥切出四种曲线',
+    title: '转一下切面，封闭的圆怎么会变成两条分开的曲线？',
+    question: '转一下切面，封闭的圆怎么会变成两条分开的曲线？',
+    description: '沿双圆锥旋转同一个截面，追踪切面穿过几侧锥体。',
+    color: '#b6a4c4',
+    number: '583',
+    tag: '数学与系统',
+    related: ['parabola-fold', 'ellipse-string-lab'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Conic sections',
+        url: 'https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections',
+      },
+    ],
+  },
+  {
+    slug: 'spherical-geodesic',
+    name: '同一纬度之间的最短路线',
+    title: '两个地方纬度相同，沿纬线走一定最短吗？',
+    question: '两个地方纬度相同，沿纬线走一定最短吗？',
+    description: '在球面上对照固定纬度的路线与过球心平面切出来的短弧。',
+    color: '#b6a4c4',
+    number: '582',
+    tag: '数学与系统',
+    related: ['spherical-excess', 'celestial-observations'],
+    sources: [
+      {
+        title: 'Physically Based Rendering · Spherical geometry',
+        url: 'https://www.pbr-book.org/4ed/Geometry_and_Transformations/Spherical_Geometry',
+      },
+    ],
+  },
+  {
+    slug: 'stereographic-projection',
+    name: '球面北极为何被投到无穷远',
+    title: '球上的蓝点只挪一点，为什么平面落点能跑得很远？',
+    question: '球上的蓝点只挪一点，为什么平面落点能跑得很远？',
+    description: '看穿过球顶与蓝点的投影线，追踪它与赤道平面的交点。',
+    color: '#b6a4c4',
+    number: '581',
+    tag: '数学与系统',
+    related: ['circle-inversion', 'spherical-geodesic'],
+    sources: [
+      {
+        title: 'Harvard Math 213a · The Riemann sphere',
+        url: 'https://people.math.harvard.edu/~ctm/home/text/class/harvard/213a/10/html/home/course/course.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'barycentric-coordinates',
+    name: '用三块面积找到一点',
+    title: '只知道一个点把三角形切成三块，能重新找到那个点吗？',
+    question: '只知道一个点把三角形切成三块，能重新找到那个点吗？',
+    description: '追踪同一个移动点，让三个带符号的面积比例成为相对于顶点的位置权重。',
+    color: '#b6a4c4',
+    number: '580',
+    tag: '数学与系统',
+    related: ['shoelace-area', 'bilinear-resampling'],
+    sources: [
+      {
+        title: 'Caltech CS 171 · Barycentric coordinates',
+        url: 'https://courses.cms.caltech.edu/cs171/assignments/hw2/hw2-notes/notes-hw2.html',
+      },
+    ],
+  },
+  {
+    slug: 'eigenvector-power-iteration',
+    name: '反复变换，为什么留下一个方向',
+    title: '每次都把箭头归一化，强方向怎样仍会逐步显出来？',
+    question: '每次都把箭头归一化，强方向怎样仍会逐步显出来？',
+    description: '以固定矩阵反复伸展两坐标，把方向变化画在同一段单位圆弧上。',
+    color: '#b6a4c4',
+    number: '579',
+    tag: '数学与系统',
+    related: ['principal-components', 'determinant-orientation'],
+    sources: [
+      {
+        title: 'Cornell CS 6210 · Power and subspace iteration',
+        url: 'https://www.cs.cornell.edu/courses/cs6210/2025fa/lec/2025-10-27.html',
+      },
+    ],
+  },
+  {
+    slug: 'determinant-orientation',
+    name: '面积怎么会带负号',
+    title: '平行四边形为什么一经压扁再展开，行列式的符号就换了？',
+    question: '平行四边形为什么一经压扁再展开，行列式的符号就换了？',
+    description: '保持第一个列向量固定，让第二个向量越过它，观察有向面积穿过零。',
+    color: '#b6a4c4',
+    number: '578',
+    tag: '数学与系统',
+    related: ['affine-shear', 'shoelace-area'],
+    sources: [
+      {
+        title: 'Gilbert Strang · Determinants and Volume',
+        url: 'https://math.mit.edu/~gs/LectureNotes/',
+      },
+    ],
+  },
+  {
+    slug: 'complex-roots-unity',
+    name: '为什么复数根排成正多边形',
+    title: '把不同的复数乘方，怎样才能都回到 1？',
+    question: '把不同的复数乘方，怎样才能都回到 1？',
+    description: '在复平面上把每一整圈分成 n 段，查看 n 次乘方如何把所有这些点送回 1。',
+    color: '#b6a4c4',
+    number: '577',
+    tag: '数学与系统',
+    related: ['circle-sector-area', 'fourier-transform', 'irrational-circle-rotation'],
+    sources: [
+      {
+        title: 'OpenStax · Polar form of complex numbers',
+        url: 'https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-5-polar-form-of-complex-numbers',
+      },
+    ],
+  },
+  {
+    slug: 'radiation-shields',
+    name: '屏板为什么能挡辐射热',
+    title: '屏板自己也会变热，为什么放在中间仍有效？',
+    question: '屏板自己也会变热，为什么放在中间仍有效？',
+    description: '剖开真空中的平行热面，比较没有屏板和多层屏板的稳态净热流。',
+    color: '#83aeb3',
+    number: '576',
+    tag: '热学与流体',
+    related: ['heat-radiation', 'blackbody-lab'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'self-heating-slab',
+    name: '两面一样冷，中间为什么更热',
+    title: '厚板两面保持同温，哪里会先逼近最高温？',
+    question: '厚板两面保持同温，哪里会先逼近最高温？',
+    description: '从内部均匀生热出发，画出温度曲线和穿过每一截面的不同热通量。',
+    color: '#83aeb3',
+    number: '575',
+    tag: '热学与流体',
+    related: ['heat-conduction', 'thermal-expansion'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'daily-ground-temperature',
+    name: '地下什么时候最热',
+    title: '下午地表到顶时，地下为何还要继续升温？',
+    question: '下午地表到顶时，地下为何还要继续升温？',
+    description: '把同一天的地表与地下温度叠起来，测量日周期进入土壤的衰减与推迟。',
+    color: '#83aeb3',
+    number: '574',
+    tag: '热学与流体',
+    related: ['seasons', 'heat-conduction', 'oscillatory-stokes-layer'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'layered-wall-heat',
+    name: '一层薄保温板为什么管用',
+    title: '温差固定时，哪一层墙最能阻挡热流？',
+    question: '温差固定时，哪一层墙最能阻挡热流？',
+    description: '在墙的截面上接起两段温度线，追踪热阻怎样分配温差。',
+    color: '#83aeb3',
+    number: '573',
+    tag: '热学与流体',
+    related: ['heat-conduction', 'thermal-touch-effusivity'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'thermal-touch-effusivity',
+    name: '同温的金属摸起来为何更冷',
+    title: '材料都在室温，指尖究竟在感受什么？',
+    question: '材料都在室温，指尖究竟在感受什么？',
+    description: '把接触后的温度剖面放大，看两种材料如何争夺同一界面温度。',
+    color: '#83aeb3',
+    number: '572',
+    tag: '热学与流体',
+    related: ['heat-conduction', 'thermal-measurement-lab'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'lumped-sphere-cooling',
+    name: '两个金属球，谁先冷下来',
+    title: '大球表面积更大，为什么降温反而慢？',
+    question: '大球表面积更大，为什么降温反而慢？',
+    description: '并排观察同材质的球，比较储热的体积与散热的面积。',
+    color: '#83aeb3',
+    number: '571',
+    tag: '热学与流体',
+    related: ['heat-conduction', 'thermal-process-lab'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'heat-sink-fin',
+    name: '散热翅片越长越合算吗',
+    title: '翅片多伸出一截，能多带走多少热？',
+    question: '翅片多伸出一截，能多带走多少热？',
+    description: '从热底座追踪一片翅片的温度，比较沿途散热和末端收益。',
+    color: '#83aeb3',
+    number: '570',
+    tag: '热学与流体',
+    related: ['heat-conduction', 'counterflow-exchanger'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'counterflow-exchanger',
+    name: '两股水反着走，为什么换热更彻底',
+    title: '同一块换热面，两股水改为逆向流动会怎样？',
+    question: '同一块换热面，两股水改为逆向流动会怎样？',
+    description: '把冷热流体的温度沿同一面壁展开，比较同向和逆向布置。',
+    color: '#83aeb3',
+    number: '569',
+    tag: '热学与流体',
+    related: ['refrigerator', 'heat-conduction'],
+    sources: [
+      {
+        title: 'J. H. Lienhard IV and V · A Heat Transfer Textbook',
+        url: 'https://ahtt.mit.edu/',
+      },
+    ],
+  },
+  {
+    slug: 'rectangular-waveguide-cutoff',
+    name: '金属波导为什么挡住低频',
+    title: '金属管明明是通的，为什么频率过低，波却走不过去？',
+    question: '金属管明明是通的，为什么频率过低，波却走不过去？',
+    description: '追踪同一个横向电场模式，它随驱动频率由消退变为沿轴行进。',
+    color: '#a5accb',
+    number: '568',
+    tag: '光电与波动',
+    related: ['optical-tunneling-gap', 'standing-wave', 'cable-pulse-reflection'],
+    sources: [
+      {
+        title: 'MIT 6.013 · Electromagnetic waves, Chapter 9',
+        url: 'https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/318e025511f2c95bb95b6322b30f9c06_MIT6_013S09_chap09.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'coaxial-electric-field',
+    name: '同轴电缆把直流电场圈在哪里',
+    title: '内导体带电时，为什么理想同轴线的外面没有径向电场？',
+    question: '内导体带电时，为什么理想同轴线的外面没有径向电场？',
+    description: '用同一半径把同轴截面和电场曲线对起来，从内部追踪到屏蔽外。',
+    color: '#a5accb',
+    number: '567',
+    tag: '光电与波动',
+    related: ['cable-pulse-reflection', 'capacitor-fields', 'electric-field-mapping'],
+    sources: [
+      {
+        title: 'MIT 8.02 · Cylindrical capacitor, §5.2.2',
+        url: 'https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/resources/chap5capacitance/',
+      },
+    ],
+  },
+  {
+    slug: 'common-mode-rejection',
+    name: '两路电压一起晃动，怎样留下差值',
+    title: '两根线都带着同样的干扰，差分读取还能找回信号吗？',
+    question: '两根线都带着同样的干扰，差分读取还能找回信号吗？',
+    description: '同屏对照两路输入和差分输出，分辨有用差值及共模漏入。',
+    color: '#a5accb',
+    number: '566',
+    tag: '光电与波动',
+    related: ['op-amp-feedback', 'wheatstone-bridge', 'noise'],
+    sources: [
+      {
+        title: 'Analog Devices · Common-mode signals and instrumentation amplifiers',
+        url: 'https://www.analog.com/en/resources/technical-articles/common-mode-instrumentation-amplifiers.html',
+      },
+    ],
+  },
+  {
+    slug: 'conductor-skin-depth',
+    name: '高频电流为何挤到铜的表面',
+    title: '铜里面明明也是铜，频率升高时，为什么电流集中在外层？',
+    question: '铜里面明明也是铜，频率升高时，为什么电流集中在外层？',
+    description: '用连续剖面和一个随频率移动的探针解释趋肤深度。',
+    color: '#a5accb',
+    number: '565',
+    tag: '光电与波动',
+    related: ['eddy-current-lab', 'induction-cooktop', 'coaxial-electric-field'],
+    sources: [
+      {
+        title: 'MIT 6.013 · Electromagnetic waves, Chapter 9',
+        url: 'https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/318e025511f2c95bb95b6322b30f9c06_MIT6_013S09_chap09.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'cable-pulse-reflection',
+    name: '电压脉冲撞到电缆末端',
+    title: '电缆的负载换一只电阻，为什么回来的脉冲可能翻转？',
+    question: '电缆的负载换一只电阻，为什么回来的脉冲可能翻转？',
+    description: '保持入射脉冲不变，用终端电阻控制回波的方向与幅度。',
+    color: '#a5accb',
+    number: '564',
+    tag: '光电与波动',
+    related: ['load-power-transfer', 'rectangular-waveguide-cutoff', 'coaxial-electric-field'],
+    sources: [
+      {
+        title: 'MIT · Electromagnetic Fields and Energy, Chapter 14',
+        url: 'https://ocw.mit.edu/courses/res-6-001-electromagnetic-fields-and-energy-spring-2008/pages/chapter-14/',
+      },
+    ],
+  },
+  {
+    slug: 'diode-wave-limiter',
+    name: '二极管怎样削平波峰',
+    title: '让二极管跨在信号线上，为什么只有波峰被削掉？',
+    question: '让二极管跨在信号线上，为什么只有波峰被削掉？',
+    description: '从输出开始偏离输入的位置追踪导通，观察限幅后的平顶和平底。',
+    color: '#a5accb',
+    number: '563',
+    tag: '光电与波动',
+    related: ['diode-junction', 'rectifier', 'dynamic-compression'],
+    sources: [
+      {
+        title: 'Analog Devices · Diodes and diode circuits',
+        url: 'https://ez.analog.com/adiacademy/university-program/a/studentzone-articles/SA1003/adalm2000-diodes-and-diode-circuits',
+      },
+    ],
+  },
+  {
+    slug: 'series-rlc-resonance',
+    name: '线圈与电容怎样在谐振点抵消',
+    title: '线圈和电容两端都有电压，为什么在某个频率下总电流反而最大？',
+    question: '线圈和电容两端都有电压，为什么在某个频率下总电流反而最大？',
+    description: '对比分向的两支电抗箭头和同一电路电流的峰值。',
+    color: '#a5accb',
+    number: '562',
+    tag: '光电与波动',
+    related: ['resonance', 'ac-circuit-lab', 'inductor-transient'],
+    sources: [
+      {
+        title: 'MIT 8.02 · AC circuits, §12.3',
+        url: 'https://ocw.mit.edu/courses/8-02t-electricity-and-magnetism-spring-2005/77f396b6d9907db677e2b94da90613be_cha12ac_circuits.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'resistor-ladder-dac',
+    name: '两种电阻怎样把二进制变成电压',
+    title: '四个位的权重相差八倍，梯形电路为何只用两种电阻？',
+    question: '四个位的权重相差八倍，梯形电路为何只用两种电阻？',
+    description: '沿 R–2R 梯形网络追踪各位独立贡献，再观察进位处的一小步。',
+    color: '#a5accb',
+    number: '561',
+    tag: '光电与波动',
+    related: ['binary-adder', 'pcm-quantization', 'loaded-voltage-divider'],
+    sources: [
+      {
+        title: 'Analog Devices · Basic DAC architectures, voltage-mode ladder',
+        url: 'https://www.analog.com/media/en/training-seminars/tutorials/MT-015.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'load-power-transfer',
+    name: '负载怎样拿到最多功率',
+    title: '负载越小，电流越大，它得到的功率也越大吗？',
+    question: '负载越小，电流越大，它得到的功率也越大吗？',
+    description: '在同一电源上从短路扫到较大电阻，找出功率峰与效率的区别。',
+    color: '#a5accb',
+    number: '560',
+    tag: '光电与波动',
+    related: ['loaded-voltage-divider', 'battery-emf-lab', 'cable-pulse-reflection'],
+    sources: [
+      {
+        title: 'MIT 6.01 · Circuit abstractions',
+        url: 'https://ocw.mit.edu/courses/6-01sc-introduction-to-electrical-engineering-and-computer-science-i-spring-2011/pages/unit-3-circuits/circuit-abstractions/',
+      },
+    ],
+  },
+  {
+    slug: 'loaded-voltage-divider',
+    name: '分压器接上负载以后',
+    title: '两只相同的电阻，为何不总能把电压对半分？',
+    question: '两只相同的电阻，为何不总能把电压对半分？',
+    description: '追踪分压结点新出现的支路，看看取电怎样改写原来的电阻比。',
+    color: '#a5accb',
+    number: '559',
+    tag: '光电与波动',
+    related: ['load-power-transfer', 'wheatstone-bridge', 'multimeter-lab'],
+    sources: [
+      {
+        title: 'MIT 6.01 · Circuit abstractions',
+        url: 'https://ocw.mit.edu/courses/6-01sc-introduction-to-electrical-engineering-and-computer-science-i-spring-2011/pages/unit-3-circuits/circuit-abstractions/',
+      },
+    ],
+  },
+  {
+    slug: 'euler-trail',
+    name: '一笔画的路线，为什么要倒着记？',
+    title: '先走到死路，还能找出每条边都只用一次的一笔画吗？',
+    question: '先走到死路，还能找出每条边都只用一次的一笔画吗？',
+    description: '追踪试走和确定顺序的两种状态，看支路怎样插回到最终路线。',
+    color: '#9bb7a9',
+    number: '558',
+    tag: '算法与数据结构',
+    related: ['depth-first-search', 'graph-bridges'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Eulerian path implementation',
+        url: 'https://algs4.cs.princeton.edu/41graph/EulerianPath.java.html',
+      },
+    ],
+  },
+  {
+    slug: 'graph-bridges',
+    name: '哪条路关掉会断开两边？',
+    title: '一条边的两个端点之间，还有没有路可走？',
+    question: '一条边的两个端点之间，还有没有路可走？',
+    description: '逐条关闭小图里的连线，让从同一端出发的搜索显示可绕行的区域。',
+    color: '#9bb7a9',
+    number: '557',
+    tag: '算法与数据结构',
+    related: ['depth-first-search', 'breadth-first-search'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Bridge implementation',
+        url: 'https://algs4.cs.princeton.edu/41graph/Bridge.java.html',
+      },
+    ],
+  },
+  {
+    slug: 'bipartite-matching',
+    name: '为了多配一组，先换一组',
+    title: '想要的座位已经有人，怎样让两个人都获得可接受的座位？',
+    question: '想要的座位已经有人，怎样让两个人都获得可接受的座位？',
+    description: '沿交替路径改派位置，让一个被卡住的人走到一个空座。',
+    color: '#9bb7a9',
+    number: '556',
+    tag: '算法与数据结构',
+    related: ['max-flow', 'heap-priority-queue', 'deferred-acceptance'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Bipartite matching implementation',
+        url: 'https://algs4.cs.princeton.edu/65reductions/BipartiteMatching.java.html',
+      },
+      {
+        title: 'Cornell CS 4820 · Network Flow IV: Bipartite Matching',
+        url: 'https://courses.cs.cornell.edu/cs4820/2026fa/lectures/',
+      },
+    ],
+  },
+  {
+    slug: 'floyd-warshall',
+    name: '放开一个中转站',
+    title: '允许经过一个新中转站，为什么能同时改进许多条路线？',
+    question: '允许经过一个新中转站，为什么能同时改进许多条路线？',
+    description: '跟随一行和一列，看它们怎样更新整个最短路矩阵。',
+    color: '#9bb7a9',
+    number: '555',
+    tag: '算法与数据结构',
+    related: ['bellman-ford', 'dijkstra'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · FloydWarshall implementation',
+        url: 'https://algs4.cs.princeton.edu/44sp/FloydWarshall.java.html',
+      },
+    ],
+  },
+  {
+    slug: 'bellman-ford',
+    name: '允许负边的最短路',
+    title: '多走一段能返还费用时，为什么还要重新估计已经到过的地方？',
+    question: '多走一段能返还费用时，为什么还要重新估计已经到过的地方？',
+    description: '把最短路分成一层层的边数预算，看负边怎样在后来的轮次改变答案。',
+    color: '#9bb7a9',
+    number: '554',
+    tag: '算法与数据结构',
+    related: ['dijkstra', 'floyd-warshall'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Shortest paths',
+        url: 'https://algs4.cs.princeton.edu/44sp/',
+      },
+    ],
+  },
+  {
+    slug: 'prim-frontier',
+    name: '普里姆算法的生长边界',
+    title: '图里最便宜的边，为什么有时要晚一点选？',
+    question: '图里最便宜的边，为什么有时要晚一点选？',
+    description: '把已接入的节点与外部隔开，每次从跨越边界的边里选一条。',
+    color: '#9bb7a9',
+    number: '553',
+    tag: '算法与数据结构',
+    related: ['kruskal-mst', 'dijkstra'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Minimum spanning trees',
+        url: 'https://algs4.cs.princeton.edu/43mst/',
+      },
+    ],
+  },
+  {
+    slug: 'depth-first-search',
+    name: '深度优先搜索',
+    title: '走到没有新路的地方，搜索怎样知道该退回哪里？',
+    question: '走到没有新路的地方，搜索怎样知道该退回哪里？',
+    description: '跟随一条搜索路径，观察栈怎样记录还没处理完的分叉。',
+    color: '#9bb7a9',
+    number: '552',
+    tag: '算法与数据结构',
+    related: ['breadth-first-search', 'graph-bridges', 'euler-trail', 'monotone-stack'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Undirected graphs',
+        url: 'https://algs4.cs.princeton.edu/41graph/',
+      },
+    ],
+  },
+  {
+    slug: 'improper-tail-area',
+    name: '无限长的曲线，面积会有限吗',
+    title: '曲线都贴近零，为什么一条尾巴还能积出无限面积？',
+    question: '曲线都贴近零，为什么一条尾巴还能积出无限面积？',
+    description: '把横轴切成依次翻倍的区间，直接比较每一段对总面积的贡献。',
+    color: '#b6a4c4',
+    number: '551',
+    tag: '数学与系统',
+    related: ['signed-accumulation', 'reuleaux-width'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Improper integrals',
+        url: 'https://openstax.org/books/calculus-volume-2/pages/3-7-improper-integrals',
+      },
+    ],
+  },
+  {
+    slug: 'implicit-circle-tangent',
+    name: '圆上的斜率何时失效',
+    title: '切线竖起来时，圆上的局部方向消失了吗？',
+    question: '切线竖起来时，圆上的局部方向消失了吗？',
+    description: '沿单位圆移动接触点，同时追踪始终垂直的半径和切线。',
+    color: '#b6a4c4',
+    number: '550',
+    tag: '数学与系统',
+    related: ['secant-limit', 'circle-sector-area'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Implicit differentiation',
+        url: 'https://openstax.org/books/calculus-volume-1/pages/3-8-implicit-differentiation',
+      },
+    ],
+  },
+  {
+    slug: 'forward-euler',
+    name: '欧拉法怎样一步步追踪曲线',
+    title: '冷却规律一直给得出斜率，为什么一步太长会算出降到室温以下？',
+    question: '冷却规律一直给得出斜率，为什么一步太长会算出降到室温以下？',
+    description: '让同一条温差方程走粗细不同的切线步，与精确冷却解同图比较。',
+    color: '#b6a4c4',
+    number: '549',
+    tag: '数学与系统',
+    related: ['secant-limit', 'thermal-process-lab', 'bistable-phase-line'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Direction fields and numerical methods',
+        url: 'https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods',
+      },
+    ],
+  },
+  {
+    slug: 'newton-cycle',
+    name: '牛顿法为什么会走成循环',
+    title: '每一步都沿切线找零点，能保证越来越近吗？',
+    question: '每一步都沿切线找零点，能保证越来越近吗？',
+    description: '追踪三次函数的切线落点，对照收敛轨迹与精确的两点循环。',
+    color: '#b6a4c4',
+    number: '548',
+    tag: '数学与系统',
+    related: ['secant-limit', 'gradient-descent'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Newton’s method',
+        url: 'https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method',
+      },
+    ],
+  },
+  {
+    slug: 'sine-taylor-polynomial',
+    name: '让多项式模仿正弦',
+    title: '一条直线碰巧和正弦相切，怎样让两者在更远处也贴近？',
+    question: '一条直线碰巧和正弦相切，怎样让两者在更远处也贴近？',
+    description: '在原点逐层匹配变化率，并在远处用误差线查看新增项的作用。',
+    color: '#b6a4c4',
+    number: '547',
+    tag: '数学与系统',
+    related: ['secant-limit', 'fourier-transform'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Taylor and Maclaurin series',
+        url: 'https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series',
+      },
+    ],
+  },
+  {
+    slug: 'midpoint-quadrature',
+    name: '拿矩形量曲边面积',
+    title: '矩形越切越细，漏掉的面积减得有多快？',
+    question: '矩形越切越细，漏掉的面积减得有多快？',
+    description: '让每个矩形只问曲线区间中点的高度，然后对照二次曲线的精确面积。',
+    color: '#b6a4c4',
+    number: '546',
+    tag: '数学与系统',
+    related: ['signed-accumulation', 'shoelace-area'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Numerical integration',
+        url: 'https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration',
+      },
+    ],
+  },
+  {
+    slug: 'signed-accumulation',
+    name: '面积如何变成累计量',
+    title: '曲线还在往下走，累计量为什么先上升？',
+    question: '曲线还在往下走，累计量为什么先上升？',
+    description: '把同一时刻的净流入率与累计量并排对照，用颜色区分增加与抵消。',
+    color: '#b6a4c4',
+    number: '545',
+    tag: '数学与系统',
+    related: ['integrator-windup', 'prefix-sums'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Fundamental theorem',
+        url: 'https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus',
+      },
+    ],
+  },
+  {
+    slug: 'secant-limit',
+    name: '当割线变成切线',
+    title: '两个点合到一起，斜率怎么还能确定？',
+    question: '两个点合到一起，斜率怎么还能确定？',
+    description: '追踪抛物线上移动的一点，看两点的平均变化率趋于同一个局部方向。',
+    color: '#b6a4c4',
+    number: '544',
+    tag: '数学与系统',
+    related: ['parabola-fold', 'curved-motion-lab'],
+    sources: [
+      {
+        title: 'OpenStax Calculus · Defining the derivative',
+        url: 'https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative',
+      },
+    ],
+  },
+  {
+    slug: 'critical-flume',
+    name: '一段窄水渠为何有临界水深',
+    title: '给定流量时，浅流和深流之间的分界在哪？',
+    question: '给定流量时，浅流和深流之间的分界在哪？',
+    description: '把水深和速度水头合起来，在比能曲线上找到最小值。',
+    color: '#83aeb3',
+    number: '543',
+    tag: '热学与流体',
+    related: ['hydraulic-jump', 'venturi-meter'],
+    sources: [
+      {
+        title: 'MIT 1.060 · Open channel flow, Lectures 22–28',
+        url: 'https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/',
+      },
+      {
+        title: 'LMU · Roger K. Smith, Fluid Dynamics §4.1',
+        url: 'https://www.meteo.physik.uni-muenchen.de/lehre/roger/manuskripte/Fluid_Dynamics.pdf#page=32',
+      },
+    ],
+  },
+  {
+    slug: 'hydraulic-jump',
+    name: '浅水急流如何跳成深水',
+    title: '水渠里那道突然抬高的水面从何而来？',
+    question: '水渠里那道突然抬高的水面从何而来？',
+    description: '守住同一流量和动量通量，对照跃前的快浅流与跃后的慢深流。',
+    color: '#83aeb3',
+    number: '542',
+    tag: '热学与流体',
+    related: ['surface-waves', 'critical-flume'],
+    sources: [
+      {
+        title: 'FHWA · Urban Drainage Design Manual §5.1.4',
+        url: 'https://www.fhwa.dot.gov/engineering/hydraulics/pubs/10009/10009.pdf',
+      },
+      {
+        title: 'MIT 1.060 · Open channel flow, Lectures 22–28',
+        url: 'https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'jet-vane-momentum',
+    name: '水流只转向，也能推弯板',
+    title: '出水速度的大小相同，导流板为什么还会受力？',
+    question: '出水速度的大小相同，导流板为什么还会受力？',
+    description: '追踪进入和离开导流板的动量方向，预报支座受力。',
+    color: '#83aeb3',
+    number: '541',
+    tag: '热学与流体',
+    related: ['recoil-lab', 'momentum-collision-lab'],
+    sources: [
+      {
+        title: 'MIT 2.06 · Momentum and mass conservation',
+        url: 'https://ocw.mit.edu/courses/2-06-fluid-dynamics-spring-2013/16562d6cb196991115225503da4cc375_MIT2_06S13_ps3.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'pump-operating-point',
+    name: '同一台泵的流量由哪儿决定',
+    title: '阀门慢慢关小，泵为什么沿着自己的曲线迁移？',
+    question: '阀门慢慢关小，泵为什么沿着自己的曲线迁移？',
+    description: '叠起离心泵的供给曲线与管路需求曲线，追踪唯一交点。',
+    color: '#83aeb3',
+    number: '540',
+    tag: '热学与流体',
+    related: ['venturi-meter', 'pipe-piezometers'],
+    sources: [
+      {
+        title: 'MIT 1.060 · Pipe flow and pumping, Lectures 15–19',
+        url: 'https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'parallel-pipe-flow',
+    name: '水在两条并联管里怎么分',
+    title: '两支管接在同一对节点上，水会平分吗？',
+    question: '两支管接在同一对节点上，水会平分吗？',
+    description: '固定总流量，在双支管上追踪相同压差如何按导通能力分配流量。',
+    color: '#83aeb3',
+    number: '539',
+    tag: '热学与流体',
+    related: ['poiseuille-radius', 'hydraulic-brake'],
+    sources: [
+      {
+        title: 'MIT 2.25 · Couette and Poiseuille Flows',
+        url: 'https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/resources/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'pipe-piezometers',
+    name: '测压细管里的水位为什么降低',
+    title: '缩口附近少掉的是压力水头，还是总水头？',
+    question: '缩口附近少掉的是压力水头，还是总水头？',
+    description: '把同一根水平管的压力水头、速度水头和损失逐项对齐。',
+    color: '#83aeb3',
+    number: '538',
+    tag: '热学与流体',
+    related: ['venturi-meter', 'bernoulli'],
+    sources: [
+      {
+        title: 'MIT 1.060 · Pipe flow and pumping, Lectures 15–19',
+        url: 'https://ocw.mit.edu/courses/1-060-engineering-mechanics-ii-spring-2006/pages/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'poiseuille-radius',
+    name: '细管半径翻倍，流量为何跳十六倍',
+    title: '同样的压差，粗一点的圆管能多送多少液体？',
+    question: '同样的压差，粗一点的圆管能多送多少液体？',
+    description: '从管壁的零速读到中心峰值，把速度分布对截面求和。',
+    color: '#83aeb3',
+    number: '537',
+    tag: '热学与流体',
+    related: ['viscosity-layers', 'stokes-drag', 'pipe-taylor-dispersion'],
+    sources: [
+      {
+        title: 'MIT 2.25 · Couette and Poiseuille Flows',
+        url: 'https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/resources/lecture-notes/',
+      },
+    ],
+  },
+  {
+    slug: 'torricelli-drain',
+    name: '水箱越漏越慢',
+    title: '同一个小孔，为什么越漏越近？',
+    question: '同一个小孔，为什么越漏越近？',
+    description: '从自由液面追到出口，看水位差如何决定喷流和排空时间。',
+    color: '#83aeb3',
+    number: '536',
+    tag: '热学与流体',
+    related: ['bernoulli', 'hydrostatic-pressure'],
+    sources: [
+      {
+        title: 'LMU · Roger K. Smith, Fluid Dynamics §4.1',
+        url: 'https://www.meteo.physik.uni-muenchen.de/lehre/roger/manuskripte/Fluid_Dynamics.pdf#page=32',
+      },
+    ],
+  },
+  {
+    slug: 'pure-pursuit-steering',
+    name: '纯追踪怎样用一个目标点决定转弯',
+    title: '同一条路上，为什么瞄得越远，当前的转向可能越缓？',
+    question: '同一条路上，为什么瞄得越远，当前的转向可能越缓？',
+    description: '以车头切向和一个前视点构造唯一圆弧，比较前视距离与曲率。',
+    color: '#a5b8a5',
+    number: '535',
+    tag: '机器人与控制',
+    related: ['curved-motion-lab', 'differential-drive-turn'],
+    sources: [
+      {
+        title: 'R. Craig Coulter · Implementation of the Pure Pursuit Path Tracking Algorithm',
+        url: 'https://publications.ri.cmu.edu/implementation-of-the-pure-pursuit-path-tracking-algorithm',
+      },
+    ],
+  },
+  {
+    slug: 'gravity-feedforward',
+    name: '机械臂怎样预先托住重力',
+    title: '同一块配重，电机为什么要随角度改变托举力矩？',
+    question: '同一块配重，电机为什么要随角度改变托举力矩？',
+    description: '沿配重的竖直重力线量水平力臂，预测完全静止时电机应补多少力矩。',
+    color: '#a5b8a5',
+    number: '534',
+    tag: '机器人与控制',
+    related: ['lever', 'proportional-load-error'],
+    sources: [
+      {
+        title: 'WPILib · Tuning a Vertical Arm Position Controller',
+        url: 'https://docs.wpilib.org/en/2024/docs/software/advanced-controls/introduction/tuning-vertical-arm.html',
+      },
+    ],
+  },
+  {
+    slug: 'integrator-windup',
+    name: '指令已经回落，积分器为什么还在推',
+    title: '执行器力量已经封顶，控制器积下的误差会去哪里？',
+    question: '执行器力量已经封顶，控制器积下的误差会去哪里？',
+    description: '让两个相同系统经历同一段过高目标，对比普通积分与条件积分如何恢复。',
+    color: '#a5b8a5',
+    number: '533',
+    tag: '机器人与控制',
+    related: ['op-amp-feedback', 'proportional-load-error', 'signed-accumulation'],
+    sources: [
+      {
+        title: 'WPILib · Common Control Loop Tuning Issues',
+        url: 'https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/common-control-issues.html',
+      },
+    ],
+  },
+  {
+    slug: 'proportional-load-error',
+    name: '比例控制为什么停在目标下面',
+    title: '升降台已经不动了，为什么位置误差还在？',
+    question: '升降台已经不动了，为什么位置误差还在？',
+    description: '给受阻尼的升降台恒定下拉力，观察误差怎样为电机留出支撑力。',
+    color: '#a5b8a5',
+    number: '532',
+    tag: '机器人与控制',
+    related: ['op-amp-feedback', 'gravity-feedforward'],
+    sources: [
+      {
+        title: 'WPILib · Introduction to PID',
+        url: 'https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html',
+      },
+    ],
+  },
+  {
+    slug: 'wheel-odometry-bias',
+    name: '编码器同圈数，车为什么走弯了',
+    title: '两只编码器同时报出相同圈数，地图上的直线可信吗？',
+    question: '两只编码器同时报出相同圈数，地图上的直线可信吗？',
+    description: '给右轮的真实半径加一点偏差，比较按标称轮径推算的终点与真实轨迹。',
+    color: '#a5b8a5',
+    number: '531',
+    tag: '机器人与控制',
+    related: ['differential-drive-turn', 'motion-sensor-lab'],
+    sources: [
+      {
+        title: 'Modern Robotics · Odometry',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-4-odometry/',
+      },
+    ],
+  },
+  {
+    slug: 'potential-field-trap',
+    name: '一直沿下坡，为何到不了全局最低点',
+    title: '每一步都让势能下降，机器人能否保证到达目标？',
+    question: '每一步都让势能下降，机器人能否保证到达目标？',
+    description: '从同一张双井势能图上不同位置释放一个点，观察分水岭两侧的终点。',
+    color: '#a5b8a5',
+    number: '530',
+    tag: '机器人与控制',
+    related: ['gradient-descent', 'configuration-obstacle'],
+    sources: [
+      {
+        title: 'Modern Robotics · Virtual Potential Fields',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-6-virtual-potential-fields/',
+      },
+    ],
+  },
+  {
+    slug: 'configuration-obstacle',
+    name: '把圆形机器人缩成一个点',
+    title: '点能穿门，带宽度的机器人也一定能穿吗？',
+    question: '点能穿门，带宽度的机器人也一定能穿吗？',
+    description: '固定两根圆柱，把车身半径加到障碍上，直接看中心通道会不会闭合。',
+    color: '#a5b8a5',
+    number: '529',
+    tag: '机器人与控制',
+    related: ['astar-search', 'potential-field-trap'],
+    sources: [
+      {
+        title: 'Modern Robotics · C-Space Obstacles',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/10-2-1-c-space-obstacles/',
+      },
+    ],
+  },
+  {
+    slug: 'trapezoidal-motion-profile',
+    name: '滑轨太短，为什么来不及匀速',
+    title: '最高速度设好了，滑块每次移动都能达到它吗？',
+    question: '最高速度设好了，滑块每次移动都能达到它吗？',
+    description: '在等加减速条件下按面积结算位移，看短行程怎样把匀速平台挤掉。',
+    color: '#a5b8a5',
+    number: '528',
+    tag: '机器人与控制',
+    related: ['motion-sensor-lab', 'quintic-time-scaling'],
+    sources: [
+      {
+        title: 'Modern Robotics · Point-to-Point Trajectories',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/',
+      },
+    ],
+  },
+  {
+    slug: 'quintic-time-scaling',
+    name: '同一段滑轨，两种启停方式',
+    title: '坐标和速度都匹配了，起步瞬间还会有什么区别？',
+    question: '坐标和速度都匹配了，起步瞬间还会有什么区别？',
+    description: '比较三次和五次时间标度，跟踪两条指令在起点、中点和终点的加速度。',
+    color: '#a5b8a5',
+    number: '527',
+    tag: '机器人与控制',
+    related: ['motion-sensor-lab', 'trapezoidal-motion-profile'],
+    sources: [
+      {
+        title: 'Modern Robotics · Point-to-Point Trajectories',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/',
+      },
+    ],
+  },
+  {
+    slug: 'robot-frame-composition',
+    name: '先转再移，还是先移再转',
+    title: '同样的平移和旋转，为什么会留下两个不同的标记？',
+    question: '同样的平移和旋转，为什么会留下两个不同的标记？',
+    description: '从一个偏心标记出发，比较固定世界坐标下两种执行顺序。',
+    color: '#a5b8a5',
+    number: '526',
+    tag: '机器人与控制',
+    related: ['inertial-frames-lab', 'planar-arm-ik'],
+    sources: [
+      {
+        title: 'Modern Robotics · Homogeneous Transformation Matrices',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/',
+      },
+    ],
+  },
+  {
+    slug: 'redundant-arm-nullspace',
+    name: '手端钉住，机械臂为何仍能动',
+    title: '三个转动关节怎样在保持平面手端位置的同时改变形状？',
+    question: '三个转动关节怎样在保持平面手端位置的同时改变形状？',
+    description: '转动末端工具，先反推腕点，再用两杆逆解保持指尖位置。',
+    color: '#a5b8a5',
+    number: '525',
+    tag: '机器人与控制',
+    related: ['arm-motion-lab', 'planar-arm-ik'],
+    sources: [
+      {
+        title: 'Modern Robotics · Inverse Kinematics of Open Chains',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/',
+      },
+    ],
+  },
+  {
+    slug: 'wrench-jacobian',
+    name: '同一股推力，两个关节各承担多少',
+    title: '手端的力大小固定，关节力矩为什么还会反向？',
+    question: '手端的力大小固定，关节力矩为什么还会反向？',
+    description: '转动手端的推力箭头，用关节到作用线的有符号距离读出负载。',
+    color: '#a5b8a5',
+    number: '524',
+    tag: '机器人与控制',
+    related: ['lever', 'manipulability-ellipse'],
+    sources: [
+      {
+        title: 'Modern Robotics · Velocity Kinematics and Statics',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/velocity-kinematics-and-statics/',
+      },
+    ],
+  },
+  {
+    slug: 'manipulability-ellipse',
+    name: '机械臂伸直时丢掉了哪个速度方向',
+    title: '两台关节电机都能转，为什么手端瞬间无法向前？',
+    question: '两台关节电机都能转，为什么手端瞬间无法向前？',
+    description: '让等长的关节速度向量扫过一圈，看手端的速度轮廓怎样被压扁。',
+    color: '#a5b8a5',
+    number: '523',
+    tag: '机器人与控制',
+    related: ['arm-motion-lab', 'planar-arm-ik'],
+    sources: [
+      {
+        title: 'Modern Robotics · Manipulability',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-4-manipulability/',
+      },
+    ],
+  },
+  {
+    slug: 'planar-arm-ik',
+    name: '同一个目标，两种肘姿',
+    title: '手腕停在同一处，肘部能落在哪里？',
+    question: '手腕停在同一处，肘部能落在哪里？',
+    description: '用两个圆的交点找肘部，再把目标移出机械臂的可达环带。',
+    color: '#a5b8a5',
+    number: '522',
+    tag: '机器人与控制',
+    related: ['arm-motion-lab', 'redundant-arm-nullspace'],
+    sources: [
+      {
+        title: 'Modern Robotics · Inverse Kinematics of Open Chains',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/inverse-kinematics-of-open-chains/',
+      },
+    ],
+  },
+  {
+    slug: 'omniwheel-mobility',
+    name: '三只全向轮怎样合成横移',
+    title: '轮架的朝向固定，底盘为何能侧移？',
+    question: '轮架的朝向固定，底盘为何能侧移？',
+    description: '把同一条速度箭头投影到三个驱动方向，追踪一个轮速何时过零。',
+    color: '#a5b8a5',
+    number: '521',
+    tag: '机器人与控制',
+    related: ['differential-drive-turn', 'force-resultant-lab'],
+    sources: [
+      {
+        title: 'Modern Robotics · Omnidirectional Wheeled Mobile Robots',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-2-omnidirectional-wheeled-mobile-robots-part-1-of-2/',
+      },
+    ],
+  },
+  {
+    slug: 'differential-drive-turn',
+    name: '差速小车如何转弯',
+    title: '不用转动轮架，小车怎么改变朝向？',
+    question: '不用转动轮架，小车怎么改变朝向？',
+    description: '追踪同一根轮轴的两端，看轮速差如何决定车身的转角。',
+    color: '#a5b8a5',
+    number: '520',
+    tag: '机器人与控制',
+    related: ['differential', 'wheel-odometry-bias'],
+    sources: [
+      {
+        title: 'Modern Robotics · Nonholonomic Wheeled Mobile Robots',
+        url: 'https://modernrobotics.northwestern.edu/nu-gm-book-resource/13-3-1-modeling-of-nonholonomic-wheeled-mobile-robots/',
+      },
+    ],
+  },
+  {
+    slug: 'bootstrap-means',
+    name: '从六个数再抽六个',
+    title: '原始数据只有六个，怎么观察平均数会波动多少？',
+    question: '原始数据只有六个，怎么观察平均数会波动多少？',
+    description: '把每次有放回抽取连到原始数据，再把这一轮的均值放入累计分布。',
+    color: '#bcadc7',
+    number: '519',
+    tag: '概率与统计',
+    related: ['central-limit-theorem', 'empirical-cdf'],
+    sources: [
+      {
+        title: 'NIST · Bootstrap plot',
+        url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/bootplot.htm',
+      },
+    ],
+  },
+  {
+    slug: 'empirical-cdf',
+    name: '样本堆出的阶梯',
+    title: '阈值只移动一点，累计比例为什么会一下跳三格？',
+    question: '阈值只移动一点，累计比例为什么会一下跳三格？',
+    description: '沿十个样本扫过一条阈值线，将小于等于它的点数直接投成阶梯高度。',
+    color: '#bcadc7',
+    number: '518',
+    tag: '概率与统计',
+    related: ['central-limit-theorem', 'bootstrap-means'],
+    sources: [
+      {
+        title: 'NIST Dataplot · ECDF plot',
+        url: 'https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/ecdfplot.htm',
+      },
+    ],
+  },
+  {
+    slug: 'lorenz-curve',
+    name: '分配曲线里的空隙',
+    title: '同样五十份资源，怎样用一条线读出分配集中程度？',
+    question: '同样五十份资源，怎样用一条线读出分配集中程度？',
+    description: '把五人所持份额由少到多累加，观察累计曲线与平均分配线之间的面积。',
+    color: '#bcadc7',
+    number: '517',
+    tag: '概率与统计',
+    related: ['principal-components', 'empirical-cdf'],
+    sources: [
+      {
+        title: 'World Bank · Gini index',
+        url: 'https://databank.worldbank.org/metadataglossary/jobs/series/SI.POV.GINI',
+      },
+    ],
+  },
+  {
+    slug: 'pearson-correlation',
+    name: '弯曲的零相关',
+    title: '所有点都严格落在一条曲线上，相关系数也会是零吗？',
+    question: '所有点都严格落在一条曲线上，相关系数也会是零吗？',
+    description: '观察抛物线上成对的数据点，追踪中心化乘积如何相互抵消。',
+    color: '#bcadc7',
+    number: '516',
+    tag: '概率与统计',
+    related: ['principal-components', 'residual-squares'],
+    sources: [
+      {
+        title: 'NIST Dataplot · Correlation',
+        url: 'https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm',
+      },
+    ],
+  },
+  {
+    slug: 'residual-squares',
+    name: '误差拼成的方块',
+    title: '让直线穿过点云中心，还能怎样选出最合适的斜率？',
+    question: '让直线穿过点云中心，还能怎样选出最合适的斜率？',
+    description: '用垂直残差作为边长，把五次预测的代价拼成看得见的面积。',
+    color: '#bcadc7',
+    number: '515',
+    tag: '概率与统计',
+    related: ['gradient-descent', 'pearson-correlation'],
+    sources: [
+      {
+        title: 'NIST · Least squares',
+        url: 'https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm',
+      },
+    ],
+  },
+  {
+    slug: 'mean-and-median',
+    name: '谁拉动了平均数',
+    title: '只移动一个点，为什么两种“中间”有时只动一个？',
+    question: '只移动一个点，为什么两种“中间”有时只动一个？',
+    description: '在同一把数尺上追踪七个观测，比较均分总量的支点与排在第四位的数据。',
+    color: '#bcadc7',
+    number: '514',
+    tag: '概率与统计',
+    related: ['central-limit-theorem', 'residual-squares'],
+    sources: [
+      {
+        title: 'NIST · Measures of location',
+        url: 'https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm',
+      },
+    ],
+  },
+  {
+    slug: 'simpson-reversal',
+    name: '合并后的名次反转',
+    title: '每类零件上甲线都更好，合起来怎么会落后？',
+    question: '每类零件上甲线都更好，合起来怎么会落后？',
+    description: '让两条产线交换容易件和难件的任务份额，追踪各自的合格面积。',
+    color: '#bcadc7',
+    number: '513',
+    tag: '概率与统计',
+    related: ['bayes-updating', 'mean-and-median'],
+    sources: [
+      {
+        title: 'Penn State STAT 504 · Three-way tables',
+        url: 'https://online.stat.psu.edu/stat504/Lesson05',
+      },
+    ],
+  },
+  {
+    slug: 'leading-digits',
+    name: '倍增数列的首位',
+    title: '连续翻倍，首位数字为什么常常是 1？',
+    question: '连续翻倍，首位数字为什么常常是 1？',
+    description: '把二的整数幂投到十进对数刻度，对照九个首位区间的宽度和实际频数。',
+    color: '#bcadc7',
+    number: '512',
+    tag: '概率与统计',
+    related: ['growth-logistic', 'empirical-cdf'],
+    sources: [
+      {
+        title: 'Gelman and Nolan · Teaching Benford’s law',
+        url: 'https://www.stat.berkeley.edu/~nolan/Papers/NCTM.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'absorbing-walk',
+    name: '会截住行人的边界',
+    title: '每一步都公平，从哪里出发会决定先到哪一端吗？',
+    question: '每一步都公平，从哪里出发会决定先到哪一端吗？',
+    description: '让概率质量在九格走廊上分流，观察两端如何永久收下抵达的份额。',
+    color: '#bcadc7',
+    number: '511',
+    tag: '概率与统计',
+    related: ['random-walk', 'markov-chain'],
+    sources: [
+      {
+        title: 'Random · Stopping times',
+        url: 'https://www.randomservices.org/random/martingales/Stop.html',
+      },
+    ],
+  },
+  {
+    slug: 'inspection-paradox',
+    name: '站台上的时间偏差',
+    title: '班次一长一短，随时到站的乘客通常撞上哪一段？',
+    question: '班次一长一短，随时到站的乘客通常撞上哪一段？',
+    description: '沿重复时刻表展开每分钟的剩余等待，用三角形面积衡量乘客的平均等待。',
+    color: '#bcadc7',
+    number: '510',
+    tag: '概率与统计',
+    related: ['random-walk', 'empirical-cdf'],
+    sources: [
+      {
+        title: 'Allen B. Downey · The inspection paradox is everywhere',
+        url: 'https://allendowney.blogspot.com/2015/08/the-inspection-paradox-is-everywhere.html',
+      },
+    ],
+  },
+  {
+    slug: 'finite-urn',
+    name: '抽走的球不会回来',
+    title: '四次抽取中，有些命中数为什么根本不可能？',
+    question: '四次抽取中，有些命中数为什么根本不可能？',
+    description: '从十二个带身份的球中选四个，利用库存为每种命中数划出边界。',
+    color: '#bcadc7',
+    number: '509',
+    tag: '概率与统计',
+    related: ['monte-carlo', 'dice-sums', 'reservoir-sampling'],
+    sources: [
+      {
+        title: 'Random · The hypergeometric distribution',
+        url: 'https://www.randomservices.org/random/urn/Hypergeometric.html',
+      },
+    ],
+  },
+  {
+    slug: 'dice-sums',
+    name: '骰盘上的斜线',
+    title: '两个骰子摇出 7，为什么比摇出 12 更容易？',
+    question: '两个骰子摇出 7，为什么比摇出 12 更容易？',
+    description: '把两枚六面骰的有序结果排进方格，沿同一条斜线数出一种点数和。',
+    color: '#bcadc7',
+    number: '508',
+    tag: '概率与统计',
+    related: ['convolution', 'finite-urn'],
+    sources: [
+      {
+        title: 'Random · The dice experiment',
+        url: 'https://www.randomservices.org/random/apps/Dice.html',
+      },
+    ],
+  },
+  {
+    slug: 'hat-derangements',
+    name: '帽子归错人',
+    title: '帽子越多，人人都拿错的机会会消失吗？',
+    question: '帽子越多，人人都拿错的机会会消失吗？',
+    description: '沿丝线从编号帽子走到领取人，再用错排的精确计数衡量这类结果。',
+    color: '#bcadc7',
+    number: '507',
+    tag: '概率与统计',
+    related: ['monte-carlo', 'birthday-collision'],
+    sources: [
+      {
+        title: 'Random · The matching problem',
+        url: 'https://www.randomservices.org/random/urn/Matching.html',
+      },
+    ],
+  },
+  {
+    slug: 'monty-hall',
+    name: '主持人留下的门',
+    title: '空门打开后，换门为什么有优势？',
+    question: '空门打开后，换门为什么有优势？',
+    description: '把奖品的所有可能位置逐行铺开，让知情主持人每次只留下一个换门选项。',
+    color: '#bcadc7',
+    number: '506',
+    tag: '概率与统计',
+    related: ['bayes-updating', 'dice-sums'],
+    sources: [
+      {
+        title: 'Random · The Monty Hall problem',
+        url: 'https://www.randomservices.org/random/games/MontyHall.html',
+      },
+    ],
+  },
+  {
+    slug: 'coupon-collector',
+    name: '最后一张集卡',
+    title: '六种卡片里，为什么最后一张特别难等？',
+    question: '六种卡片里，为什么最后一张特别难等？',
+    description: '一本六格集卡册，把每个空格对应的下一张命中机会变成可读的等待长度。',
+    color: '#bcadc7',
+    number: '505',
+    tag: '概率与统计',
+    related: ['markov-chain', 'birthday-collision'],
+    sources: [
+      {
+        title: 'Random · The coupon collector problem',
+        url: 'https://www.randomservices.org/random/urn/Coupon.html',
+      },
+    ],
+  },
+  {
+    slug: 'birthday-collision',
+    name: '生日相遇',
+    title: '只进来 23 个人，同生日的机会就过半了吗？',
+    question: '只进来 23 个人，同生日的机会就过半了吗？',
+    description: '沿着一个圆桌数新添的配对，再把每次避开旧生日的概率连乘。',
+    color: '#bcadc7',
+    number: '504',
+    tag: '概率与统计',
+    related: ['monte-carlo', 'coupon-collector'],
+    sources: [
+      {
+        title: 'Random · The birthday problem',
+        url: 'https://www.randomservices.org/random/urn/Birthday.html',
+      },
+    ],
+  },
+  {
+    slug: 'soil-water-bucket',
+    name: '暴雨中的土壤蓄水',
+    title: '同一场雨，为何先几乎全被留下，后来却出现径流？',
+    question: '同一场雨，为何先几乎全被留下，后来却出现径流？',
+    description: '跟踪一小时的降雨，逐份核对入渗水深、剩余库容与地表径流。',
+    color: '#a6b6cb',
+    number: '503',
+    tag: '地球与天空',
+    related: ['watershed-divide', 'osmosis', 'layered-groundwater-flow'],
+    sources: [
+      {
+        title: 'USGS — Infiltration and the Water Cycle',
+        url: 'https://www.usgs.gov/special-topics/water-science-school/science/infiltration-and-water-cycle',
+      },
+    ],
+  },
+  {
+    slug: 'contour-spacing',
+    name: '把山坡切成等高线',
+    title: '地图上两根线挤得很近，怎样读出山坡有多陡？',
+    question: '地图上两根线挤得很近，怎样读出山坡有多陡？',
+    description: '用相同高度间隔切开理想圆锥山，再把截线投影到地图上。',
+    color: '#a6b6cb',
+    number: '502',
+    tag: '地球与天空',
+    related: ['inclined-plane', 'watershed-divide'],
+    sources: [
+      {
+        title: 'USGS — Finding Your Way With Map and Compass',
+        url: 'https://pubs.usgs.gov/fs/2001/0035/',
+      },
+    ],
+  },
+  {
+    slug: 'watershed-divide',
+    name: '一滴水选择哪条河',
+    title: '两滴相隔很近的雨，怎么会走向不同出口？',
+    question: '两滴相隔很近的雨，怎么会走向不同出口？',
+    description: '把落点移过山脊，沿同一地形的最陡下降方向追踪地表径流。',
+    color: '#a6b6cb',
+    number: '501',
+    tag: '地球与天空',
+    related: ['contour-spacing', 'plate-boundaries'],
+    sources: [
+      {
+        title: 'USGS — Drainage Area',
+        url: 'https://water.usgs.gov/themes/hydrofabric/drainage-area/',
+      },
+    ],
+  },
+  {
+    slug: 'rock-crosscutting',
+    name: '从岩脉切痕读年代',
+    title: '一条岩脉和四层岩石，能从切痕判断哪些先后？',
+    question: '一条岩脉和四层岩石，能从切痕判断哪些先后？',
+    description: '改变侵入事件出现的时序，追踪切穿和覆盖这两类证据。',
+    color: '#a6b6cb',
+    number: '500',
+    tag: '地球与天空',
+    related: ['magnetic-seafloor', 'plate-boundaries'],
+    sources: [
+      {
+        title: 'NPS — Cross-cutting relationships',
+        url: 'https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm',
+      },
+    ],
+  },
+  {
+    slug: 'mountain-rain-shadow',
+    name: '雨影与越山气流',
+    title: '同一团空气翻过山后，为何在原海拔变得更暖？',
+    question: '同一团空气翻过山后，为何在原海拔变得更暖？',
+    description: '追踪空气团沿山坡的温度，标出达到凝结高度后冷却速率的变化。',
+    color: '#a6b6cb',
+    number: '499',
+    tag: '地球与天空',
+    related: ['dew-point', 'adiabatic-compression'],
+    sources: [
+      {
+        title: 'NOAA — Adiabatic lapse rates',
+        url: 'https://marine.weather.gov/glossary.php?word=adiabatic',
+      },
+    ],
+  },
+  {
+    slug: 'glacier-mass-budget',
+    name: '冰川的年度质量账',
+    title: '高处积雪、低处消融，整条冰川究竟在增重还是减重？',
+    question: '高处积雪、低处消融，整条冰川究竟在增重还是减重？',
+    description: '把同一条冰川分成等面积带，合计每带一年净水当量。',
+    color: '#a6b6cb',
+    number: '498',
+    tag: '地球与天空',
+    related: ['latent-heat', 'mountain-rain-shadow'],
+    sources: [
+      {
+        title: 'USGS — Mass Balance Methods',
+        url: 'https://www.usgs.gov/programs/climate-research-and-development-program/science/mass-balance-methods-measuring-glacier',
+      },
+    ],
+  },
+  {
+    slug: 'magnetic-seafloor',
+    name: '海底的磁条带',
+    title: '大洋中脊两侧为何排着一对对镜像条带？',
+    question: '大洋中脊两侧为何排着一对对镜像条带？',
+    description: '在脊轴生成带有当时极性的洋壳，再按年龄与扩张速度定位。',
+    color: '#a6b6cb',
+    number: '497',
+    tag: '地球与天空',
+    related: ['plate-boundaries', 'rock-crosscutting'],
+    sources: [
+      {
+        title: 'USGS — Developing the theory',
+        url: 'https://pubs.usgs.gov/gip/dynamic/developing.html',
+      },
+    ],
+  },
+  {
+    slug: 'mountain-roots',
+    name: '山脉下面的地壳根',
+    title: '山顶高一公里，下面的地壳要加厚多少？',
+    question: '山顶高一公里，下面的地壳要加厚多少？',
+    description: '比较补偿深度以上的两列岩石，找出山地多出的地壳与少掉的地幔。',
+    color: '#a6b6cb',
+    number: '496',
+    tag: '地球与天空',
+    related: ['buoyancy', 'plate-boundaries'],
+    sources: [
+      {
+        title: 'MIT — Isostasy laboratory',
+        url: 'https://web.mit.edu/12.001/Archive2010/Lab%205/Lab5c_isostasy_handout.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'pulsar-beam',
+    name: '脉冲星的灯塔束',
+    title: '连续照亮的一束光，为什么会被看成规律的脉冲？',
+    question: '连续照亮的一束光，为什么会被看成规律的脉冲？',
+    description: '在旋转相位上标出磁轴与视线的夹角，再记录波束扫过的时段。',
+    color: '#a6b6cb',
+    number: '495',
+    tag: '地球与天空',
+    related: ['polar-star-trails', 'resonance'],
+    sources: [
+      {
+        title: 'NASA — Pulsars',
+        url: 'https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/',
+      },
+    ],
+  },
+  {
+    slug: 'dust-light-echo',
+    name: '尘埃中的光回声',
+    title: '静止的尘埃怎么会亮出一圈不断扩大的环？',
+    question: '静止的尘埃怎么会亮出一圈不断扩大的环？',
+    description: '将一片前景尘埃与同一到达时差对应起来，比较直达光和散射光的路程。',
+    color: '#a6b6cb',
+    number: '494',
+    tag: '地球与天空',
+    related: ['lidar-ranging', 'point-microlensing'],
+    sources: [
+      {
+        title: 'NASA — Dissecting a Light Echo',
+        url: 'https://science.nasa.gov/photojournal/dissecting-a-light-echo/',
+      },
+    ],
+  },
+  {
+    slug: 'solar-differential-rotation',
+    name: '太阳表面的差速自转',
+    title: '同一条经线上的两个斑点，为何会渐渐错开？',
+    question: '同一条经线上的两个斑点，为何会渐渐错开？',
+    description: '展开太阳表面，比较赤道和高纬度标记的经度相位。',
+    color: '#a6b6cb',
+    number: '493',
+    tag: '地球与天空',
+    related: ['earth-day', 'polar-star-trails'],
+    sources: [
+      {
+        title: 'NASA — COFFIES Drive Science Center',
+        url: 'https://science.nasa.gov/heliophysics/dsc/coffies/',
+      },
+    ],
+  },
+  {
+    slug: 'polar-star-trails',
+    name: '星轨的同心弧',
+    title: '同拍一小时，为什么靠近天极的星轨短得多？',
+    question: '同拍一小时，为什么靠近天极的星轨短得多？',
+    description: '让固定相机朝向天极，在同一次曝光里比较不同角距的弧长。',
+    color: '#a6b6cb',
+    number: '492',
+    tag: '地球与天空',
+    related: ['earth-day', 'stellar-parallax'],
+    sources: [
+      {
+        title: 'NASA — The Sky Turns Above Paranal',
+        url: 'https://science.nasa.gov/image-article/apod-2026-08-28-the-sky-turns-above-paranal/',
+      },
+    ],
+  },
+  {
+    slug: 'synchronous-moon',
+    name: '月球的同面朝向',
+    title: '如果月球总让同一面对着地球，它究竟转了几圈？',
+    question: '如果月球总让同一面对着地球，它究竟转了几圈？',
+    description: '用一枚固定在月面的标记区分惯性方向与朝向地球的方向。',
+    color: '#a6b6cb',
+    number: '491',
+    tag: '地球与天空',
+    related: ['moon-phases', 'earth-day'],
+    sources: [
+      {
+        title: 'NASA — Tidal Locking',
+        url: 'https://science.nasa.gov/moon/tidal-locking/',
+      },
+    ],
+  },
+  {
+    slug: 'apparent-retrograde',
+    name: '火星的视逆行',
+    title: '两颗行星都在向前转，火星为什么会在星空中倒退？',
+    question: '两颗行星都在向前转，火星为什么会在星空中倒退？',
+    description: '把地球与外行星连起来，将视线方向按日期逐点记下。',
+    color: '#a6b6cb',
+    number: '490',
+    tag: '地球与天空',
+    related: ['kepler-orbits', 'stellar-parallax'],
+    sources: [
+      {
+        title: 'NASA — Mars in the Loop',
+        url: 'https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/',
+      },
+    ],
+  },
+  {
+    slug: 'point-microlensing',
+    name: '引力微透镜',
+    title: '一颗暗天体经过前方，为什么背景星反而更亮？',
+    question: '一颗暗天体经过前方，为什么背景星反而更亮？',
+    description: '用爱因斯坦半径作尺，追踪两幅像的亮度之和。',
+    color: '#a6b6cb',
+    number: '489',
+    tag: '地球与天空',
+    related: ['stellar-parallax', 'exoplanet-transit'],
+    sources: [
+      {
+        title: 'NASA — Gravitational microlensing',
+        url: 'https://science.nasa.gov/resource/gravitational-microlensing/',
+      },
+    ],
+  },
+  {
+    slug: 'stellar-radial-velocity',
+    name: '恒星的速度摆动',
+    title: '看不见行星，为什么仍能测到它牵动恒星？',
+    question: '看不见行星，为什么仍能测到它牵动恒星？',
+    description: '把绕质心的恒星速度投影到视线，匹配谱线移动与正负速度。',
+    color: '#a6b6cb',
+    number: '488',
+    tag: '地球与天空',
+    related: ['doppler', 'exoplanet-transit'],
+    sources: [
+      {
+        title: 'NASA — Exoplanet Detection: Radial Velocity Method',
+        url: 'https://science.nasa.gov/resource/exoplanet-detection-radial-velocity-method/',
+      },
+    ],
+  },
+  {
+    slug: 'exoplanet-transit',
+    name: '行星凌星',
+    title: '星光只暗了一点，怎样量出行星的大小？',
+    question: '星光只暗了一点，怎样量出行星的大小？',
+    description: '跟随行星的黑色剪影，把恒星被遮住的面积换算成光变曲线。',
+    color: '#a6b6cb',
+    number: '487',
+    tag: '地球与天空',
+    related: ['solar-eclipse', 'stellar-radial-velocity'],
+    sources: [
+      {
+        title: 'NASA — The Search for Other Earths',
+        url: 'https://science.nasa.gov/wp-content/uploads/2023/09/TheSearchforOtherEarths.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'hanoi-recursion',
+    name: '汉诺塔递归',
+    title: '大盘为什么只动一次，小盘却反复搬？',
+    question: '大盘为什么只动一次，小盘却反复搬？',
+    description: '跟踪最大盘移动前后的两段小塔搬运。',
+    color: '#c5ae90',
+    number: '486',
+    tag: '算法过程',
+    related: ['merge-sort', 'heap-priority-queue', 'memoized-stairs'],
+    sources: [
+      {
+        title: 'Jeff Erickson · Recursion',
+        url: 'https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'interval-scheduling',
+    name: '最早结束的预约',
+    title: '只用一间房，先接受谁能排进最多场？',
+    question: '只用一间房，先接受谁能排进最多场？',
+    description: '按结束时间扫描预约，只接受与已选时段相容的场次。',
+    color: '#c5ae90',
+    number: '485',
+    tag: '算法过程',
+    related: ['topological-sort', 'heap-priority-queue', 'weighted-interval-scheduling'],
+    sources: [
+      {
+        title: 'Jeff Erickson · Greedy Algorithms',
+        url: 'https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'euclidean-algorithm',
+    name: '辗转相除',
+    title: '切掉整段后，为什么剩料仍能决定最大公约数？',
+    question: '切掉整段后，为什么剩料仍能决定最大公约数？',
+    description: '把长条分成相同短段与余数，再用较短的一对继续。',
+    color: '#c5ae90',
+    number: '484',
+    tag: '算法过程',
+    related: [
+      'sieve-eratosthenes',
+      'binary-search',
+      'modular-multiplication-clock',
+      'continued-fraction-convergents',
+    ],
+    sources: [
+      {
+        title: 'Algorithms for Competitive Programming · Euclidean Algorithm',
+        url: 'https://cp-algorithms.com/algebra/euclid-algorithm.html',
+      },
+    ],
+  },
+  {
+    slug: 'sieve-eratosthenes',
+    name: '埃拉托色尼筛',
+    title: '为什么筛到平方根就可以停？',
+    question: '为什么筛到平方根就可以停？',
+    description: '从每个未划去质数的平方开始，标记它的倍数。',
+    color: '#c5ae90',
+    number: '483',
+    tag: '算法过程',
+    related: ['euclidean-algorithm', 'binary-search'],
+    sources: [
+      {
+        title: 'Algorithms for Competitive Programming · Sieve of Eratosthenes',
+        url: 'https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html',
+      },
+    ],
+  },
+  {
+    slug: 'floyd-cycle-detection',
+    name: '快慢指针判环',
+    title: '只记两个位置，可以发现链表绕回去了么？',
+    question: '只记两个位置，可以发现链表绕回去了么？',
+    description: '慢指针走一步，快指针走两步，环内相对距离每轮改变一格。',
+    color: '#c5ae90',
+    number: '482',
+    tag: '算法过程',
+    related: ['binary-search', 'breadth-first-search'],
+    sources: [
+      {
+        title: 'Algorithms for Competitive Programming · Tortoise and Hare',
+        url: 'https://cp-algorithms.com/others/tortoise_and_hare.html',
+      },
+    ],
+  },
+  {
+    slug: 'breadth-first-search',
+    name: '广度优先搜索',
+    title: '站站停的线路怎样找出最少换乘步数？',
+    question: '站站停的线路怎样找出最少换乘步数？',
+    description: '从单一起点按队列逐层扩展，距离是边数。',
+    color: '#c5ae90',
+    number: '481',
+    tag: '算法过程',
+    related: ['dijkstra', 'astar-search', 'depth-first-search', 'graph-bridges'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · BreadthFirstPaths',
+        url: 'https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/BreadthFirstPaths.html',
+      },
+    ],
+  },
+  {
+    slug: 'kruskal-mst',
+    name: '克鲁斯卡尔最小生成树',
+    title: '最便宜的连线为什么也可能被跳过？',
+    question: '最便宜的连线为什么也可能被跳过？',
+    description: '按费用尝试铺线，观察一次会形成环路的候选连接。',
+    color: '#c5ae90',
+    number: '480',
+    tag: '算法过程',
+    related: ['union-find', 'dijkstra', 'prim-frontier'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · KruskalMST',
+        url: 'https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/KruskalMST.html',
+      },
+    ],
+  },
+  {
+    slug: 'longest-common-subsequence',
+    name: '最长公共子序列',
+    title: '保留原顺序却允许跳字，两个词能对齐多长？',
+    question: '保留原顺序却允许跳字，两个词能对齐多长？',
+    description: '把最优配对画成不交叉的连线，观察跳过字符与匹配字符的区别。',
+    color: '#c5ae90',
+    number: '479',
+    tag: '算法过程',
+    related: ['edit-distance', 'merge-sort', 'patience-lis'],
+    sources: [
+      {
+        title: 'Jeff Erickson · Dynamic Programming',
+        url: 'https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'edit-distance',
+    name: '编辑距离',
+    title: '一个字母改写，何时会比删掉再插入更贵？',
+    question: '一个字母改写，何时会比删掉再插入更贵？',
+    description: '比较三个前驱格，计算把 CAT 改成 CUT 的最低代价。',
+    color: '#c5ae90',
+    number: '478',
+    tag: '算法过程',
+    related: ['longest-common-subsequence', 'gradient-descent'],
+    sources: [
+      {
+        title: 'Jeff Erickson · Dynamic Programming',
+        url: 'https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'kmp-search',
+    name: 'KMP 字符串匹配',
+    title: '失配时，哪些已读字符还能算数？',
+    question: '失配时，哪些已读字符还能算数？',
+    description: '利用模式串的相同前后缀，在固定文本游标下调整模式对齐位置。',
+    color: '#c5ae90',
+    number: '477',
+    tag: '算法过程',
+    related: ['prefix-trie', 'binary-search', 'rabin-karp'],
+    sources: [
+      {
+        title: 'Algorithms for Competitive Programming · Prefix Function',
+        url: 'https://cp-algorithms.com/string/prefix-function.html',
+      },
+    ],
+  },
+  {
+    slug: 'prefix-trie',
+    name: '字典树',
+    title: '输入前几个字母后，剩下哪些词有可能匹配？',
+    question: '输入前几个字母后，剩下哪些词有可能匹配？',
+    description: '同前缀的词共用一条路径，结束标记区分完整单词与中途节点。',
+    color: '#c5ae90',
+    number: '476',
+    tag: '算法过程',
+    related: ['kmp-search', 'binary-search'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · TrieSET',
+        url: 'https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/TrieSET.html',
+      },
+    ],
+  },
+  {
+    slug: 'segment-tree',
+    name: '线段树区间最小值',
+    title: '查一段最小值，哪些子树可以整棵跳过？',
+    question: '查一段最小值，哪些子树可以整棵跳过？',
+    description: '分层区间各记一个最小值，完全落入查询范围的节点可以直接采用。',
+    color: '#c5ae90',
+    number: '475',
+    tag: '算法过程',
+    related: ['fenwick-tree', 'binary-search'],
+    sources: [
+      {
+        title: 'Algorithms for Competitive Programming · Segment Tree',
+        url: 'https://cp-algorithms.com/data_structures/segment_tree.html',
+      },
+    ],
+  },
+  {
+    slug: 'fenwick-tree',
+    name: '树状数组',
+    title: '为什么 7 格前缀只需要读取 3 个小计？',
+    question: '为什么 7 格前缀只需要读取 3 个小计？',
+    description: '观察二进制末位决定的块宽，把相邻小计拼回一个前缀。',
+    color: '#c5ae90',
+    number: '474',
+    tag: '算法过程',
+    related: ['prefix-sums', 'binary-search'],
+    sources: [
+      {
+        title: 'Algorithms for Competitive Programming · Fenwick Tree',
+        url: 'https://cp-algorithms.com/data_structures/fenwick.html',
+      },
+    ],
+  },
+  {
+    slug: 'prefix-sums',
+    name: '前缀和',
+    title: '怎样只取两个刻度就算出一整段的和？',
+    question: '怎样只取两个刻度就算出一整段的和？',
+    description: '沿区间边界读累计值，减去共同的起始部分。',
+    color: '#c5ae90',
+    number: '473',
+    tag: '算法过程',
+    related: ['fenwick-tree', 'binary-search'],
+    sources: [
+      {
+        title: 'USACO Guide · Introduction to Prefix Sums',
+        url: 'https://usaco.guide/silver/prefix-sums',
+      },
+    ],
+  },
+  {
+    slug: 'radix-sort',
+    name: '按位分拣',
+    title: '先按低位排，为什么高位一排就有序？',
+    question: '先按低位排，为什么高位一排就有序？',
+    description: '两位三进制数经过两次稳定分拣，同一高位内保留低位顺序。',
+    color: '#c5ae90',
+    number: '472',
+    tag: '算法过程',
+    related: ['counting-sort', 'merge-sort', 'binary-exponentiation'],
+    sources: [
+      {
+        title: 'Open Data Structures · Counting Sort and Radix Sort',
+        url: 'https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html',
+      },
+    ],
+  },
+  {
+    slug: 'counting-sort',
+    name: '计数排序',
+    title: '只数出现次数，怎样还原次序？',
+    question: '只数出现次数，怎样还原次序？',
+    description: '把整数放进对应的计数槽，再按槽位次序读回。',
+    color: '#c5ae90',
+    number: '471',
+    tag: '算法过程',
+    related: ['radix-sort', 'merge-sort', 'coin-change-combinations'],
+    sources: [
+      {
+        title: 'Open Data Structures · Counting Sort and Radix Sort',
+        url: 'https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html',
+      },
+    ],
+  },
+  {
+    slug: 'insertion-sort',
+    name: '插入排序',
+    title: '一张牌要越过几张邻牌，才能归位？',
+    question: '一张牌要越过几张邻牌，才能归位？',
+    description: '跟随一张抬起的牌，看已排好的牌列向前生长。',
+    color: '#c5ae90',
+    number: '470',
+    tag: '算法过程',
+    related: ['merge-sort', 'counting-sort'],
+    sources: [
+      {
+        title: 'Princeton Algorithms · Insertion',
+        url: 'https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/Insertion.html',
+      },
+    ],
+  },
+  {
+    slug: 'image-erosion',
+    name: '二值图像腐蚀',
+    title: '为什么加大一个方形探针，细桥会先断？',
+    question: '为什么加大一个方形探针，细桥会先断？',
+    description: '让方形邻域在同一幅二值图中寻找能完整放下的位置，看细桥和宽块留下什么。',
+    color: '#93b8c1',
+    number: '469',
+    tag: '信号与成像',
+    related: ['pixel-connectivity', 'median-denoising'],
+    sources: [
+      {
+        title: 'OpenCV · Erosion',
+        url: 'https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html',
+      },
+    ],
+  },
+  {
+    slug: 'dynamic-compression',
+    name: '音频压缩比',
+    title: '录音超过门槛后又大了十二分贝，输出为什么只大三分贝？',
+    question: '录音超过门槛后又大了十二分贝，输出为什么只大三分贝？',
+    description: '观察硬拐点压缩器如何按比例缩小门槛以上的分贝变化，同时保留较弱电平。',
+    color: '#93b8c1',
+    number: '468',
+    tag: '信号与成像',
+    related: ['sound-measurement-lab', 'pcm-quantization'],
+    sources: [
+      {
+        title: 'MDN · DynamicsCompressorNode ratio',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/ratio',
+      },
+    ],
+  },
+  {
+    slug: 'pcm-quantization',
+    name: 'PCM 幅度量化',
+    title: '采样时刻没变，为什么多几位就能把波形写得更准？',
+    question: '采样时刻没变，为什么多几位就能把波形写得更准？',
+    description: '用相同的采样点逼近一段正弦波，改变每个样本的位数，逐点比较量化误差。',
+    color: '#93b8c1',
+    number: '467',
+    tag: '信号与成像',
+    related: ['sampling-aliasing', 'ordered-dithering'],
+    sources: [
+      {
+        title: 'Analog Devices · Quantization noise',
+        url: 'https://www.analog.com/media/en/training-seminars/design-handbooks/HS-Systems-Part-1-for-PrintA.pdf',
+      },
+    ],
+  },
+  {
+    slug: 'unsharp-masking',
+    name: '反锐化掩模',
+    title: '为什么从图像里减去一层模糊，反而能让边缘更清楚？',
+    question: '为什么从图像里减去一层模糊，反而能让边缘更清楚？',
+    description: '在一条柔和亮度边界上提取原图与模糊图的差，再把这条局部差异加回去。',
+    color: '#93b8c1',
+    number: '466',
+    tag: '信号与成像',
+    related: ['convolution', 'sobel-edges'],
+    sources: [
+      {
+        title: 'scikit-image · Unsharp masking',
+        url: 'https://scikit-image.org/docs/stable/auto_examples/filters/plot_unsharp_mask.html',
+      },
+    ],
+  },
+  {
+    slug: 'sobel-edges',
+    name: 'Sobel 梯度方向',
+    title: '同一条边旋转以后，横向和纵向检测器各看到了什么？',
+    question: '同一条边旋转以后，横向和纵向检测器各看到了什么？',
+    description: '旋转亮暗交界，比较水平梯度、垂直梯度和二者合成的边缘幅值。',
+    color: '#93b8c1',
+    number: '465',
+    tag: '信号与成像',
+    related: ['convolution', 'unsharp-masking'],
+    sources: [
+      {
+        title: 'SciPy · Sobel gradients',
+        url: 'https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.sobel.html',
+      },
+    ],
+  },
+  {
+    slug: 'bilinear-resampling',
+    name: '双线性重采样',
+    title: '放大图像时，夹在四个像素中间的颜色从哪来？',
+    question: '放大图像时，夹在四个像素中间的颜色从哪来？',
+    description: '让采样点沿对角线穿过四个已知亮度，观察四个权重如何重分配。',
+    color: '#93b8c1',
+    number: '464',
+    tag: '信号与成像',
+    related: ['jpeg', 'linear-light-blending'],
+    sources: [
+      {
+        title: 'Physically Based Rendering · Image texture',
+        url: 'https://pbr-book.org/3ed-2018/Texture/Image_Texture',
+      },
+    ],
+  },
+  {
+    slug: 'linear-light-blending',
+    name: '在线性光中混合',
+    title: '黑与白各取一半，屏幕应该写入 128 还是 188？',
+    question: '黑与白各取一半，屏幕应该写入 128 还是 188？',
+    description: '同一黑白渐变分别在 sRGB 编码值与线性光强中插值，比较灰色中点。',
+    color: '#93b8c1',
+    number: '463',
+    tag: '信号与成像',
+    related: ['color-mixing', 'alpha-compositing'],
+    sources: [
+      {
+        title: 'W3C · The predefined sRGB spaces',
+        url: 'https://www.w3.org/TR/css-color-4/#predefined-sRGB',
+      },
+    ],
+  },
+  {
+    slug: 'alpha-compositing',
+    name: '透明图层叠合',
+    title: '叠上两张透明色片，谁在上面为什么要紧？',
+    question: '叠上两张透明色片，谁在上面为什么要紧？',
+    description: '比较交换顺序的两层彩色图形，在重叠处追踪前景、后层和底色各自的贡献。',
+    color: '#93b8c1',
+    number: '462',
+    tag: '信号与成像',
+    related: ['color-mixing', 'linear-light-blending'],
+    sources: [
+      {
+        title: 'W3C · Simple alpha compositing',
+        url: 'https://www.w3.org/TR/compositing-1/#simplealphacompositing',
+      },
+    ],
+  },
+  {
+    slug: 'ordered-dithering',
+    name: '有序抖动',
+    title: '只有黑白两种墨点，怎样画出半灰？',
+    question: '只有黑白两种墨点，怎样画出半灰？',
+    description: '跟踪一个四乘四阈值块，看亮度怎样变成有固定次序的点覆盖率。',
+    color: '#93b8c1',
+    number: '461',
+    tag: '信号与成像',
+    related: ['jpeg', 'pcm-quantization'],
+    sources: [
+      {
+        title: 'ImageMagick · Ordered dither',
+        url: 'https://usage.imagemagick.org/quantize/#ordered-dither',
+      },
+    ],
+  },
+  {
+    slug: 'pixel-connectivity',
+    name: '像素连通性',
+    title: '只在角上碰一下，两个色块算不算同一个？',
+    question: '只在角上碰一下，两个色块算不算同一个？',
+    description: '保留完全相同的前景像素，改用四邻域或八邻域，沿可达路径给各连通区域着色。',
+    color: '#93b8c1',
+    number: '460',
+    tag: '信号与成像',
+    related: ['union-find', 'otsu-threshold'],
+    sources: [
+      {
+        title: 'scikit-image · Measure and label connected regions',
+        url: 'https://scikit-image.org/docs/stable/api/skimage.measure.html#skimage.measure.label',
+      },
+    ],
+  },
+  {
+    slug: 'otsu-threshold',
+    name: '大津阈值',
+    title: '哪里切一刀，暗背景和亮珠子的灰度最容易分开？',
+    question: '哪里切一刀，暗背景和亮珠子的灰度最容易分开？',
+    description: '移动阈值切分图像，在同一灰度轴上比较两组像素的比例与均值差。',
+    color: '#93b8c1',
+    number: '459',
+    tag: '信号与成像',
+    related: ['histogram-equalization', 'pixel-connectivity'],
+    sources: [
+      {
+        title: 'OpenCV · Otsu binarization',
+        url: 'https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html',
+      },
+    ],
+  },
+  {
+    slug: 'histogram-equalization',
+    name: '直方图均衡化',
+    title: '一张灰蒙蒙的图，如何用同一张色调表拉开层次？',
+    question: '一张灰蒙蒙的图，如何用同一张色调表拉开层次？',
+    description: '从一幅有山脊和太阳的低对比度图出发，按灰度累计频率重新分配亮度。',
+    color: '#93b8c1',
+    number: '458',
+    tag: '信号与成像',
+    related: ['jpeg', 'otsu-threshold'],
+    sources: [
+      {
+        title: 'OpenCV · Histogram equalization',
+        url: 'https://docs.opencv.org/4.x/d5/daf/tutorial_py_histogram_equalization.html',
+      },
+    ],
+  },
+  {
+    slug: 'median-denoising',
+    name: '中值去噪',
+    title: '一粒坏点和一条细线，滤波器分得清吗？',
+    question: '一粒坏点和一条细线，滤波器分得清吗？',
+    description: '比较同一条扫描线和它的邻域中值，观察孤立尖峰、窄线和宽台阶怎样依次改变。',
+    color: '#93b8c1',
+    number: '457',
+    tag: '信号与成像',
+    related: ['convolution', 'image-erosion'],
+    sources: [
+      {
+        title: 'SciPy · Median filter',
+        url: 'https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.median_filter.html',
+      },
+    ],
+  },
+  {
+    slug: 'delay-comb-filter',
+    name: '延时梳状滤波',
+    title: '为什么混入一个微小回声，会梳走一排频率？',
+    question: '为什么混入一个微小回声，会梳走一排频率？',
+    description: '把信号和等幅延时副本平均，沿频率寻找相消处，再改变两路的时间差。',
+    color: '#93b8c1',
+    number: '456',
+    tag: '信号与成像',
+    related: ['wave-interference', 'echo-correlation'],
+    sources: [
+      {
+        title: 'Julius O. Smith · Comb filters',
+        url: 'https://www.dsprelated.com/freebooks/pasp/comb_filters.html',
+      },
+    ],
+  },
+  {
+    slug: 'echo-correlation',
+    name: '互相关找回声',
+    title: '回声藏在起伏里，怎样量出它晚了几拍？',
+    question: '回声藏在起伏里，怎样量出它晚了几拍？',
+    description: '沿记录平移已知脉冲，比较每次逐点乘积的总和，找到最匹配的延迟。',
+    color: '#93b8c1',
+    number: '455',
+    tag: '信号与成像',
+    related: ['ultrasound', 'delay-comb-filter'],
+    sources: [
+      {
+        title: 'SciPy · Cross-correlation',
+        url: 'https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.correlate.html',
+      },
+    ],
+  },
+  {
+    slug: 'chirp-spectrogram',
+    name: '扫频声的声谱图',
+    title: '怎样看出声音是什么时候升高的？',
+    question: '怎样看出声音是什么时候升高的？',
+    description: '用一扇移动的短窗分析扫频声；把各时刻的能量谱拼成一幅时间与频率的地图。',
+    color: '#93b8c1',
+    number: '454',
+    tag: '信号与成像',
+    related: ['fourier-transform', 'spectral-leakage'],
+    sources: [
+      {
+        title: 'SciPy · ShortTimeFFT.spectrogram',
+        url: 'https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.ShortTimeFFT.spectrogram.html',
+      },
+    ],
+  },
+  {
+    slug: 'spectral-leakage',
+    name: '频谱泄漏',
+    title: '一根纯音为什么摊成一排谱线？',
+    question: '一根纯音为什么摊成一排谱线？',
+    description: '把同一段正弦波从整周期移到半个频格之间，看截断和加窗怎样改变频谱。',
+    color: '#93b8c1',
+    number: '453',
+    tag: '信号与成像',
+    related: ['fourier-transform', 'chirp-spectrogram'],
+    sources: [
+      {
+        title: 'SciPy · Spectral analysis',
+        url: 'https://docs.scipy.org/doc/scipy/tutorial/signal.html#spectral-analysis',
+      },
+    ],
+  },
+  {
+    slug: 'polyline-simplification',
+    name: '地图缩小时，哪些折点可以省略？',
+    title: '把海岸线的许多小折点删去，怎样给偏差定一条界线？',
+    question: '把海岸线的许多小折点删去，怎样给偏差定一条界线？',
+    description: '按最大点到线段距离递归切分原折线，比较原始轮廓、保留顶点及偏差。',
+    color: '#96b8a9',
+    number: '452',
+    tag: '几何构造',
+    related: ['convex-hull-scan', 'voronoi'],
+    sources: [
+      {
+        title: 'psimpl · Douglas-Peucker algorithm',
+        url: 'https://psimpl.sourceforge.net/douglas-peucker.html',
+      },
+    ],
+  },
+  {
+    slug: 'circle-sector-area',
+    name: '把圆切开，怎样拼出 πr²？',
+    title: '同一个圆切成越来越窄的扇形，交错排列后像什么？',
+    question: '同一个圆切成越来越窄的扇形，交错排列后像什么？',
+    description: '扇形交替翻转后，上下弧总长各为半个周长，比较波浪边和极限矩形。',
+    color: '#96b8a9',
+    number: '451',
+    tag: '几何构造',
+    related: [
+      'rolling-cycloid',
+      'spherical-excess',
+      'implicit-circle-tangent',
+      'complex-roots-unity',
+    ],
+    sources: [
+      {
+        title: 'MathWorld · Circle',
+        url: 'https://mathworld.wolfram.com/Circle.html',
+      },
+    ],
+  },
+  {
+    slug: 'uniform-disk-sampling',
+    name: '圆盘上怎样均匀撒点？',
+    title: '角度和半径都均匀随机，为什么圆心附近反而挤满点？',
+    question: '角度和半径都均匀随机，为什么圆心附近反而挤满点？',
+    description: '锁定同一批随机数，只改变半径变换，对照半径一半内的点数与面积比例。',
+    color: '#96b8a9',
+    number: '450',
+    tag: '几何构造',
+    related: ['monte-carlo', 'circle-sector-area'],
+    sources: [
+      {
+        title: 'MathWorld · Disk Point Picking',
+        url: 'https://mathworld.wolfram.com/DiskPointPicking.html',
+      },
+    ],
+  },
+  {
+    slug: 'spherical-excess',
+    name: '地球上的三角形能有三个直角吗？',
+    title: '从赤道往北走，在极点转向再回赤道，会围出怎样的三角形？',
+    question: '从赤道往北走，在极点转向再回赤道，会围出怎样的三角形？',
+    description: '用两条经线与赤道的弧组成球面三角形，跟踪角和超出半周的部分。',
+    color: '#96b8a9',
+    number: '449',
+    tag: '几何构造',
+    related: ['earth-day', 'circle-sector-area', 'spherical-geodesic'],
+    sources: [
+      {
+        title: 'MathWorld · Spherical Excess',
+        url: 'https://mathworld.wolfram.com/SphericalExcess.html',
+      },
+    ],
+  },
+  {
+    slug: 'ptolemy-chords',
+    name: '圆内四边形的六根弦如何相约？',
+    title: '移动圆周上的一个顶点，哪两个长度乘积之和始终等于同一个量？',
+    question: '移动圆周上的一个顶点，哪两个长度乘积之和始终等于同一个量？',
+    description: '把弦长两两相乘，比较两条对角线的乘积与两组对边乘积之和。',
+    color: '#96b8a9',
+    number: '448',
+    tag: '几何构造',
+    related: ['euler-line', 'circle-inversion'],
+    sources: [
+      {
+        title: 'MathWorld · Ptolemy’s Theorem',
+        url: 'https://mathworld.wolfram.com/PtolemysTheorem.html',
+      },
+    ],
+  },
+  {
+    slug: 'affine-shear',
+    name: '推斜一摞纸，面积去了哪里？',
+    title: '矩形变成斜平行四边形，倾斜的边更长，面积会变大吗？',
+    question: '矩形变成斜平行四边形，倾斜的边更长，面积会变大吗？',
+    description: '让每条水平切片平移不同距离，同时比较宽度、高度和斜边。',
+    color: '#96b8a9',
+    number: '447',
+    tag: '几何构造',
+    related: ['shoelace-area', 'principal-components', 'determinant-orientation', 'baker-map'],
+    sources: [
+      {
+        title: 'MathWorld · Shear',
+        url: 'https://mathworld.wolfram.com/Shear.html',
+      },
+    ],
+  },
+  {
+    slug: 'reuleaux-width',
+    name: '不是圆，为什么卡尺读数也不变？',
+    title: '转动圆弧三角形，平行夹板的间距会忽大忽小吗？',
+    question: '转动圆弧三角形，平行夹板的间距会忽大忽小吗？',
+    description: '围绕等边三角形的三个顶点作圆弧，计算两侧支持点并对比周向宽度。',
+    color: '#96b8a9',
+    number: '446',
+    tag: '几何构造',
+    related: ['rolling-cycloid', 'voronoi', 'improper-tail-area'],
+    sources: [
+      {
+        title: 'MathWorld · Reuleaux Triangle',
+        url: 'https://mathworld.wolfram.com/ReuleauxTriangle.html',
+      },
+    ],
+  },
+  {
+    slug: 'parabola-fold',
+    name: '把一个点折到一条线上，折痕围出什么？',
+    title: '每次都把焦点折到准线上，直折痕为何会显出曲边？',
+    question: '每次都把焦点折到准线上，直折痕为何会显出曲边？',
+    description: '每条折痕是点对的垂直平分线；沿法向追到等距切点，折痕包围出抛物线。',
+    color: '#96b8a9',
+    number: '445',
+    tag: '几何构造',
+    related: ['bezier-construction', 'ellipse-string-lab', 'secant-limit', 'conic-slices'],
+    sources: [
+      {
+        title: 'MathWorld · Parabola',
+        url: 'https://mathworld.wolfram.com/Parabola.html',
+      },
+    ],
+  },
+  {
+    slug: 'convex-hull-scan',
+    name: '一圈绷紧的边界怎样包住点群？',
+    title: '多一个点，点群的外轮廓一定会变化吗？',
+    question: '多一个点，点群的外轮廓一定会变化吗？',
+    description: '逐个引入坐标点，用转向测试重建上下凸链，观察内点被边界跳过。',
+    color: '#96b8a9',
+    number: '444',
+    tag: '几何构造',
+    related: ['voronoi', 'polyline-simplification'],
+    sources: [
+      {
+        title: 'CGAL · 2D Convex Hulls and Extreme Points',
+        url: 'https://doc.cgal.org/latest/Convex_hull_2/index.html',
+      },
+    ],
+  },
+  {
+    slug: 'sierpinski-sieve',
+    name: '三角形越分越多，面积为何越来越少？',
+    title: '三角形的块数每次变成三倍，留下的面积会怎样？',
+    question: '三角形的块数每次变成三倍，留下的面积会怎样？',
+    description: '逐层移除中心小三角形，同时追踪块数、边长和保留面积。',
+    color: '#96b8a9',
+    number: '443',
+    tag: '几何构造',
+    related: ['circle-sector-area', 'growth-logistic'],
+    sources: [
+      {
+        title: 'MathWorld · Sierpiński Sieve',
+        url: 'https://mathworld.wolfram.com/SierpinskiSieve.html',
+      },
+    ],
+  },
+  {
+    slug: 'pythagorean-dissection',
+    name: '四块三角形围出的平方关系',
+    title: '四个相同的直角三角形能把两条直角边的平方联系起来吗？',
+    question: '四个相同的直角三角形能把两条直角边的平方联系起来吗？',
+    description: '在边长为 a+b 的方框内保留中央空白，用同一面积的两种算法推导勾股关系。',
+    color: '#96b8a9',
+    number: '442',
+    tag: '几何构造',
+    related: ['affine-shear', 'shoelace-area'],
+    sources: [
+      {
+        title: 'Ghent University · A proof by rearrangement',
+        url: 'https://cage.ugent.be/~hs/pythagoras/pythagorasrear.html',
+      },
+    ],
+  },
+  {
+    slug: 'rolling-cycloid',
+    name: '轮缘上的一点走哪条路？',
+    title: '车轮匀速向前，轮缘上的小点也匀速吗？',
+    question: '车轮匀速向前，轮缘上的小点也匀速吗？',
+    description: '把轮心平移与轮缘旋转叠在一起，沿一周轨迹找到尖点和最高点。',
+    color: '#96b8a9',
+    number: '441',
+    tag: '几何构造',
+    related: ['circle-sector-area', 'bicycle-circular-motion'],
+    sources: [
+      {
+        title: 'MathWorld · Cycloid',
+        url: 'https://mathworld.wolfram.com/Cycloid.html',
+      },
+    ],
+  },
+  {
+    slug: 'euler-line',
+    name: '三角形的三个中心为何总在一条线上？',
+    title: '重心、外心和垂心的定义各不相同，为何会排成一行？',
+    question: '重心、外心和垂心的定义各不相同，为何会排成一行？',
+    description: '移动顶点，跟踪三条构造产生的中心，并测量重心分割两端的比例。',
+    color: '#96b8a9',
+    number: '440',
+    tag: '几何构造',
+    related: ['affine-shear', 'center-of-mass', 'napoleons-triangle'],
+    sources: [
+      {
+        title: 'MathWorld · Euler Line',
+        url: 'https://mathworld.wolfram.com/EulerLine.html',
+      },
+    ],
+  },
+  {
+    slug: 'pick-lattice-area',
+    name: '数格点，怎样得到斜边围出的面积？',
+    title: '一条斜边划破许多方格，为什么只数点也够？',
+    question: '一条斜边划破许多方格，为什么只数点也够？',
+    description: '区分内部点和边界点，把皮克公式与逐边算出的面积对照。',
+    color: '#96b8a9',
+    number: '439',
+    tag: '几何构造',
+    related: ['shoelace-area', 'voronoi'],
+    sources: [
+      {
+        title: "MathWorld · Pick's Theorem",
+        url: 'https://mathworld.wolfram.com/PicksTheorem.html',
+      },
+    ],
+  },
+  {
+    slug: 'shoelace-area',
+    name: '鞋带公式怎样抵消多算的面积？',
+    title: '参考点放在多边形外，还能用三角形拼出正确面积吗？',
+    question: '参考点放在多边形外，还能用三角形拼出正确面积吗？',
+    description: '沿边依次累加带符号的三角形，重叠区域由相反方向的贡献抵消。',
+    color: '#96b8a9',
+    number: '438',
+    tag: '几何构造',
+    related: [
+      'pick-lattice-area',
+      'voronoi',
+      'pythagorean-dissection',
+      'midpoint-quadrature',
+      'barycentric-coordinates',
+    ],
+    sources: [
+      {
+        title: 'MathWorld · Shoelace Formula',
+        url: 'https://mathworld.wolfram.com/ShoelaceFormula.html',
+      },
+    ],
+  },
+  {
+    slug: 'circle-inversion',
+    name: '圆反演把直线弯成什么？',
+    title: '同一条射线上成对的点，怎样把一条直线变成圆？',
+    question: '同一条射线上成对的点，怎样把一条直线变成圆？',
+    description: '让原点和像点到圆心的距离乘积固定，跟踪直线上的一点和它留下的像。',
+    color: '#96b8a9',
+    number: '437',
+    tag: '几何构造',
+    related: [
+      'bezier-construction',
+      'voronoi',
+      'ptolemy-chords',
+      'stereographic-projection',
+      'mobius-strip-loop',
+    ],
+    sources: [
+      {
+        title: 'MathWorld · Inversion',
+        url: 'https://mathworld.wolfram.com/Inversion.html',
+      },
+    ],
+  },
+  {
+    slug: 'bezier-construction',
+    name: '用直线画出贝塞尔曲线',
+    title: '画笔只会沿直线分点，怎样画出连续的弯钩？',
+    question: '画笔只会沿直线分点，怎样画出连续的弯钩？',
+    description: '沿控制折线按同一比例分点，再对新点重复两次。最末的点描出三次曲线。',
+    color: '#96b8a9',
+    number: '436',
+    tag: '几何构造',
+    related: ['polyline-simplification', 'gradient-descent'],
+    sources: [
+      {
+        title: 'MIT Hyperbook · Algorithms for Bézier curves',
+        url: 'https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node13.html',
+      },
+    ],
+  },
+  {
     slug: 'chem-pigment-chromatography',
     name: '色素柱色谱',
     title: '同一股液流，为什么色带分开？',
@@ -3268,7 +6715,10 @@ export const topics: Topic[] = [
         title: 'Royal Society of Chemistry — Chlorine, history and properties',
         url: 'https://periodic-table.rsc.org/element/17/chlorine',
       },
-      { title: '人教版高中化学必修第一册44、47—49页', url: 'https://jc.pep.com.cn/' },
+      {
+        title: '人教版高中化学必修第一册44、47—49页',
+        url: 'https://jc.pep.com.cn/',
+      },
       {
         title: 'H. Davy, Researches on the oxymuriatic acid, its nature and combinations,1810',
         url: 'https://doi.org/10.1098/rstl.1810.0016',
@@ -3521,8 +6971,14 @@ export const topics: Topic[] = [
         title: 'Practical Biology: investigating catalase and hydrogen peroxide',
         url: 'https://practicalbiology.org/bio-molecules/factors-affecting-enzyme-activity/investigating-an-enzyme-controlled-reaction-catalase-and-hydrogen-peroxide-concentration.html',
       },
-      { title: '人教版高中生物学必修1，76—84页', url: 'https://jc.pep.com.cn/' },
-      { title: 'IUPAC Gold Book — Catalyst', url: 'https://goldbook.iupac.org/terms/view/C00876' },
+      {
+        title: '人教版高中生物学必修1，76—84页',
+        url: 'https://jc.pep.com.cn/',
+      },
+      {
+        title: 'IUPAC Gold Book — Catalyst',
+        url: 'https://goldbook.iupac.org/terms/view/C00876',
+      },
       {
         title: 'RCSB PDB 1CPU — Human pancreatic alpha-amylase binding subsites',
         url: 'https://www.rcsb.org/structure/1CPU',
@@ -3616,7 +7072,10 @@ export const topics: Topic[] = [
         title: 'OpenStax Chemistry 2e — Precipitation and dissolution',
         url: 'https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution',
       },
-      { title: '人教版高中化学必修一17页、选必一82—83页', url: 'https://jc.pep.com.cn/' },
+      {
+        title: '人教版高中化学必修一17页、选必一82—83页',
+        url: 'https://jc.pep.com.cn/',
+      },
       {
         title: 'Rutgers Chemistry — Milk of magnesia: hydroxide consumption and dissolution',
         url: 'https://www.chem.rutgers.edu/cldf-demos/1023-cldf-demo-milk-of-magnesia',
@@ -3775,7 +7234,10 @@ export const topics: Topic[] = [
         title: 'IUPAC — Comprehensive definition of oxidation state',
         url: 'https://iupac.org/recommendation/comprehensive-definition-of-oxidation-state/',
       },
-      { title: '人教版高中化学必修第一册，23—24页', url: 'https://jc.pep.com.cn/' },
+      {
+        title: '人教版高中化学必修第一册，23—24页',
+        url: 'https://jc.pep.com.cn/',
+      },
       {
         title: 'IUPAC (2016) — Comprehensive definition of oxidation state, full paper',
         url: 'https://www.cup.uni-muenchen.de/ac/kluefers/homepage/L/kc2/literature/iupac_oxidation_state_2016.pdf',
@@ -3918,7 +7380,10 @@ export const topics: Topic[] = [
         title: 'NIH PubChem — Sodium peroxide',
         url: 'https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-peroxide',
       },
-      { title: '人教版高中化学必修第一册，34—37、100页', url: 'https://jc.pep.com.cn/' },
+      {
+        title: '人教版高中化学必修第一册，34—37、100页',
+        url: 'https://jc.pep.com.cn/',
+      },
       {
         title: 'RSC — Potassium: density and properties',
         url: 'https://periodic-table.rsc.org/element/19/potassium',
@@ -4314,7 +7779,7 @@ export const topics: Topic[] = [
     description: '从自由气球喷气到悬挂圆锥容器喷水，分别追踪平动动量和绕轴角动量。',
     color: '#c3d0b0',
     tag: '喷气反冲 · 角动量流 · 排水',
-    related: ['force-pairs-lab', 'centripetal-force-lab'],
+    related: ['force-pairs-lab', 'centripetal-force-lab', 'jet-vane-momentum'],
     sources: [
       {
         title: 'OpenStax — Rocket Propulsion',
@@ -4448,7 +7913,7 @@ export const topics: Topic[] = [
       '按相同时间窗比较do与sol的频率，主动采集自己的声音，再用闪光和水下钟声复现教材测速。',
     color: '#92a286',
     tag: '把次数和时间真正对齐',
-    related: ['mechanical-wave-lab', 'ultrasound'],
+    related: ['mechanical-wave-lab', 'ultrasound', 'dynamic-compression'],
     sources: [
       {
         title: 'Geneva Science History Museum — Jean-Daniel Colladon',
@@ -4473,7 +7938,14 @@ export const topics: Topic[] = [
     description: '从视频比例标定、关节速度合成到手机交叉测量，保留教材原始估算与标枪研究提案。',
     color: '#c4c5a5',
     tag: '关节运动 · 视频测量 · 速度合成',
-    related: ['wax-motion-composition', 'phone-accelerometer-lab', 'centripetal-force-lab'],
+    related: [
+      'wax-motion-composition',
+      'phone-accelerometer-lab',
+      'centripetal-force-lab',
+      'planar-arm-ik',
+      'manipulability-ellipse',
+      'redundant-arm-nullspace',
+    ],
     sources: [
       {
         title: 'OpenStax — Relative Motion in One and Two Dimensions',
@@ -4561,7 +8033,7 @@ export const topics: Topic[] = [
     description: '两枚图钉、一根不可伸长的细绳和一支铅笔，观察距离和不变与焦点靠近时的形状变化。',
     color: '#c7bea1',
     tag: '几何约束 · 焦点 · 恒定绳长',
-    related: ['kepler-orbits', 'orbital-transfer'],
+    related: ['kepler-orbits', 'orbital-transfer', 'parabola-fold'],
     sources: [
       {
         title: 'OpenStax — The Ellipse',
@@ -4578,7 +8050,7 @@ export const topics: Topic[] = [
     description: '剪绳、旋转沙袋、双球向心力演示器与玻璃漏斗，从不同装置辨认向心合力并控制变量。',
     color: '#b9c8a7',
     tag: '向心合力 · 控制变量 · 测力',
-    related: ['bicycle-circular-motion', 'force-pairs-lab'],
+    related: ['bicycle-circular-motion', 'force-pairs-lab', 'rotating-bucket-surface'],
     sources: [
       {
         title: 'OpenStax — Uniform and Nonuniform Circular Motion',
@@ -4641,7 +8113,7 @@ export const topics: Topic[] = [
     description: '从电阻量热、热鸡蛋冷却到铁块发光，分别追踪电热、能量转移与辐射光谱。',
     color: '#c6c7ab',
     tag: '能量 · 温度 · 辐射',
-    related: ['heat-radiation', 'battery-emf-lab'],
+    related: ['heat-radiation', 'battery-emf-lab', 'forward-euler'],
     sources: [
       {
         title: 'OpenStax — Electrical Energy and Power',
@@ -4666,7 +8138,12 @@ export const topics: Topic[] = [
     description: '跟踪绳上的红色标记、原地起蹲的学生和往复移动的弹簧圈，比较横波与纵波的状态传播。',
     color: '#9dab7d',
     tag: '运动状态向前，介质局部往复',
-    related: ['wave-interference', 'seismic-waves', 'sound-measurement-lab'],
+    related: [
+      'wave-interference',
+      'seismic-waves',
+      'sound-measurement-lab',
+      'dispersive-wave-packet',
+    ],
     sources: [
       {
         title: 'OpenStax — Travelling waves',
@@ -4851,7 +8328,7 @@ export const topics: Topic[] = [
     description: '跟住同一链节，比较齿轮转角，再从同轴两点的路程理解线速度与角速度。',
     color: '#bccaa8',
     tag: '链传动 · 线速度 · 角速度',
-    related: ['bicycle', 'curved-motion-lab'],
+    related: ['bicycle', 'curved-motion-lab', 'rolling-cycloid'],
     sources: [
       {
         title: 'OpenStax — Rotational Variables',
@@ -5054,7 +8531,7 @@ export const topics: Topic[] = [
       '弧形轨道的红色印迹、磁铁改变的钢球轨迹与带尾翼飞镖，分别展示切线方向和转弯的条件。',
     color: '#bdcbb0',
     tag: '切线 · 合力 · 轨迹',
-    related: ['galileo-inclines', 'newton-second-law-lab'],
+    related: ['galileo-inclines', 'newton-second-law-lab', 'pure-pursuit-steering'],
     sources: [
       {
         title: 'OpenStax — Motion in Two and Three Dimensions',
@@ -5167,7 +8644,10 @@ export const topics: Topic[] = [
         title: 'LIGO — Review of gravitational-wave detectors and Weber claims',
         url: 'https://labcit.ligo.caltech.edu/~ajw/gwaves_review.pdf',
       },
-      { title: 'LIGO — Binary-pulsar evidence', url: 'https://www.ligo.caltech.edu/LA/page/faq' },
+      {
+        title: 'LIGO — Binary-pulsar evidence',
+        url: 'https://www.ligo.caltech.edu/LA/page/faq',
+      },
       {
         title: 'LIGO and Virgo — First binary-black-hole observation',
         url: 'https://arxiv.org/abs/1602.03837',
@@ -5265,7 +8745,7 @@ export const topics: Topic[] = [
       '用满杯加针、肥皂膜棉线、浸润水滴和纸托缝衣针，追踪表面张力改变形状与支持物体的过程。',
     color: '#8d9f75',
     tag: '从界面形状读出力',
-    related: ['capillary', 'molecular-measurement-lab'],
+    related: ['capillary', 'molecular-measurement-lab', 'liquid-jet-breakup'],
     sources: [
       {
         title: 'OpenStax — Surface tension and capillary action',
@@ -5340,7 +8820,13 @@ export const topics: Topic[] = [
     description: '对照红外同步的单程超声与往返反射超声，从飞行时间得到位置，再从连续位置得到速度。',
     color: '#bac7a8',
     tag: '超声 · 计时 · 测速',
-    related: ['ticker-tape-lab', 'ultrasound'],
+    related: [
+      'ticker-tape-lab',
+      'ultrasound',
+      'quintic-time-scaling',
+      'trapezoidal-motion-profile',
+      'wheel-odometry-bias',
+    ],
     sources: [
       {
         title: 'Vernier — How does a Motion Detector work?',
@@ -5429,7 +8915,10 @@ export const topics: Topic[] = [
         title: 'JPL — Planetary discovery circumstances',
         url: 'https://ssd.jpl.nasa.gov/planets/discovery.html',
       },
-      { title: 'NASA — 1P/Halley', url: 'https://science.nasa.gov/solar-system/comets/1p-halley/' },
+      {
+        title: 'NASA — 1P/Halley',
+        url: 'https://science.nasa.gov/solar-system/comets/1p-halley/',
+      },
       {
         title: 'NASA — Halley’s return and its history',
         url: 'https://www.nasa.gov/history/955-years-ago-halleys-comet-and-the-battle-of-hastings/',
@@ -5493,7 +8982,7 @@ export const topics: Topic[] = [
     description: '从并联灯泡到干电池、水果电池和充电宝，沿不同测量电路追踪电源的输出变化。',
     color: '#b8c7a3',
     tag: '电源 · 电动势 · 内阻',
-    related: ['resistivity-lab', 'multimeter-lab', 'phone-energy-research'],
+    related: ['resistivity-lab', 'multimeter-lab', 'phone-energy-research', 'load-power-transfer'],
     sources: [
       {
         title: 'OpenStax — Electromotive Force',
@@ -5616,7 +9105,10 @@ export const topics: Topic[] = [
         title: 'ATLAS — Observation of a new particle (2012)',
         url: 'https://arxiv.org/abs/1207.7214',
       },
-      { title: 'CMS — Observation of a new boson (2012)', url: 'https://arxiv.org/abs/1207.7235' },
+      {
+        title: 'CMS — Observation of a new boson (2012)',
+        url: 'https://arxiv.org/abs/1207.7235',
+      },
       {
         title: 'Acta Physica Sinica — Anti-Sigma event (1960)',
         url: 'https://wulixb.iphy.ac.cn/article/doi/10.7498/aps.16.365',
@@ -5796,7 +9288,7 @@ export const topics: Topic[] = [
     description: '同一颗钢球和同一段抽纸过程，在桌面与纸面坐标中对照，分清真实摩擦和参考系效应。',
     color: '#b7c0a5',
     tag: '抽纸 · 坐标 · 惯性',
-    related: ['galileo-inclines', 'friction-lab'],
+    related: ['galileo-inclines', 'friction-lab', 'robot-frame-composition'],
     sources: [
       {
         title: 'OpenStax — Newton’s First Law',
@@ -5993,7 +9485,7 @@ export const topics: Topic[] = [
     description: '保留橡皮条同一形变，从双测力计与单测力计的等效替换建立矢量合成，再反向研究分解。',
     color: '#b2bf9e',
     tag: '同效 · 替换 · 矢量',
-    related: ['force-pairs-lab', 'elasticity-lab'],
+    related: ['force-pairs-lab', 'elasticity-lab', 'omniwheel-mobility'],
     sources: [
       {
         title: 'OpenStax — Scalars and Vectors',
@@ -6185,7 +9677,7 @@ export const topics: Topic[] = [
     description: '追踪同一物体的运动、局部感应电流与能量，检验开缝、反转和静止的预测。',
     color: '#799066',
     tag: '阻尼与驱动',
-    related: ['eddy-current-brake', 'induction-motor'],
+    related: ['eddy-current-brake', 'induction-motor', 'conductor-skin-depth'],
     sources: [
       {
         title: 'OpenStax — Eddy currents',
@@ -6433,7 +9925,10 @@ export const topics: Topic[] = [
         title: 'OpenStax — Centre of mass and mass weighting',
         url: 'https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass',
       },
-      { title: '人教版高中物理必修第一册，58页与61页', url: 'https://jc.pep.com.cn/' },
+      {
+        title: '人教版高中物理必修第一册，58页与61页',
+        url: 'https://jc.pep.com.cn/',
+      },
     ],
     number: '214',
   },
@@ -6924,7 +10419,12 @@ export const topics: Topic[] = [
     description: '让冷镜面穿过饱和蒸气压交点，再核对定压空气冷却与复热过程中的水汽和液水总账。',
     tag: '湿度与相平衡',
     color: '#6f98a5',
-    related: ['evaporative-cooling', 'latent-heat', 'adiabatic-compression'],
+    related: [
+      'evaporative-cooling',
+      'latent-heat',
+      'adiabatic-compression',
+      'mountain-rain-shadow',
+    ],
     sources: [
       {
         title: 'NIST Engineering Metrology Toolbox, humidity definitions, Appendix A-I and Table 2',
@@ -6999,7 +10499,13 @@ export const topics: Topic[] = [
     description: '核对薄水膜的质量与能量账，比较湿度和换气速率，并用冷表面凝结检验相变热流的反向。',
     tag: '相变与传质',
     color: '#73958b',
-    related: ['dew-point', 'latent-heat', 'convection', 'heat-conduction'],
+    related: [
+      'dew-point',
+      'latent-heat',
+      'convection',
+      'heat-conduction',
+      'droplet-evaporation-square',
+    ],
     sources: [
       {
         title:
@@ -7067,7 +10573,13 @@ export const topics: Topic[] = [
     description: '跟住有限水深重力波中的水质点，比较深水圆轨道、浅水扁椭圆与两波叠加的包络速度。',
     tag: '波动与水深',
     color: '#59818d',
-    related: ['wave-interference', 'vortex-ring', 'hydrostatic-pressure', 'ripple-tank-lab'],
+    related: [
+      'wave-interference',
+      'vortex-ring',
+      'hydrostatic-pressure',
+      'ripple-tank-lab',
+      'hydraulic-jump',
+    ],
     sources: [
       {
         title:
@@ -7112,7 +10624,13 @@ export const topics: Topic[] = [
       '分解真实相对速度，追踪新生宽度与连续物质路径，并检查斜向边界和大陆接触的模型边界。',
     color: '#9fb29d',
     tag: '板块运动',
-    related: ['seismic-waves', 'coriolis'],
+    related: [
+      'seismic-waves',
+      'coriolis',
+      'magnetic-seafloor',
+      'rock-crosscutting',
+      'watershed-divide',
+    ],
     sources: [
       {
         title: 'USGS: Understanding Plate Motions',
@@ -7133,7 +10651,7 @@ export const topics: Topic[] = [
     description: '用真实视线投影分开视差半幅、观察基线、距离、黄纬投影与线性自行。',
     color: '#a4b4c8',
     tag: '天文测量',
-    related: ['stereoscopic-vision', 'telescope', 'earth-day'],
+    related: ['stereoscopic-vision', 'telescope', 'earth-day', 'point-microlensing'],
     sources: [
       {
         title: 'NASA: Stellar Parallax',
@@ -7160,7 +10678,13 @@ export const topics: Topic[] = [
       '从启动动量扩散到两液稳态剪切，追踪连续材料线，比较黏度、间隙、层序、耗散与整体平移反例。',
     tag: '剪切与连续',
     color: '#a0af87',
-    related: ['stokes-drag', 'heat-conduction', 'diffusion'],
+    related: [
+      'stokes-drag',
+      'heat-conduction',
+      'diffusion',
+      'poiseuille-radius',
+      'impulsive-plate-flow',
+    ],
     sources: [
       {
         title: 'Cambridge DAMTP, John Hinch: Fluid Dynamics II, §3.1–3.3',
@@ -7235,7 +10759,7 @@ export const topics: Topic[] = [
       '从真实三维球体解析流线追踪速度、黏度与半径，再用终端力平衡和雷诺数检查阻止公式外推。',
     tag: '黏性与沉降',
     color: '#95aa8b',
-    related: ['buoyancy', 'bernoulli', 'brownian-motion'],
+    related: ['buoyancy', 'bernoulli', 'brownian-motion', 'hindered-settling'],
     sources: [
       {
         title: 'MIT OCW 1.63J, Chiang C. Mei: Stokes flow past a sphere',
@@ -7252,7 +10776,14 @@ export const topics: Topic[] = [
     description: '用反馈分压、有限增益、输出饱和和转换速率，解释虚短的条件。',
     color: '#b9c2a4',
     tag: '误差与负反馈',
-    related: ['bjt-amplifier', 'wheatstone-bridge', 'rc-circuit'],
+    related: [
+      'bjt-amplifier',
+      'wheatstone-bridge',
+      'rc-circuit',
+      'proportional-load-error',
+      'integrator-windup',
+      'common-mode-rejection',
+    ],
     sources: [
       {
         title: 'Analog Devices MT-033 · Voltage feedback gain and bandwidth',
@@ -7304,7 +10835,14 @@ export const topics: Topic[] = [
       '从连续的双液差压管反推流量，用真实体积坐标追踪喉部加速、理想压力恢复、零流量与反向歧义。',
     tag: '差压测量',
     color: '#8ea69a',
-    related: ['bernoulli', 'hydrostatic-pressure', 'water-hammer'],
+    related: [
+      'bernoulli',
+      'hydrostatic-pressure',
+      'water-hammer',
+      'pipe-piezometers',
+      'pump-operating-point',
+      'critical-flume',
+    ],
     sources: [
       {
         title: 'USBR Water Measurement Manual, Chapter 2 §14 Tube-type flowmeters',
@@ -7350,7 +10888,13 @@ export const topics: Topic[] = [
     description: '让自转与公转共享角速度模型，对照恒星重现、太阳正午、停止公转和反向自转。',
     color: '#99aec6',
     tag: '天文时间',
-    related: ['seasons', 'kepler-orbits'],
+    related: [
+      'seasons',
+      'kepler-orbits',
+      'spherical-excess',
+      'polar-star-trails',
+      'solar-differential-rotation',
+    ],
     sources: [
       {
         title: 'NASA: Telling Time by the Stars',
@@ -7392,7 +10936,7 @@ export const topics: Topic[] = [
     description: '从固定离子、电势剖面和耗尽宽度，追踪偏置到端电流的联系。',
     color: '#bec4a0',
     tag: '势垒与载流子',
-    related: ['rectifier', 'solar-cell', 'capacitor-fields', 'bjt-amplifier'],
+    related: ['rectifier', 'solar-cell', 'capacitor-fields', 'bjt-amplifier', 'diode-wave-limiter'],
     sources: [
       {
         title: 'MIT 6.012 · p–n junction electrostatics',
@@ -7413,7 +10957,16 @@ export const topics: Topic[] = [
     description: '用实际半平面求交生成区域，移动站点、检查等距边界，再对照直线最近与绕墙最短。',
     color: '#abb897',
     tag: '计算几何',
-    related: ['astar-search', 'dijkstra'],
+    related: [
+      'astar-search',
+      'dijkstra',
+      'circle-inversion',
+      'shoelace-area',
+      'pick-lattice-area',
+      'convex-hull-scan',
+      'reuleaux-width',
+      'polyline-simplification',
+    ],
     sources: [
       {
         title: 'David Mount: Computational Geometry, Voronoi Diagrams',
@@ -7435,7 +10988,14 @@ export const topics: Topic[] = [
       '追踪真实浸没高度与上下压力差，从定位下放、放手上浮到加重下沉，再比较不同液体中的平衡吃水。',
     tag: '排液与平衡',
     color: '#85a59a',
-    related: ['convection', 'hydraulic-brake', 'water-hammer', 'floating-oscillator'],
+    related: [
+      'convection',
+      'hydraulic-brake',
+      'water-hammer',
+      'floating-oscillator',
+      'mountain-roots',
+      'lock-exchange-current',
+    ],
     sources: [
       {
         title: 'OpenStax University Physics 1, §14.4 Archimedes principle and buoyancy',
@@ -7452,7 +11012,14 @@ export const topics: Topic[] = [
     description: '把连续数量曲线与即时增速对照，检查半承载量峰值、超载下降、承载量切换和零值边界。',
     color: '#98ad83',
     tag: '种群模型',
-    related: ['diffusion', 'markov-chain'],
+    related: [
+      'diffusion',
+      'markov-chain',
+      'sierpinski-sieve',
+      'leading-digits',
+      'logistic-period-doubling',
+      'predator-prey-phase-orbit',
+    ],
     sources: [
       {
         title: 'OpenStax Calculus: The Logistic Equation',
@@ -7522,7 +11089,13 @@ export const topics: Topic[] = [
     description: '沿单位步长的真实轨迹比较总体分布、RMS、偏置、奇偶可达性和吸收边界。',
     color: '#8eb0b2',
     tag: '随机过程',
-    related: ['markov-chain', 'central-limit-theorem', 'diffusion'],
+    related: [
+      'markov-chain',
+      'central-limit-theorem',
+      'diffusion',
+      'inspection-paradox',
+      'absorbing-walk',
+    ],
     sources: [
       {
         title: 'MIT: Random Walks and Diffusion',
@@ -7570,7 +11143,7 @@ export const topics: Topic[] = [
     description: '从精确二项分布观察求和与标准化，再检查稀少事件和完全相关复制怎样限制正态近似。',
     color: '#ac9cbd',
     tag: '概率极限',
-    related: ['monte-carlo', 'markov-chain'],
+    related: ['monte-carlo', 'markov-chain', 'mean-and-median', 'empirical-cdf', 'bootstrap-means'],
     sources: [
       {
         title: 'MIT: Central Limit Theorem Conditions',
@@ -7591,7 +11164,7 @@ export const topics: Topic[] = [
     description: '沿极板电荷、介质极化与电势剖面，比较固定电荷、固定电压和分层间隙。',
     color: '#b7bc95',
     tag: '电场边界条件',
-    related: ['rc-circuit', 'wheatstone-bridge', 'transformer-electric'],
+    related: ['rc-circuit', 'wheatstone-bridge', 'transformer-electric', 'coaxial-electric-field'],
     sources: [
       {
         title: 'OpenStax · Capacitor with a dielectric',
@@ -7629,7 +11202,14 @@ export const topics: Topic[] = [
     description: '用实际随机前缀估计圆面积，分开单次误差、标准误差、区间与非均匀抽样造成的偏差。',
     color: '#93a680',
     tag: '随机计算',
-    related: ['bayes-updating', 'markov-chain'],
+    related: [
+      'bayes-updating',
+      'markov-chain',
+      'uniform-disk-sampling',
+      'birthday-collision',
+      'hat-derangements',
+      'finite-urn',
+    ],
     sources: [
       {
         title: 'MIT: Sampling and Monte Carlo Simulation',
@@ -7651,7 +11231,13 @@ export const topics: Topic[] = [
       '在理想真空黑腔里核对双向辐射，比较同温平衡、四次方温标与灰体发射率，再追踪红外谱峰。',
     tag: '辐射与收支',
     color: '#a89370',
-    related: ['greenhouse-effect', 'heat-conduction', 'convection', 'ear-thermometer'],
+    related: [
+      'greenhouse-effect',
+      'heat-conduction',
+      'convection',
+      'ear-thermometer',
+      'radiation-shields',
+    ],
     sources: [
       {
         title: 'OpenStax University Physics 2, §1.6 Radiation',
@@ -7672,7 +11258,7 @@ export const topics: Topic[] = [
     description: '沿概率质量的流动理解转移矩阵与稳态，再用周期翻转和完全不转移检查收敛与唯一性。',
     color: '#8ea9bf',
     tag: '概率过程',
-    related: ['bayes-updating', 'diffusion'],
+    related: ['bayes-updating', 'diffusion', 'coupon-collector'],
     sources: [
       {
         title: 'MIT 18.445: Stationary Distributions',
@@ -7693,7 +11279,7 @@ export const topics: Topic[] = [
     description: '在固定地面刻线前移动平台内的配重，追踪质量加权的位置、相反位移、匀速与外力加速。',
     color: '#a6b799',
     tag: '整体与内部运动',
-    related: ['elastic-collision', 'angular-momentum', 'lever'],
+    related: ['elastic-collision', 'angular-momentum', 'lever', 'euler-line'],
     sources: [
       {
         title: 'OpenStax · Center of mass',
@@ -7782,7 +11368,15 @@ export const topics: Topic[] = [
     description: '中心化、旋转与重建真实点云，再用单位变换和等方差数据检查主轴的适用边界。',
     color: '#ba9c78',
     tag: '数据分析',
-    related: ['dimensions', 'jpeg', 'gradient-descent'],
+    related: [
+      'dimensions',
+      'jpeg',
+      'gradient-descent',
+      'affine-shear',
+      'pearson-correlation',
+      'lorenz-curve',
+      'eigenvector-power-iteration',
+    ],
     sources: [
       {
         title: 'Stanford CS229: PCA and Reconstruction Error',
@@ -7803,7 +11397,17 @@ export const topics: Topic[] = [
     description: '在可解析的二次损失上核对真实梯度、迭代、收敛之字形、发散与临界步长。',
     color: '#91ab84',
     tag: '优化',
-    related: ['transformer', 'dimensions', 'noise', 'growth-logistic'],
+    related: [
+      'transformer',
+      'dimensions',
+      'noise',
+      'growth-logistic',
+      'bezier-construction',
+      'edit-distance',
+      'residual-squares',
+      'potential-field-trap',
+      'newton-cycle',
+    ],
     sources: [
       {
         title: 'Cornell: Gradient-based Optimization',
@@ -7824,7 +11428,7 @@ export const topics: Topic[] = [
     description: '用同一脉冲比较高低阻抗、压力与粒子速度，再核对能量和声速不同但阻抗匹配的反例。',
     tag: '阻抗与能流',
     color: '#7c9ca8',
-    related: ['ultrasound', 'standing-wave', 'resonance'],
+    related: ['ultrasound', 'standing-wave', 'resonance', 'room-reverberation-decay'],
     sources: [
       {
         title: 'UNSW Physclips: Acoustic impedance, intensity and power',
@@ -7862,7 +11466,15 @@ export const topics: Topic[] = [
     description: '从单位脉冲到逐项贡献，核对真实卷积、相关差异，以及裁剪和循环边界的结果。',
     color: '#aa97bd',
     tag: '信号处理',
-    related: ['fourier-transform', 'wave-interference', 'noise'],
+    related: [
+      'fourier-transform',
+      'wave-interference',
+      'noise',
+      'median-denoising',
+      'sobel-edges',
+      'unsharp-masking',
+      'dice-sums',
+    ],
     sources: [
       {
         title: 'MIT Signals and Systems: Lecture 4 Convolution',
@@ -7948,7 +11560,7 @@ export const topics: Topic[] = [
       '用真实三维反射追踪球面的焦区与光斑，分别测试接收面、有效口径和抛物面校正，再检查离轴边界。',
     tag: '面形与几何像差',
     color: '#708d83',
-    related: ['camera-lens', 'telescope', 'fresnel-lens'],
+    related: ['camera-lens', 'telescope', 'fresnel-lens', 'coffee-cup-caustic'],
     sources: [
       {
         title:
@@ -8105,7 +11717,13 @@ export const topics: Topic[] = [
       '从真实线性光强叠加切到CMY串联过滤，跟踪三个通道的能量，再改变照明检验颜色的条件。',
     tag: '光强与透射',
     color: '#8cac94',
-    related: ['printer', 'rayleigh-scattering', 'prism-dispersion'],
+    related: [
+      'printer',
+      'rayleigh-scattering',
+      'prism-dispersion',
+      'alpha-compositing',
+      'linear-light-blending',
+    ],
     sources: [
       {
         title: 'Stanford CS178: Additive versus subtractive color mixing',
@@ -8271,7 +11889,7 @@ export const topics: Topic[] = [
     description: '逐步分配容量、撤回中间边的旧流量，再用等容量割证明网络已经达到上界。',
     color: '#8daab7',
     tag: '图算法',
-    related: ['network', 'dijkstra', 'congestion-control'],
+    related: ['network', 'dijkstra', 'congestion-control', 'bipartite-matching'],
     sources: [
       {
         title: 'Princeton: Maxflow and Mincut Study Guide',
@@ -8341,7 +11959,7 @@ export const topics: Topic[] = [
     description: '在有墙与不同进入成本的地图上追踪 g+h、合法下界、过高估计和不可达边界。',
     color: '#95a47c',
     tag: '图算法',
-    related: ['dijkstra', 'network', 'database-index'],
+    related: ['dijkstra', 'network', 'database-index', 'configuration-obstacle'],
     sources: [
       {
         title: 'Russell & Norvig: Informed Search',
@@ -8358,7 +11976,7 @@ export const topics: Topic[] = [
     description: '跟随剩余入度逐项释放依赖，比较不同有效顺序，并用真实环解释阻塞。',
     color: '#b49b7b',
     tag: '图算法',
-    related: ['cpu-pipeline', 'dijkstra', 'database-index'],
+    related: ['cpu-pipeline', 'dijkstra', 'database-index', 'interval-scheduling'],
     sources: [
       {
         title: 'Princeton: Directed Graphs',
@@ -8379,7 +11997,7 @@ export const topics: Topic[] = [
     description: '从八个独立集合到按大小合并，再追踪路径压缩与重复合并的真实变化。',
     color: '#8da68f',
     tag: '数据结构',
-    related: ['dijkstra', 'network', 'hash'],
+    related: ['dijkstra', 'network', 'hash', 'pixel-connectivity', 'kruskal-mst'],
     sources: [
       {
         title: 'Princeton: Union-Find',
@@ -8421,7 +12039,7 @@ export const topics: Topic[] = [
     description: '沿同一个二叉堆追踪插入、上浮、弹出与下沉，区分局部堆序和全局排序。',
     color: '#94a9bb',
     tag: '数据结构',
-    related: ['dijkstra', 'quicksort', 'cpu-pipeline'],
+    related: ['dijkstra', 'quicksort', 'cpu-pipeline', 'matrix-chain-order', 'tournament-second'],
     sources: [
       {
         title: 'Princeton: Priority Queues',
@@ -8500,7 +12118,13 @@ export const topics: Topic[] = [
     description: '固定同一界面追踪临界角、反射功率和外侧消逝场，分别改变入射角、折射率与传播方向。',
     color: '#6a99a2',
     tag: '光学与边界',
-    related: ['refraction', 'optical-fiber', 'polarization', 'total-reflection-lab'],
+    related: [
+      'refraction',
+      'optical-fiber',
+      'polarization',
+      'total-reflection-lab',
+      'optical-tunneling-gap',
+    ],
     sources: [
       {
         title: 'OpenStax University Physics 3, §1.4 Total Internal Reflection',
@@ -8549,7 +12173,7 @@ export const topics: Topic[] = [
       '追踪带身份的三向分区，观察右交换为何不前进扫描指针、重复键怎样留在中间，再比较极端与均衡分区的工作量。',
     color: '#aa97bb',
     tag: '主元 · 三向分区 · 递归',
-    related: ['merge-sort', 'binary-search', 'heap-priority-queue'],
+    related: ['merge-sort', 'binary-search', 'heap-priority-queue', 'quickselect-partition'],
     sources: [
       {
         title: 'Princeton — Quicksort and three-way partitioning',
@@ -8571,7 +12195,16 @@ export const topics: Topic[] = [
       '从单项有序段开始，追踪同一批带编号的对象如何稳定合并；再用藏在头部之后的 2 检验有序前提。',
     color: '#8aaca6',
     tag: '有序段 · 头部比较 · 稳定性',
-    related: ['binary-search', 'quicksort', 'heap-priority-queue'],
+    related: [
+      'binary-search',
+      'quicksort',
+      'heap-priority-queue',
+      'insertion-sort',
+      'counting-sort',
+      'radix-sort',
+      'longest-common-subsequence',
+      'hanoi-recursion',
+    ],
     sources: [
       {
         title: 'Princeton — Mergesort',
@@ -8593,7 +12226,21 @@ export const topics: Topic[] = [
       '保留同一个有序数组，跟踪闭区间怎样缩小、怎样确认不存在，再用乱序反例拆掉“丢半边”的前提。',
     color: '#bca16e',
     tag: '有序 · 区间 · 不变量',
-    related: ['merge-sort', 'database-index', 'bloom-filter'],
+    related: [
+      'merge-sort',
+      'database-index',
+      'bloom-filter',
+      'prefix-sums',
+      'fenwick-tree',
+      'segment-tree',
+      'prefix-trie',
+      'kmp-search',
+      'floyd-cycle-detection',
+      'sieve-eratosthenes',
+      'euclidean-algorithm',
+      'avl-tree-rotation',
+      'skip-list',
+    ],
     sources: [
       {
         title: 'Princeton — Sorting and Searching',
@@ -8648,7 +12295,7 @@ export const topics: Topic[] = [
     description: '把同一负载送到同一高度，分清拉力、路径长度、重力势能与摩擦耗能。',
     color: '#9ea78c',
     tag: '力与能量',
-    related: ['lever', 'pulley', 'hydraulic-brake', 'screw-jack'],
+    related: ['lever', 'pulley', 'hydraulic-brake', 'screw-jack', 'contour-spacing'],
     sources: [
       {
         title: 'OpenStax · Friction',
@@ -8670,7 +12317,14 @@ export const topics: Topic[] = [
       '用一万张纸签的自然频数和面积筛选，看基准率怎样改变同一证据的后验，再分清新证据与重复观察。',
     color: '#8d91b2',
     tag: '基准率 · 自然频数 · 后验',
-    related: ['bloom-filter', 'sampling-aliasing', 'hash', 'markov-chain'],
+    related: [
+      'bloom-filter',
+      'sampling-aliasing',
+      'hash',
+      'markov-chain',
+      'monty-hall',
+      'simpson-reversal',
+    ],
     sources: [
       {
         title: 'NIST Engineering Statistics Handbook — Bayes Formula',
@@ -8688,7 +12342,14 @@ export const topics: Topic[] = [
       '从圆到椭圆，固定焦点并同步生长两块等时面积；改变偏心率与半长轴，看速度和周期分别受谁控制。',
     color: '#7da6b3',
     tag: '焦点 · 等时面积 · 轨道周期',
-    related: ['seasons', 'moon-phases', 'gps', 'orbital-transfer', 'ellipse-string-lab'],
+    related: [
+      'seasons',
+      'moon-phases',
+      'gps',
+      'orbital-transfer',
+      'ellipse-string-lab',
+      'apparent-retrograde',
+    ],
     sources: [
       {
         title: 'NASA — Orbits and Kepler’s Laws',
@@ -8706,7 +12367,13 @@ export const topics: Topic[] = [
       '用纯水的定压焓账本追踪冰升温、固液共存、融化结束和逆向凝固，区分温度、相态比例与加热功率。',
     color: '#8eaeb2',
     tag: '热学与相变',
-    related: ['pressure-cooker', 'refrigerator', 'heat-conduction', 'convection'],
+    related: [
+      'pressure-cooker',
+      'refrigerator',
+      'heat-conduction',
+      'convection',
+      'glacier-mass-budget',
+    ],
     sources: [
       {
         title: 'OpenStax University Physics 2, §1.5 Phase Changes',
@@ -8728,7 +12395,17 @@ export const topics: Topic[] = [
       '用固定晶格、温度剖面和边界能量账本区分传导、稳态与平衡，比较导热率、长度和反向温度梯度。',
     color: '#a68d62',
     tag: '热学与能量',
-    related: ['electric-fuse', 'thermocouple', 'convection', 'diffusion'],
+    related: [
+      'electric-fuse',
+      'thermocouple',
+      'convection',
+      'diffusion',
+      'heat-sink-fin',
+      'lumped-sphere-cooling',
+      'thermal-touch-effusivity',
+      'layered-wall-heat',
+      'self-heating-slab',
+    ],
     sources: [
       {
         title: 'OpenStax College Physics 2e, §14.5 Conduction',
@@ -8772,7 +12449,7 @@ export const topics: Topic[] = [
     description: '比较两个节点的电势，区分桥路平衡、支路电流与仪表带来的测量负载。',
     color: '#839b87',
     tag: '差分与平衡',
-    related: ['rectifier', 'body-fat-scale', 'buck-converter'],
+    related: ['rectifier', 'body-fat-scale', 'buck-converter', 'loaded-voltage-divider'],
     sources: [
       {
         title: 'Analog Devices · Resistive Bridge Basics: Part One',
@@ -8820,6 +12497,9 @@ export const topics: Topic[] = [
       'astar-search',
       'union-find',
       'voronoi',
+      'breadth-first-search',
+      'bellman-ford',
+      'floyd-warshall',
     ],
     sources: [
       {
@@ -8859,7 +12539,13 @@ export const topics: Topic[] = [
       '追踪表面与底面的反射，把往返光程与反射相位分开，再比较空气背面和玻璃背面的亮暗条件。',
     tag: '光学与相位',
     color: '#739eab',
-    related: ['wave-interference', 'double-slit', 'polarization', 'thin-film-lab'],
+    related: [
+      'wave-interference',
+      'double-slit',
+      'polarization',
+      'thin-film-lab',
+      'fabry-perot-etalon',
+    ],
     sources: [
       {
         title: 'OpenStax University Physics 3, §3.4 Interference in Thin Films',
@@ -8905,7 +12591,14 @@ export const topics: Topic[] = [
     description: '沿着同一个负载，辨认力的作用线、垂直力臂与输入输出的功。',
     color: '#ad8555',
     tag: '力矩与功',
-    related: ['planetary-gears', 'bicycle', 'excavator', 'inclined-plane'],
+    related: [
+      'planetary-gears',
+      'bicycle',
+      'excavator',
+      'inclined-plane',
+      'wrench-jacobian',
+      'gravity-feedforward',
+    ],
     sources: [
       {
         title: 'OpenStax · Torque',
@@ -9010,7 +12703,7 @@ export const topics: Topic[] = [
     description: '从纳秒往返到逐束扫描，看点云的密度、遮挡与缺口。',
     color: '#9bd5e4',
     tag: '信号与成像',
-    related: ['radar-ranging', 'gps', 'ultrasound', 'retroreflector'],
+    related: ['radar-ranging', 'gps', 'ultrasound', 'retroreflector', 'dust-light-echo'],
     sources: [
       {
         title: 'Ouster · What is lidar?',
@@ -9090,7 +12783,7 @@ export const topics: Topic[] = [
     description: '跟住穿过半透膜的水，看浓度、液柱压力与外加压力怎样共同决定净流动。',
     color: '#6f9c94',
     tag: '膜与压差',
-    related: ['diffusion', 'capillary', 'bio-osmosis'],
+    related: ['diffusion', 'capillary', 'bio-osmosis', 'soil-water-bucket'],
     sources: [
       {
         title: 'OpenStax · Colligative Properties: Osmosis',
@@ -9191,7 +12884,16 @@ export const topics: Topic[] = [
     description: '从逐项相加到相关累加，看同一份记录的时间与频率。',
     color: '#c6b5ed',
     tag: '信号与成像',
-    related: ['sampling-aliasing', 'jpeg', 'beats', 'convolution'],
+    related: [
+      'sampling-aliasing',
+      'jpeg',
+      'beats',
+      'convolution',
+      'spectral-leakage',
+      'chirp-spectrogram',
+      'sine-taylor-polynomial',
+      'fourier-plane-stop',
+    ],
     sources: [
       {
         title: 'NI · Using FFTs and power spectra',
@@ -9208,7 +12910,7 @@ export const topics: Topic[] = [
     description: '固定时刻留下的点，如何让不同频率变成同一份记录。',
     color: '#9bd5e4',
     tag: '信号与成像',
-    related: ['fourier-transform', 'rolling-shutter', 'doppler', 'moire'],
+    related: ['fourier-transform', 'rolling-shutter', 'doppler', 'moire', 'pcm-quantization'],
     sources: [
       {
         title: 'Analog Devices · Anti-aliasing filter basics',
@@ -9225,7 +12927,14 @@ export const topics: Topic[] = [
     description: '把反向行波分开再相加，跟住固定节点，理解琴弦为何只选择一些频率。',
     color: '#697f68',
     tag: '边界与谐波',
-    related: ['sampling-aliasing', 'resonance', 'seismic-waves'],
+    related: [
+      'sampling-aliasing',
+      'resonance',
+      'seismic-waves',
+      'rectangular-waveguide-cutoff',
+      'alternating-mass-chain',
+      'circular-drum-modes',
+    ],
     sources: [
       {
         title: 'OpenStax · Standing Waves and Resonance',
@@ -9259,7 +12968,14 @@ export const topics: Topic[] = [
     description: '跟住弹簧上的质量块，观察节拍、相位与能量怎样建立共振。',
     color: '#4b826b',
     tag: '节拍与能量',
-    related: ['standing-wave', 'beats', 'singing-basin', 'forced-oscillation-lab'],
+    related: [
+      'standing-wave',
+      'beats',
+      'singing-basin',
+      'forced-oscillation-lab',
+      'pulsar-beam',
+      'series-rlc-resonance',
+    ],
     sources: [
       {
         title: 'OpenStax · Forced Oscillations',
@@ -9277,7 +12993,7 @@ export const topics: Topic[] = [
       '把轨道高度、视圆面和影锥接在同一组几何上，追踪同一观测点怎样看见偏食、全食与环食。',
     color: '#ae8a58',
     tag: '天体与影子',
-    related: ['lunar-eclipse', 'moon-phases', 'seasons', 'camera-lens'],
+    related: ['lunar-eclipse', 'moon-phases', 'seasons', 'camera-lens', 'exoplanet-transit'],
     sources: [
       {
         title: 'NASA Science — Why Do Eclipses Happen?',
@@ -10008,6 +13724,8 @@ export const topics: Topic[] = [
       'polarization',
       'diffraction-grating',
       'double-slit-measurement-lab',
+      'mach-zehnder-ports',
+      'michelson-coherence-envelope',
     ],
     sources: [
       {
@@ -10521,7 +14239,7 @@ export const topics: Topic[] = [
       '从 UTF-8、填充与消息扩展，到 64 轮压缩、链值加回和 256 位摘要，比较只差一位的两次真实计算。',
     color: '#738a9d',
     tag: '信息 · 摘要与完整性',
-    related: ['bloom-filter', 'consistent-hashing', 'public-key', 'merkle-tree'],
+    related: ['bloom-filter', 'consistent-hashing', 'public-key', 'merkle-tree', 'linear-probing'],
     sources: [
       {
         title: 'NIST — FIPS 180-4, Secure Hash Standard',
@@ -10754,7 +14472,13 @@ export const topics: Topic[] = [
       '从分层体模的真实延迟回波出发，理解反射与透射、RF 和包络、B 模式扫描、轴向分辨率、衰减阴影及声速假设带来的深度误差。',
     color: '#7c9f91',
     tag: '声学 · 回波与成像',
-    related: ['radar-ranging', 'seismic-waves', 'doppler', 'acoustic-reflection'],
+    related: [
+      'radar-ranging',
+      'seismic-waves',
+      'doppler',
+      'acoustic-reflection',
+      'echo-correlation',
+    ],
     sources: [
       {
         title: 'University of Michigan · Ultrasound and Photoacoustic Imaging',
@@ -10779,7 +14503,13 @@ export const topics: Topic[] = [
     description: '剖开开放式差速器，追踪共顶点的锥齿轮、两侧平均转速和弱侧牵引力带来的扭矩上限。',
     color: '#69838a',
     tag: '机械 · 差速与扭矩',
-    related: ['suspension', 'planetary-gears', 'ball-bearing', 'universal-joint'],
+    related: [
+      'suspension',
+      'planetary-gears',
+      'ball-bearing',
+      'universal-joint',
+      'differential-drive-turn',
+    ],
     sources: [
       {
         title: 'MathWorks · Differential kinematic constraints and power balance',
@@ -10842,7 +14572,7 @@ export const topics: Topic[] = [
     description: '追踪文丘里管中的守恒水体、相连测压口和水头变化，区分速度、压强、高程与沿程损失。',
     color: '#759798',
     tag: '流体 · 连续性与能量',
-    related: ['siphon', 'water-hammer', 'hydraulic-brake', 'venturi-meter'],
+    related: ['siphon', 'water-hammer', 'hydraulic-brake', 'venturi-meter', 'torricelli-drain'],
     sources: [
       {
         title: 'NASA Glenn · Mass Flow Rate',
@@ -10876,7 +14606,13 @@ export const topics: Topic[] = [
       '追踪每个波峰的发射位置与到达时刻，分开理解移动声源、移动接收者和离轴经过时的声学多普勒效应。',
     color: '#7591a0',
     tag: '声学 · 波峰与到达时刻',
-    related: ['radar-ranging', 'lidar-ranging', 'ultrasound', 'doppler-lab'],
+    related: [
+      'radar-ranging',
+      'lidar-ranging',
+      'ultrasound',
+      'doppler-lab',
+      'stellar-radial-velocity',
+    ],
     sources: [
       {
         title: 'OpenStax · The Doppler Effect (University Physics, 17.7)',
@@ -10926,7 +14662,14 @@ export const topics: Topic[] = [
     description: '跟随绳上的一个点，看脉冲相消又穿过，再从相位与振幅走到驻波和能量流。',
     color: '#87cbd6',
     tag: '波动 · 叠加与能量',
-    related: ['surface-waves', 'beats', 'standing-wave', 'double-slit', 'sound-interference-lab'],
+    related: [
+      'surface-waves',
+      'beats',
+      'standing-wave',
+      'double-slit',
+      'sound-interference-lab',
+      'delay-comb-filter',
+    ],
     sources: [
       {
         title: 'Caltech · The Feynman Lectures, I–49: Modes',
@@ -11035,7 +14778,13 @@ export const topics: Topic[] = [
     description: '从狭缝各段的相位相加，看到暗纹、中央峰和波长与缝宽的尺度关系。',
     color: '#799173',
     tag: '光学 · 波场与衍射',
-    related: ['polarization', 'optical-fiber', 'camera-lens'],
+    related: [
+      'polarization',
+      'optical-fiber',
+      'camera-lens',
+      'airy-diffraction-rings',
+      'fresnel-zone-plate',
+    ],
     sources: [
       {
         title: 'UT Austin · Single-Slit Diffraction',
@@ -11065,7 +14814,13 @@ export const topics: Topic[] = [
       '走进一张带地址的内存地图，追踪缓存行、标签、局部性与替换，公平比较相同容量里的不同安排。',
     color: '#547a80',
     tag: '计算机 · 地址与局部性',
-    related: ['database-index', 'cpu-pipeline', 'consistent-hashing'],
+    related: [
+      'database-index',
+      'cpu-pipeline',
+      'consistent-hashing',
+      'dynamic-array-growth',
+      'ring-buffer',
+    ],
     sources: [
       {
         title: 'Cornell CS3410 · Caches',
@@ -11181,7 +14936,7 @@ export const topics: Topic[] = [
     description: '从太阳高度、白昼长短与日影出发，连接地轴倾斜、分至点、极昼极夜和零倾角对照。',
     color: '#b8bd91',
     tag: '天文 · 倾角与日照',
-    related: ['solar-eclipse', 'coriolis', 'tides', 'kepler-orbits'],
+    related: ['solar-eclipse', 'coriolis', 'tides', 'kepler-orbits', 'daily-ground-temperature'],
     sources: [
       {
         title: 'NASA Space Place · What Causes the Seasons?',
@@ -11212,6 +14967,7 @@ export const topics: Topic[] = [
       'noise',
       'polarization-evidence-lab',
       'hertz-wave-lab',
+      'quarter-wave-retarder',
     ],
     sources: [
       {
@@ -11301,13 +15057,28 @@ export const topics: Topic[] = [
     color: '#aeb9cf',
     number: '20',
     tag: '天文 · 光与视角',
-    related: ['solar-eclipse', 'seasons', 'dimensions'],
+    related: ['solar-eclipse', 'seasons', 'dimensions', 'synchronous-moon'],
     sources: [
-      { title: 'NASA · Moon phases', url: 'https://science.nasa.gov/moon/moon-phases/' },
-      { title: 'NASA · Moon questions', url: 'https://science.nasa.gov/moon/top-moon-questions/' },
-      { title: 'NASA · Eclipse geometry', url: 'https://science.nasa.gov/eclipses/geometry/' },
-      { title: 'NASA SVS · CGI Moon Kit (LROC / LOLA)', url: 'https://svs.gsfc.nasa.gov/4720/' },
-      { title: 'JPL · Astrodynamic parameters', url: 'https://ssd.jpl.nasa.gov/astro_par.html' },
+      {
+        title: 'NASA · Moon phases',
+        url: 'https://science.nasa.gov/moon/moon-phases/',
+      },
+      {
+        title: 'NASA · Moon questions',
+        url: 'https://science.nasa.gov/moon/top-moon-questions/',
+      },
+      {
+        title: 'NASA · Eclipse geometry',
+        url: 'https://science.nasa.gov/eclipses/geometry/',
+      },
+      {
+        title: 'NASA SVS · CGI Moon Kit (LROC / LOLA)',
+        url: 'https://svs.gsfc.nasa.gov/4720/',
+      },
+      {
+        title: 'JPL · Astrodynamic parameters',
+        url: 'https://ssd.jpl.nasa.gov/astro_par.html',
+      },
       {
         title: 'JPL · Satellite physical parameters',
         url: 'https://ssd.jpl.nasa.gov/sats/phys_par/',
@@ -11323,7 +15094,7 @@ export const topics: Topic[] = [
     color: '#a1765b',
     number: '19',
     tag: '液压 · 力与位移',
-    related: ['bicycle', 'four-stroke-engine'],
+    related: ['bicycle', 'four-stroke-engine', 'parallel-pipe-flow'],
     sources: [
       {
         title: 'OpenStax · Pascal’s principle and hydraulics',
@@ -11352,7 +15123,7 @@ export const topics: Topic[] = [
     color: '#a98662',
     number: '18',
     tag: '计算 · 逻辑门与进位',
-    related: ['transformer', 'network'],
+    related: ['transformer', 'network', 'resistor-ladder-dac'],
     sources: [
       {
         title: 'MIT 6.004 · Design Tradeoffs',
@@ -11362,7 +15133,10 @@ export const topics: Topic[] = [
         title: 'Computation Structures · CMOS Adder',
         url: 'https://computationstructures.org/exercises/adder/lab.html',
       },
-      { title: 'Nand2Tetris · Boolean Arithmetic', url: 'https://www.nand2tetris.org/project02' },
+      {
+        title: 'Nand2Tetris · Boolean Arithmetic',
+        url: 'https://www.nand2tetris.org/project02',
+      },
     ],
   },
   {
@@ -11451,6 +15225,8 @@ export const topics: Topic[] = [
       'stereoscopic-vision',
       'telescope',
       'spherical-aberration',
+      'projective-cross-ratio',
+      'achromatic-doublet',
     ],
     sources: [
       {
@@ -11499,7 +15275,10 @@ export const topics: Topic[] = [
     tag: '转动 · 传动比',
     related: ['pendulum', 'traffic', 'ratchet'],
     sources: [
-      { title: 'Bartosz Ciechanowski · Bicycle', url: 'https://ciechanow.ski/bicycle/' },
+      {
+        title: 'Bartosz Ciechanowski · Bicycle',
+        url: 'https://ciechanow.ski/bicycle/',
+      },
       {
         title: 'Renold · Tooth Chain Drives',
         url: 'https://www.renoldtoothchain.com/media/677689/Drive_Tooth_Chain_EN_0405.pdf',
@@ -11515,7 +15294,7 @@ export const topics: Topic[] = [
     color: '#1c9bb0',
     number: '02',
     tag: '剖开 · 热力循环',
-    related: ['printer', 'pendulum', 'latent-heat'],
+    related: ['printer', 'pendulum', 'latent-heat', 'counterflow-exchanger'],
     sources: [
       {
         title: 'Danfoss · How does a refrigerator work?',
@@ -11576,8 +15355,14 @@ export const topics: Topic[] = [
     tag: '定位 · 距离与时间',
     related: ['dimensions', 'network'],
     sources: [
-      { title: 'NASA · How does GPS work?', url: 'https://spaceplace.nasa.gov/gps/en/index.html' },
-      { title: 'GPS.gov · GPS and telling time', url: 'https://www.gps.gov/gps-and-telling-time' },
+      {
+        title: 'NASA · How does GPS work?',
+        url: 'https://spaceplace.nasa.gov/gps/en/index.html',
+      },
+      {
+        title: 'GPS.gov · GPS and telling time',
+        url: 'https://www.gps.gov/gps-and-telling-time',
+      },
     ],
   },
   {
@@ -11595,7 +15380,10 @@ export const topics: Topic[] = [
         title: 'MDN · How browsers work',
         url: 'https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work',
       },
-      { title: 'RFC 9113 · HTTP/2', url: 'https://www.rfc-editor.org/rfc/rfc9113' },
+      {
+        title: 'RFC 9113 · HTTP/2',
+        url: 'https://www.rfc-editor.org/rfc/rfc9113',
+      },
     ],
   },
   {
@@ -11607,7 +15395,15 @@ export const topics: Topic[] = [
     color: '#cd667b',
     number: '07',
     tag: '拆解 · 图像与频率',
-    related: ['bayer-sensor', 'rolling-shutter', 'lz77', 'huffman'],
+    related: [
+      'bayer-sensor',
+      'rolling-shutter',
+      'lz77',
+      'huffman',
+      'histogram-equalization',
+      'ordered-dithering',
+      'bilinear-resampling',
+    ],
     sources: [
       {
         title: 'ITU T.81 · Digital compression and coding of continuous-tone still images',
@@ -11630,7 +15426,10 @@ export const topics: Topic[] = [
         title: 'Vaswani et al. · Attention Is All You Need',
         url: 'https://arxiv.org/abs/1706.03762',
       },
-      { title: 'Andrej Karpathy · micrograd', url: 'https://github.com/karpathy/micrograd' },
+      {
+        title: 'Andrej Karpathy · micrograd',
+        url: 'https://github.com/karpathy/micrograd',
+      },
     ],
   },
   {
@@ -11644,7 +15443,10 @@ export const topics: Topic[] = [
     tag: '旋转 · 切片与投影',
     related: ['gps', 'transformer', 'principal-components'],
     sources: [
-      { title: 'MathWorld · Tesseract', url: 'https://mathworld.wolfram.com/Tesseract.html' },
+      {
+        title: 'MathWorld · Tesseract',
+        url: 'https://mathworld.wolfram.com/Tesseract.html',
+      },
     ],
   },
   {
@@ -11656,7 +15458,13 @@ export const topics: Topic[] = [
     color: '#d89837',
     number: '10',
     tag: '释放 · 能量与周期',
-    related: ['bicycle', 'noise', 'newton-tube', 'pendulum-measurement-lab'],
+    related: [
+      'bicycle',
+      'noise',
+      'newton-tube',
+      'pendulum-measurement-lab',
+      'coupled-pendulum-energy',
+    ],
     sources: [
       {
         title: 'OpenStax · University Physics: Pendulums',

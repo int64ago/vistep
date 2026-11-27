@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Compute the mean gray code on each side. Between-class variance rewards a substantial share in both classes and a large distance between their means. Scanning every candidate gives a global threshold.
+
+<h2 id="try">Make a prediction</h2>
+
+Move to zero and then to 255. One class empties and the separation score drops to zero. Now return to the range of maximum scores.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The specimen is synthetic. The score multiplies both class probabilities by their squared mean difference. The marker picks the first maximizing threshold if tied.

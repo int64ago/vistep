@@ -101,6 +101,2207 @@ export function discoverySearchKeywords(slug: string): string {
 }
 
 export const discoveryMetadata: Record<string, DiscoveryMetadata> = {
+  'rabin-karp': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['字符串滑窗的指纹怎样滚动', 'Rabin–Karp', '滚动哈希', '子串查找'],
+      en: ['How a string fingerprint rolls', 'Rabin–Karp', 'rolling hash', 'substring search'],
+    },
+  },
+  'reservoir-sampling': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['不知道流有多长，也能公平抽样', '水塘抽样', '蓄水池抽样', '流式采样'],
+      en: [
+        'A fair sample from a stream of unknown length',
+        'reservoir sampling',
+        'stream sampling',
+        'online random sample',
+      ],
+    },
+  },
+  'deferred-acceptance': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['暂时录取，直到没人想换', '延迟接受', '稳定匹配', 'Gale–Shapley'],
+      en: [
+        'Tentative offers until no pair would switch',
+        'deferred acceptance',
+        'stable matching',
+        'Gale–Shapley',
+      ],
+    },
+  },
+  'binary-exponentiation': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['只靠平方，怎样算到第十三次方', '快速幂', '二进制分解', '重复平方'],
+      en: [
+        'Reaching the thirteenth power by squaring',
+        'binary exponentiation',
+        'repeated squaring',
+        'binary decomposition',
+      ],
+    },
+  },
+  'quickselect-partition': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['找第 k 小，不必把两边都排完', '快速选择', '顺序统计量', '三路划分'],
+      en: [
+        'Find rank k without sorting both sides',
+        'quickselect',
+        'order statistic',
+        'three-way partition',
+      ],
+    },
+  },
+  'tournament-second': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['亚军一定输给过冠军吗？', '次大值', '锦标赛树', '比较次数'],
+      en: [
+        'Must the runner-up have lost to the winner?',
+        'second largest',
+        'tournament tree',
+        'comparison count',
+      ],
+    },
+  },
+  'dispersive-wave-packet': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['波峰与波包为什么走不同的速度', '群速度', '相速度', '色散波包'],
+      en: [
+        'Why ripples move through their own wave packet',
+        'group velocity',
+        'phase velocity',
+        'dispersive packet',
+      ],
+    },
+  },
+  'alternating-mass-chain': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['轻重交替的链条为什么有频率空档', '双原子链', '声学支和光学支', '振动带隙'],
+      en: [
+        'Why alternating masses leave a gap in vibration frequencies',
+        'diatomic chain',
+        'acoustic and optical branches',
+        'phononic band gap',
+      ],
+    },
+  },
+  'coupled-pendulum-energy': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['两只摆怎样把能量来回交接', '耦合摆', '正常模', '振动能量转移'],
+      en: [
+        'How two pendulums trade energy',
+        'coupled pendulums',
+        'normal modes',
+        'oscillation energy transfer',
+      ],
+    },
+  },
+  'circular-drum-modes': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['鼓面上哪里始终不动', '圆膜振动', '鼓膜节线', '贝塞尔函数'],
+      en: [
+        'Which parts of a drumhead stay still?',
+        'circular membrane vibration',
+        'drum nodal lines',
+        'Bessel modes',
+      ],
+    },
+  },
+  'room-reverberation-decay': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['墙面多吸一点声，尾音会短多少', '混响时间', '赛宾公式', 'RT60'],
+      en: [
+        'How much sooner does a more absorbent room fall quiet?',
+        'reverberation time',
+        'Sabine decay',
+        'RT60',
+      ],
+    },
+  },
+  'quarter-wave-retarder': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['波片怎样把直线振动变成圆', '四分之一波片', '圆偏振', '晶体相位延迟'],
+      en: [
+        'How a wave plate turns linear motion into a circle',
+        'quarter wave plate',
+        'circular polarization',
+        'optical retardance',
+      ],
+    },
+  },
+  'optical-tunneling-gap': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['全反射留下的场怎样穿过空气隙', '受抑全反射', '倏逝波', '光学隧穿'],
+      en: [
+        'How light crosses a total-internal-reflection gap',
+        'frustrated total internal reflection',
+        'evanescent field',
+        'optical tunneling',
+      ],
+    },
+  },
+  'airy-diffraction-rings': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['圆孔怎样在光斑周围画出暗环', '艾里斑', '圆孔衍射', '第一暗环'],
+      en: [
+        'Why a circular aperture draws dark rings',
+        'Airy disk',
+        'circular aperture diffraction',
+        'first dark ring',
+      ],
+    },
+  },
+  'fabry-perot-etalon': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['两面镜子怎样选出很窄的频率', '法布里珀罗', '光学谐振腔', '自由光谱范围'],
+      en: [
+        'How two mirrors select a narrow optical frequency',
+        'Fabry Perot',
+        'optical etalon',
+        'free spectral range',
+      ],
+    },
+  },
+  'mach-zehnder-ports': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['干涉让光换一个出口', '马赫曾德尔干涉仪', '双端口干涉', '分束器相移'],
+      en: [
+        'Interference sends light to the other port',
+        'Mach Zehnder interferometer',
+        'two-port interference',
+        'beamsplitter phase',
+      ],
+    },
+  },
+  'coffee-cup-caustic': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['杯底那道弯弯的亮线', '反射焦散', '杯底亮纹', '圆反射包络'],
+      en: [
+        'The bright curve at the bottom of a cup',
+        'reflection caustic',
+        'coffee cup curve',
+        'circular ray envelope',
+      ],
+    },
+  },
+  'achromatic-doublet': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['两枚透镜如何让红蓝光对上焦点', '消色差双合透镜', '轴向色差', '冕牌玻璃火石玻璃'],
+      en: [
+        'Bringing red and blue to the same focus',
+        'achromatic doublet',
+        'longitudinal chromatic aberration',
+        'crown and flint glass',
+      ],
+    },
+  },
+  'fresnel-zone-plate': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['透明和不透明的圆环怎样聚光', '菲涅耳波带片', '半波带', '振幅波带片'],
+      en: [
+        'Focusing with alternating clear and dark rings',
+        'Fresnel zone plate',
+        'half-wave zones',
+        'binary amplitude plate',
+      ],
+    },
+  },
+  'fourier-plane-stop': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['在镜头之间滤掉细纹', '傅里叶光学', '空间低通', '4f 系统'],
+      en: [
+        'Filtering fine stripes between two lenses',
+        'Fourier optics',
+        'spatial low pass',
+        '4f filtering',
+      ],
+    },
+  },
+  'michelson-coherence-envelope': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['白光干涉条纹为何只在一小段出现', '时间相干', '迈克耳孙干涉', '白光干涉长度'],
+      en: [
+        'Why broadband fringes survive only near equal paths',
+        'temporal coherence',
+        'Michelson interferometer',
+        'white light fringes',
+      ],
+    },
+  },
+  'zero-one-knapsack': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['背包里每件物品只能拿一次', '零一背包', '取或不取', '动态规划'],
+      en: [
+        'A knapsack with one of each item',
+        '0–1 knapsack',
+        'take or skip',
+        'dynamic programming',
+      ],
+    },
+  },
+  'weighted-interval-scheduling': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['时间表里，最早结束未必赢', '加权区间调度', '不重叠预约', '最大收益'],
+      en: [
+        'Finishing first need not pay best',
+        'weighted interval scheduling',
+        'non-overlapping bookings',
+        'maximum reward',
+      ],
+    },
+  },
+  'patience-lis': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['一排牌堆藏着最长递增子序列', '耐心排序', '最长递增子序列', '贪心牌堆'],
+      en: [
+        'The longest increasing run hidden in a row of piles',
+        'patience sorting',
+        'LIS',
+        'increasing subsequence',
+      ],
+    },
+  },
+  'matrix-chain-order': {
+    category: 'computing',
+    minAge: 14,
+    keywords: {
+      zh: ['矩阵乘积不变，工作量会变', '矩阵链乘法', '乘法结合律', '括号化'],
+      en: [
+        'Same matrix product, different work',
+        'matrix-chain multiplication',
+        'parenthesization',
+        'scalar multiplication',
+      ],
+    },
+  },
+  'coin-change-combinations': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['同一把硬币，为什么只数一次？', '零钱组合', '硬币面额', '组合计数'],
+      en: [
+        'Why count the same handful of coins only once?',
+        'coin change',
+        'denominations',
+        'combination count',
+      ],
+    },
+  },
+  'memoized-stairs': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['同一段台阶，为什么反复算？', '记忆化', '重复子问题', '递归树'],
+      en: ['Why keep recounting the same stairs?', 'memoization', 'overlap', 'recursion tree'],
+    },
+  },
+  'logistic-period-doubling': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['同一条递推式怎样分出周期', '逻辑斯蒂映射', '倍周期分岔', '离散动力系统'],
+      en: [
+        'How one update rule splits into longer cycles',
+        'logistic map',
+        'period doubling',
+        'bifurcation diagram',
+      ],
+    },
+  },
+  'irrational-circle-rotation': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['同样顺着圆转，为什么有的步子不会回家', '无理旋转', '模一旋转', '稠密轨道'],
+      en: [
+        'Why some equal steps around a circle never return home',
+        'irrational rotation',
+        'circle rotation',
+        'dense orbit',
+      ],
+    },
+  },
+  'baker-map': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['把方形拉开、切开再叠回去', '面包师映射', '切割叠加', '保面积映射'],
+      en: ['Stretch, cut and stack a square', 'baker map', 'cut and stack', 'area-preserving map'],
+    },
+  },
+  'bistable-phase-line': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['只看变化方向，能判断最后停在哪吗', '相线', '双稳态', '平衡点稳定性'],
+      en: [
+        'Predicting the destination by reading a phase line',
+        'phase line',
+        'bistability',
+        'equilibrium stability',
+      ],
+    },
+  },
+  'predator-prey-phase-orbit': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['捕食者为什么总要晚一点到峰值', '捕食者猎物模型', '洛特卡沃尔泰拉', '相图'],
+      en: [
+        'Why predator populations peak after their prey',
+        'predator prey model',
+        'Lotka Volterra',
+        'phase portrait',
+      ],
+    },
+  },
+  'modular-multiplication-clock': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['钟面上有的乘法为什么没法倒回去', '模乘法', '乘法逆元', '十二进钟面'],
+      en: [
+        'Why some multiplications cannot be undone on a clock',
+        'modular multiplication',
+        'modular inverse',
+        'clock arithmetic',
+      ],
+    },
+  },
+  'continued-fraction-convergents': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['怎样用分数从两边夹住根号二', '连分数', '渐近分数', '根号二近似'],
+      en: [
+        'Closing in on square root of two with fractions',
+        'continued fractions',
+        'convergents',
+        'square root of two approximation',
+      ],
+    },
+  },
+  'mobius-strip-loop': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['沿莫比乌斯带绕一圈，怎样走到另一边', '莫比乌斯带', '不可定向', '单侧曲面'],
+      en: [
+        'How one trip around a Möbius strip changes sides',
+        'Möbius strip',
+        'nonorientable surface',
+        'half-twisted band',
+      ],
+    },
+  },
+  'impulsive-plate-flow': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['板先动，流体多快跟上', '移动平板', '动量扩散', '斯托克斯第一问题'],
+      en: [
+        'How a moving plate sets its fluid in motion',
+        'moving plate',
+        'momentum diffusion',
+        'Stokes first problem',
+      ],
+    },
+  },
+  'oscillatory-stokes-layer': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['来回推的底板能带动多深', '振荡边界层', '速度相位差', '黏性渗透深度'],
+      en: [
+        'How far an oscillating wall stirs its fluid',
+        'oscillatory boundary layer',
+        'velocity phase lag',
+        'viscous penetration depth',
+      ],
+    },
+  },
+  'rotating-bucket-surface': {
+    category: 'thermal-fluids',
+    minAge: 12,
+    keywords: {
+      zh: ['旋转的水面为什么凹下去', '旋转水桶', '抛物面', '刚体转动'],
+      en: [
+        'Why a rotating bucket hollows out',
+        'rotating bucket',
+        'paraboloid',
+        'solid-body rotation',
+      ],
+    },
+  },
+  'liquid-jet-breakup': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['水线表面的哪些波纹会越长越大', '水线断成滴', '瑞利普拉托不稳定性', '毛细破裂'],
+      en: [
+        'Which ripples grow on a thread of liquid?',
+        'jet breakup',
+        'Rayleigh–Plateau instability',
+        'capillary breakup',
+      ],
+    },
+  },
+  'pipe-taylor-dispersion': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['示踪剂为什么沿管道越摊越开', '泰勒弥散', '剪切弥散', '示踪剂'],
+      en: [
+        'Why a tracer spreads out along a pipe',
+        'Taylor dispersion',
+        'shear dispersion',
+        'flow tracer',
+      ],
+    },
+  },
+  'layered-groundwater-flow': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['地下水沿层走和穿层走有何不同', '达西定律', '分层含水层', '导水率各向异性'],
+      en: [
+        'Why groundwater moves more easily along layers',
+        'Darcy law',
+        'layered aquifer',
+        'conductivity anisotropy',
+      ],
+    },
+  },
+  'lock-exchange-current': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['咸水放开后为什么贴着底部流', '密度流', '锁交换', '约化重力'],
+      en: [
+        'Why a denser current hugs the bottom',
+        'density current',
+        'lock exchange',
+        'reduced gravity',
+      ],
+    },
+  },
+  'hindered-settling': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['颗粒聚成一群为什么沉得更慢', '受阻沉降', '沉降柱', '理查森扎基关系'],
+      en: [
+        'Why particles settle more slowly in a crowd',
+        'hindered settling',
+        'settling column',
+        'Richardson–Zaki equation',
+      ],
+    },
+  },
+  'droplet-evaporation-square': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['半径翻倍的水滴能多活多久', '水滴缩小', '蒸发时间', '平方定律'],
+      en: [
+        'How much longer does a larger droplet last?',
+        'shrinking drop',
+        'evaporation lifetime',
+        'droplet square law',
+      ],
+    },
+  },
+  'avl-tree-rotation': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['二叉搜索树怎样原地转身', 'AVL 树', '平衡因子', '双旋'],
+      en: ['How a search tree turns in place', 'AVL tree', 'balance factor', 'double rotation'],
+    },
+  },
+  'linear-probing': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['哈希槽冲突后，查找该走多远？', '线性探测', '开放寻址', '哈希冲突'],
+      en: [
+        'How far should a hash-table search probe?',
+        'linear probing',
+        'open addressing',
+        'hash collision',
+      ],
+    },
+  },
+  'dynamic-array-growth': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['动态数组为什么成倍扩容', '动态数组', '扩容', '均摊分析'],
+      en: [
+        'Why dynamic arrays grow by doubling',
+        'dynamic array',
+        'capacity growth',
+        'amortized analysis',
+      ],
+    },
+  },
+  'ring-buffer': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['固定数组怎样绕回去排队', '环形缓冲区', '循环队列', '先进先出'],
+      en: ['How a queue wraps around a fixed array', 'ring buffer', 'circular queue', 'FIFO'],
+    },
+  },
+  'monotone-stack': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['单调栈怎样跳过不会挡路的柱子', '单调栈', '股票跨度', '上一个更大值'],
+      en: [
+        'How a monotone stack skips obsolete bars',
+        'monotone stack',
+        'stock span',
+        'previous greater element',
+      ],
+    },
+  },
+  'skip-list': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['跳表的快车道什么时候该下去', '跳表查找', '有序链表', '多层索引'],
+      en: [
+        'When to leave a skip list’s express lane',
+        'skip list',
+        'sorted linked list',
+        'layered search',
+      ],
+    },
+  },
+  'complex-roots-unity': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['为什么复数根排成正多边形', '单位根', '棣莫弗公式', '复平面'],
+      en: [
+        'Why complex roots form a regular polygon',
+        'roots of unity',
+        'De Moivre',
+        'complex plane',
+      ],
+    },
+  },
+  'determinant-orientation': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['面积怎么会带负号', '有向面积', '矩阵行列式', '方向翻转'],
+      en: [
+        'How can an area carry a negative sign?',
+        'signed area',
+        'matrix determinant',
+        'orientation reversal',
+      ],
+    },
+  },
+  'eigenvector-power-iteration': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['反复变换，为什么留下一个方向', '幂迭代', '特征向量', '归一化'],
+      en: [
+        'Why repeated transforms reveal one direction',
+        'power iteration',
+        'eigenvector',
+        'normalization',
+      ],
+    },
+  },
+  'barycentric-coordinates': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['用三块面积找到一点', '重心坐标', '三角形插值', '面积坐标'],
+      en: [
+        'Finding a point from three areas',
+        'barycentric coordinates',
+        'triangle interpolation',
+        'area coordinates',
+      ],
+    },
+  },
+  'stereographic-projection': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['球面北极为何被投到无穷远', '球极投影', '球面到平面', '无穷远点'],
+      en: [
+        'Why the sphere’s north pole projects to infinity',
+        'stereographic projection',
+        'sphere to plane',
+        'point at infinity',
+      ],
+    },
+  },
+  'spherical-geodesic': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['同一纬度之间的最短路线', '大圆航线', '球面测地线', '纬线'],
+      en: [
+        'The shortest route between points on one parallel',
+        'great-circle route',
+        'spherical geodesic',
+        'latitude parallel',
+      ],
+    },
+  },
+  'conic-slices': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['同一只圆锥切出四种曲线', '圆锥曲线', '椭圆', '双曲线截面'],
+      en: [
+        'Four curves cut from the same cone',
+        'conic sections',
+        'cone slice',
+        'ellipse parabola hyperbola',
+      ],
+    },
+  },
+  'projective-cross-ratio': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['透视压缩后，四个点还保留什么', '交比', '中心投影', '射影几何'],
+      en: [
+        'What four points preserve under perspective',
+        'projective cross-ratio',
+        'central projection',
+        'projective invariance',
+      ],
+    },
+  },
+  'napoleons-triangle': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['任意三角形里藏着一个等边三角形', '拿破仑定理', '等边三角形', '重心构造'],
+      en: [
+        'An equilateral triangle hidden in any triangle',
+        'Napoleon’s theorem',
+        'equilateral triangle',
+        'centroid construction',
+      ],
+    },
+  },
+  'counterflow-exchanger': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['两股水反着走，为什么换热更彻底', '逆流换热', '热交换器', '换热效能'],
+      en: ['Why counterflow exchanges more heat', 'counterflow', 'heat exchanger', 'effectiveness'],
+    },
+  },
+  'heat-sink-fin': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['散热翅片越长越合算吗', '散热器', '翅片效率', '传热范围'],
+      en: [
+        'When a longer cooling fin helps less',
+        'heat sink',
+        'fin efficiency',
+        'extended surface',
+      ],
+    },
+  },
+  'lumped-sphere-cooling': {
+    category: 'thermal-fluids',
+    minAge: 12,
+    keywords: {
+      zh: ['两个金属球，谁先冷下来', '冷却时间', '牛顿冷却', '集中热容'],
+      en: [
+        'Which metal sphere cools first?',
+        'cooling time',
+        'Newton cooling',
+        'lumped capacitance',
+      ],
+    },
+  },
+  'thermal-touch-effusivity': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['同温的金属摸起来为何更冷', '金属摸起来冷', '热感受率', '接触温度'],
+      en: [
+        'Why metal can feel colder at the same temperature',
+        'cold metal feel',
+        'thermal effusivity',
+        'contact temperature',
+      ],
+    },
+  },
+  'layered-wall-heat': {
+    category: 'thermal-fluids',
+    minAge: 12,
+    keywords: {
+      zh: ['一层薄保温板为什么管用', '墙体保温', '串联热阻', '温度梯度'],
+      en: [
+        'Why a thin layer can insulate a wall',
+        'wall insulation',
+        'thermal resistance in series',
+        'temperature gradient',
+      ],
+    },
+  },
+  'daily-ground-temperature': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['地下什么时候最热', '土壤温度', '热扩散深度', '昼夜温度滞后'],
+      en: [
+        'When the ground gets warmest below the surface',
+        'soil temperature',
+        'thermal penetration depth',
+        'daily temperature lag',
+      ],
+    },
+  },
+  'self-heating-slab': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['两面一样冷，中间为什么更热', '内部热源', '平板导热', '抛物线温度'],
+      en: [
+        'Why a heated slab is hottest inside',
+        'internal heat generation',
+        'slab conduction',
+        'parabolic temperature',
+      ],
+    },
+  },
+  'radiation-shields': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['屏板为什么能挡辐射热', '辐射屏蔽', '真空隔热', '辐射热阻'],
+      en: [
+        'Why a shield reduces radiative heat transfer',
+        'radiation shield',
+        'vacuum insulation',
+        'radiative resistance',
+      ],
+    },
+  },
+  'loaded-voltage-divider': {
+    category: 'electricity',
+    minAge: 12,
+    keywords: {
+      zh: ['分压器接上负载以后', '分压电路', '负载效应', '电路输入阻抗'],
+      en: [
+        'When a voltage divider meets a load',
+        'resistor divider',
+        'loading effect',
+        'input resistance',
+      ],
+    },
+  },
+  'load-power-transfer': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['负载怎样拿到最多功率', '最大功率传输', '阻抗匹配', '戴维南电阻'],
+      en: [
+        'Getting the most power into a load',
+        'maximum power transfer',
+        'resistive matching',
+        'Thevenin resistance',
+      ],
+    },
+  },
+  'resistor-ladder-dac': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['两种电阻怎样把二进制变成电压', '数模转换', 'R-2R 电阻梯', '二进制权重'],
+      en: [
+        'Turning bits into voltage with two resistor values',
+        'digital to analog conversion',
+        'R-2R ladder',
+        'binary-weighted voltage',
+      ],
+    },
+  },
+  'series-rlc-resonance': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['线圈与电容怎样在谐振点抵消', '串联谐振', '交流阻抗', '感抗与容抗'],
+      en: [
+        'The coil and capacitor at series resonance',
+        'series RLC',
+        'AC impedance',
+        'inductive and capacitive reactance',
+      ],
+    },
+  },
+  'diode-wave-limiter': {
+    category: 'electricity',
+    minAge: 12,
+    keywords: {
+      zh: ['二极管怎样削平波峰', '削波', '二极管限幅', '反并联二极管'],
+      en: [
+        'How a diode limiter flattens a wave',
+        'diode clipping',
+        'shunt limiter',
+        'antiparallel diodes',
+      ],
+    },
+  },
+  'cable-pulse-reflection': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['电压脉冲撞到电缆末端', '传输线回波', '终端匹配', '电压反射系数'],
+      en: [
+        'A voltage pulse reaches the end of a cable',
+        'transmission line pulse',
+        'termination match',
+        'voltage reflection coefficient',
+      ],
+    },
+  },
+  'conductor-skin-depth': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['高频电流为何挤到铜的表面', '趋肤效应', '集肤深度', '高频导体'],
+      en: [
+        'Why high-frequency current crowds the copper surface',
+        'skin effect',
+        'skin depth',
+        'AC current density',
+      ],
+    },
+  },
+  'common-mode-rejection': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['两路电压一起晃动，怎样留下差值', '差分信号', '仪表放大器', '共模干扰'],
+      en: [
+        'Keeping the difference when both inputs move',
+        'differential sensing',
+        'instrumentation amplifier',
+        'CMRR',
+      ],
+    },
+  },
+  'coaxial-electric-field': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['同轴电缆把直流电场圈在哪里', '同轴线屏蔽', '圆柱电容器', '高斯定律'],
+      en: [
+        'Where a coaxial cable confines a DC electric field',
+        'coaxial shielding',
+        'cylindrical capacitor',
+        'Gauss law',
+      ],
+    },
+  },
+  'rectangular-waveguide-cutoff': {
+    category: 'electricity',
+    minAge: 14,
+    keywords: {
+      zh: ['金属波导为什么挡住低频', '矩形波导', '截止频率', 'TE10 模式'],
+      en: [
+        'Why a metal waveguide blocks low frequencies',
+        'rectangular waveguide',
+        'cutoff frequency',
+        'TE10 mode',
+      ],
+    },
+  },
+  'depth-first-search': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['深度优先搜索', '深搜', '搜索栈', '迷宫回溯'],
+      en: ['Depth-first search', 'DFS', 'search stack', 'maze backtracking'],
+    },
+  },
+  'prim-frontier': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['普里姆算法的生长边界', '最小生成树', '切割性质', '连线总成本'],
+      en: ['How Prim’s tree grows', 'Prim', 'minimum spanning tree', 'cut property'],
+    },
+  },
+  'bellman-ford': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['允许负边的最短路', '负权边', '松弛', '贝尔曼福特'],
+      en: [
+        'Shortest paths with negative edges',
+        'Bellman–Ford',
+        'edge relaxation',
+        'negative weight',
+      ],
+    },
+  },
+  'floyd-warshall': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['放开一个中转站', '全源最短路', '弗洛伊德算法', '距离矩阵'],
+      en: [
+        'One more allowed stop',
+        'Floyd–Warshall',
+        'all-pairs shortest paths',
+        'distance matrix',
+      ],
+    },
+  },
+  'bipartite-matching': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['为了多配一组，先换一组', '二分图匹配', '增广路径', '重新分座'],
+      en: [
+        'Match another pair by rematching one',
+        'bipartite matching',
+        'augmenting path',
+        'reassignment',
+      ],
+    },
+  },
+  'graph-bridges': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['哪条路关掉会断开两边？', '桥边', '割边', '替代路线'],
+      en: [
+        'Which road actually cuts the map in two?',
+        'bridge edge',
+        'cut edge',
+        'alternate route',
+      ],
+    },
+  },
+  'euler-trail': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['一笔画的路线，为什么要倒着记？', '欧拉路径', '一笔画', '每条边一次'],
+      en: [
+        'Why write a one-stroke route backwards?',
+        'Euler trail',
+        'one-stroke drawing',
+        'Hierholzer',
+      ],
+    },
+  },
+  'secant-limit': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['当割线变成切线', '导数', '平均变化率', '瞬时斜率'],
+      en: [
+        'When a secant becomes a tangent',
+        'derivative',
+        'average rate of change',
+        'secant line',
+      ],
+    },
+  },
+  'signed-accumulation': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['面积如何变成累计量', '累积函数', '定积分', '微积分基本定理'],
+      en: [
+        'How area becomes an accumulated total',
+        'accumulation function',
+        'signed area',
+        'fundamental theorem of calculus',
+      ],
+    },
+  },
+  'midpoint-quadrature': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['拿矩形量曲边面积', '中点法', '数值积分', '矩形求积'],
+      en: [
+        'Measuring curved area with rectangles',
+        'midpoint rule',
+        'rectangle rule',
+        'numerical integration',
+      ],
+    },
+  },
+  'sine-taylor-polynomial': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['让多项式模仿正弦', '泰勒展开', '麦克劳林', '函数近似'],
+      en: [
+        'Teaching a polynomial to mimic sine',
+        'Taylor polynomial',
+        'Maclaurin series',
+        'sine approximation',
+      ],
+    },
+  },
+  'newton-cycle': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['牛顿法为什么会走成循环', '牛顿迭代', '切线求根', '两周期'],
+      en: [
+        'How Newton’s method gets stuck in a loop',
+        'Newton iteration',
+        'tangent root finding',
+        'two-cycle',
+      ],
+    },
+  },
+  'forward-euler': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['欧拉法怎样一步步追踪曲线', '欧拉法', '数值微分方程', '冷却离散步长'],
+      en: [
+        'Following a curve one Euler step at a time',
+        'Euler method',
+        'numerical ODE',
+        'cooling step size',
+      ],
+    },
+  },
+  'implicit-circle-tangent': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['圆上的斜率何时失效', '隐式求导', '竖直切线', '圆切线'],
+      en: [
+        'When a slope cannot describe the circle’s tangent',
+        'implicit differentiation',
+        'vertical tangent',
+        'unit circle tangent',
+      ],
+    },
+  },
+  'improper-tail-area': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['无限长的曲线，面积会有限吗', '反常积分', '无穷积分', '幂函数收敛'],
+      en: [
+        'Can an infinitely long tail enclose finite area?',
+        'improper integral',
+        'power law tail',
+        'p-integral test',
+      ],
+    },
+  },
+  'torricelli-drain': {
+    category: 'thermal-fluids',
+    minAge: 12,
+    keywords: {
+      zh: ['水箱越漏越慢', '漏水', '小孔出流', '托里拆利定律'],
+      en: ['Why a draining tank slows down', 'draining tank', 'orifice flow', 'Torricelli law'],
+    },
+  },
+  'poiseuille-radius': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['细管半径翻倍，流量为何跳十六倍', '细管流量', '泊肃叶定律', '抛物线流速'],
+      en: [
+        'Sixteen times the flow through a wider tube',
+        'narrow tube flow',
+        'Poiseuille law',
+        'parabolic velocity',
+      ],
+    },
+  },
+  'pipe-piezometers': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['测压细管里的水位为什么降低', '水柱测压', '水力坡线', '能量线'],
+      en: [
+        'Reading the glass tubes above a pipe',
+        'standpipe',
+        'hydraulic grade line',
+        'energy grade line',
+      ],
+    },
+  },
+  'parallel-pipe-flow': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['水在两条并联管里怎么分', '并联管路', '分流', '水力导通'],
+      en: [
+        'How flow splits between two pipes',
+        'parallel pipes',
+        'flow split',
+        'hydraulic conductance',
+      ],
+    },
+  },
+  'pump-operating-point': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['同一台泵的流量由哪儿决定', '水泵流量', '泵特性曲线', '管路曲线'],
+      en: ['Where a pump finds its flow rate', 'pump curve', 'system curve', 'operating point'],
+    },
+  },
+  'jet-vane-momentum': {
+    category: 'thermal-fluids',
+    minAge: 12,
+    keywords: {
+      zh: ['水流只转向，也能推弯板', '喷流冲击', '导流板', '动量变化'],
+      en: ['When a deflected jet pushes back', 'jet deflection', 'vane reaction', 'momentum flux'],
+    },
+  },
+  'hydraulic-jump': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['浅水急流如何跳成深水', '水跃', '共轭水深', '弗劳德数'],
+      en: [
+        'How shallow fast water jumps to a deeper flow',
+        'hydraulic jump',
+        'conjugate depths',
+        'Froude number',
+      ],
+    },
+  },
+  'critical-flume': {
+    category: 'thermal-fluids',
+    minAge: 14,
+    keywords: {
+      zh: ['一段窄水渠为何有临界水深', '量水槽', '临界流', '比能'],
+      en: [
+        'Why a narrow flume has a critical depth',
+        'measuring flume',
+        'critical flow',
+        'specific energy',
+      ],
+    },
+  },
+  'bezier-construction': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['用直线画出贝塞尔曲线', '字体', '控制点', '德卡斯特里奥'],
+      en: [
+        'Drawing a Bézier curve with straight lines',
+        'font outlines',
+        'control polygon',
+        'de Casteljau',
+      ],
+    },
+  },
+  'circle-inversion': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['圆反演把直线弯成什么？', '圆变换', '倒数', '几何反演'],
+      en: [
+        'What becomes of a line under circle inversion?',
+        'inversive geometry',
+        'reciprocal distance',
+        'circle map',
+      ],
+    },
+  },
+  'shoelace-area': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['鞋带公式怎样抵消多算的面积？', '测量土地', '有向面积', '多边形'],
+      en: [
+        'How the shoelace formula cancels extra area',
+        'surveying',
+        'oriented area',
+        'polygon area',
+      ],
+    },
+  },
+  'pick-lattice-area': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['数格点，怎样得到斜边围出的面积？', '格点多边形', '皮克定理', '数方格'],
+      en: [
+        'Measuring a lattice polygon by counting dots',
+        'Pick theorem',
+        'grid points',
+        'lattice polygon',
+      ],
+    },
+  },
+  'euler-line': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['三角形的三个中心为何总在一条线上？', '欧拉线', '垂心', '重心', '外心'],
+      en: [
+        'Three triangle centers on the Euler line',
+        'Euler line',
+        'centroid',
+        'circumcenter',
+        'orthocenter',
+      ],
+    },
+  },
+  'rolling-cycloid': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['轮缘上的一点走哪条路？', '摆线', '滚轮', '无滑动'],
+      en: ['The path of a mark on a rolling wheel', 'cycloid', 'wheel track', 'no slip'],
+    },
+  },
+  'pythagorean-dissection': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['四块三角形围出的平方关系', '勾股定理', '面积证明', '拼图'],
+      en: ['Four triangles and the missing square', 'Pythagoras', 'dissection', 'area proof'],
+    },
+  },
+  'sierpinski-sieve': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['三角形越分越多，面积为何越来越少？', '谢尔宾斯基', '分形', '递归'],
+      en: ['More triangles, less area', 'Sierpinski gasket', 'fractal', 'recursion'],
+    },
+  },
+  'convex-hull-scan': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['一圈绷紧的边界怎样包住点群？', '凸包', '橡皮筋', '转向测试'],
+      en: [
+        'Wrapping a taut boundary around a point cloud',
+        'convex hull',
+        'monotone chain',
+        'orientation',
+      ],
+    },
+  },
+  'parabola-fold': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['把一个点折到一条线上，折痕围出什么？', '折纸', '抛物线', '焦点准线'],
+      en: ['How folds outline a parabola', 'paper folding', 'parabola', 'focus directrix'],
+    },
+  },
+  'reuleaux-width': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['不是圆，为什么卡尺读数也不变？', '莱洛三角形', '定宽曲线', '卡尺'],
+      en: [
+        'A constant caliper width without a circle',
+        'Reuleaux triangle',
+        'constant width',
+        'calipers',
+      ],
+    },
+  },
+  'affine-shear': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['推斜一摞纸，面积去了哪里？', '剪切变换', '平行四边形', '面积守恒'],
+      en: ['Why shearing preserves area', 'shear', 'parallelogram', 'area preservation'],
+    },
+  },
+  'ptolemy-chords': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['圆内四边形的六根弦如何相约？', '托勒密定理', '圆内接四边形', '弦长'],
+      en: ['Six chords and Ptolemy’s theorem', 'Ptolemy', 'cyclic quadrilateral', 'chord lengths'],
+    },
+  },
+  'spherical-excess': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['地球上的三角形能有三个直角吗？', '球面几何', '大圆', '球面角盈'],
+      en: [
+        'Can a triangle on a globe have three right angles?',
+        'spherical geometry',
+        'great circle',
+        'Girard theorem',
+      ],
+    },
+  },
+  'uniform-disk-sampling': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['圆盘上怎样均匀撒点？', '随机撒点', '圆盘采样', '平方根'],
+      en: [
+        'Sampling a disk without crowding its center',
+        'disk point picking',
+        'uniform area',
+        'square root',
+      ],
+    },
+  },
+  'circle-sector-area': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['把圆切开，怎样拼出 πr²？', '圆面积', '割圆', '扇形拼接'],
+      en: ['Unfolding the area of a circle', 'circle area', 'sector rearrangement', 'area limit'],
+    },
+  },
+  'polyline-simplification': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['地图缩小时，哪些折点可以省略？', '地图简化', '道格拉斯普克', '折线抽稀'],
+      en: [
+        'Which bends can a map afford to lose?',
+        'Douglas Peucker',
+        'Ramer',
+        'map simplification',
+      ],
+    },
+  },
+  'spectral-leakage': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['频谱泄漏', '漏谱', '汉恩窗', '频率分辨率'],
+      en: ['Spectral leakage', 'DFT', 'windowing', 'Hann window'],
+    },
+  },
+  'chirp-spectrogram': {
+    category: 'light-sound',
+    minAge: 14,
+    keywords: {
+      zh: ['扫频声的声谱图', '声纹', '扫频', '短时傅里叶变换'],
+      en: ['The spectrogram of a chirp', 'STFT', 'chirp', 'time frequency'],
+    },
+  },
+  'echo-correlation': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['互相关找回声', '回波', '匹配', '时差'],
+      en: ['Finding an echo by correlation', 'matched filter', 'cross correlation', 'time delay'],
+    },
+  },
+  'delay-comb-filter': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['延时梳状滤波', '回声染色', '梳状滤波器', '相消'],
+      en: ['Delay comb filtering', 'comb filter', 'feedforward', 'phase cancellation'],
+    },
+  },
+  'median-denoising': {
+    category: 'light-sound',
+    minAge: 10,
+    keywords: {
+      zh: ['中值去噪', '椒盐噪声', '中值', '坏点'],
+      en: ['Median denoising', 'median filter', 'salt and pepper', 'impulse noise'],
+    },
+  },
+  'histogram-equalization': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['直方图均衡化', '灰度', '对比度', '累计分布'],
+      en: ['Histogram equalization', 'CDF', 'contrast stretch', 'equalization'],
+    },
+  },
+  'otsu-threshold': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['大津阈值', '自动分割', '类间方差', '二值化'],
+      en: ['Otsu thresholding', 'Otsu', 'between-class variance', 'binarization'],
+    },
+  },
+  'pixel-connectivity': {
+    category: 'light-sound',
+    minAge: 10,
+    keywords: {
+      zh: ['像素连通性', '四邻域', '八邻域', '连通分量'],
+      en: ['Pixel connectivity', 'connected components', '4-neighbor', '8-neighbor'],
+    },
+  },
+  'ordered-dithering': {
+    category: 'light-sound',
+    minAge: 10,
+    keywords: {
+      zh: ['有序抖动', '网点', '拜耳矩阵', '半色调'],
+      en: ['ordered dithering', 'Bayer matrix', 'halftone'],
+    },
+  },
+  'alpha-compositing': {
+    category: 'light-sound',
+    minAge: 10,
+    keywords: {
+      zh: ['透明图层叠合', '透明度', '图层顺序', '阿尔法'],
+      en: ['Alpha compositing', 'alpha', 'source over', 'layer order'],
+    },
+  },
+  'linear-light-blending': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['在线性光中混合', '伽马', '线性 RGB', '灰阶'],
+      en: ['Mixing in linear light', 'gamma', 'sRGB', 'linear light'],
+    },
+  },
+  'bilinear-resampling': {
+    category: 'light-sound',
+    minAge: 10,
+    keywords: {
+      zh: ['双线性重采样', '像素放大', '纹理采样', '插值'],
+      en: ['Bilinear resampling', 'texture filtering', 'texel', 'interpolation'],
+    },
+  },
+  'sobel-edges': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['Sobel 梯度方向', '边缘检测', '梯度', '索贝尔'],
+      en: ['Sobel gradient direction', 'Sobel', 'edge detection', 'image gradient'],
+    },
+  },
+  'unsharp-masking': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['反锐化掩模', '锐化', '光晕', '高频细节'],
+      en: ['Unsharp masking', 'sharpening', 'halo', 'high boost'],
+    },
+  },
+  'pcm-quantization': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['PCM 幅度量化', '位深', '数字音频', '量化误差'],
+      en: ['PCM amplitude quantization', 'PCM', 'bit depth', 'quantization error'],
+    },
+  },
+  'dynamic-compression': {
+    category: 'light-sound',
+    minAge: 12,
+    keywords: {
+      zh: ['音频压缩比', '动态范围', '压缩器', '拐点'],
+      en: ['Audio compression ratio', 'dynamic range', 'hard knee', 'compressor'],
+    },
+  },
+  'image-erosion': {
+    category: 'light-sound',
+    minAge: 10,
+    keywords: {
+      zh: ['二值图像腐蚀', '数学形态学', '结构元素', '二值掩膜'],
+      en: ['Binary image erosion', 'erosion', 'morphology', 'structuring element'],
+    },
+  },
+  'insertion-sort': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['插入排序', '整理手牌', '逆序对', '稳定排序'],
+      en: ['Insertion sort', 'sorting cards', 'inversions', 'stable sort'],
+    },
+  },
+  'counting-sort': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['计数排序', '频数', '整数排序', '直方图'],
+      en: ['Counting sort', 'frequencies', 'integer sorting', 'histogram'],
+    },
+  },
+  'radix-sort': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['按位分拣', '基数排序', '低位优先', '分桶'],
+      en: ['LSD radix sort', 'radix sorting', 'stable buckets', 'least significant digit'],
+    },
+  },
+  'prefix-sums': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['前缀和', '区间求和', '累计和', '前缀'],
+      en: ['Prefix sums', 'range sum', 'cumulative totals', 'partial sums'],
+    },
+  },
+  'fenwick-tree': {
+    category: 'computing',
+    minAge: 14,
+    keywords: {
+      zh: ['树状数组', '二进制索引树', '前缀查询', '最低有效位'],
+      en: ['Fenwick tree', 'binary indexed tree', 'prefix query', 'low bit'],
+    },
+  },
+  'segment-tree': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['线段树区间最小值', '线段树', '区间最小值', '查询分解'],
+      en: ['Range minimum with a segment tree', 'segment tree', 'range minimum', 'interval cover'],
+    },
+  },
+  'prefix-trie': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['字典树', '自动补全', '前缀树', '词典'],
+      en: ['Prefix trie', 'autocomplete', 'prefix tree', 'dictionary'],
+    },
+  },
+  'kmp-search': {
+    category: 'computing',
+    minAge: 14,
+    keywords: {
+      zh: ['KMP 字符串匹配', '字符串查找', '前缀函数', '模式匹配'],
+      en: ['KMP string search', 'substring search', 'prefix function', 'pattern matching'],
+    },
+  },
+  'edit-distance': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['编辑距离', '莱文斯坦距离', '字符串差异', '动态规划'],
+      en: ['Edit distance', 'Levenshtein distance', 'string difference', 'dynamic programming'],
+    },
+  },
+  'longest-common-subsequence': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['最长公共子序列', '公共子序列', '序列比对', '动态规划'],
+      en: ['Longest common subsequence', 'LCS', 'sequence alignment', 'dynamic programming'],
+    },
+  },
+  'kruskal-mst': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['克鲁斯卡尔最小生成树', '最小生成树', '布线', '贪心'],
+      en: ['Kruskal’s minimum spanning tree', 'minimum spanning tree', 'network design', 'greedy'],
+    },
+  },
+  'breadth-first-search': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['广度优先搜索', '图遍历', '最短跳数', '队列'],
+      en: ['Breadth-first search', 'graph traversal', 'minimum hops', 'queue'],
+    },
+  },
+  'floyd-cycle-detection': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['快慢指针判环', '链表环', '龟兔算法', '双指针'],
+      en: ['Floyd’s cycle detection', 'linked-list cycle', 'tortoise and hare', 'two pointers'],
+    },
+  },
+  'sieve-eratosthenes': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['埃拉托色尼筛', '筛质数', '合数', '素数表'],
+      en: ['Sieve of Eratosthenes', 'prime sieve', 'composites', 'prime table'],
+    },
+  },
+  'euclidean-algorithm': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['辗转相除', '最大公约数', '欧几里得算法', '余数'],
+      en: ['Euclidean algorithm', 'GCD', 'Euclid', 'remainder'],
+    },
+  },
+  'interval-scheduling': {
+    category: 'computing',
+    minAge: 12,
+    keywords: {
+      zh: ['最早结束的预约', '区间调度', '会议室', '贪心选择'],
+      en: [
+        'Earliest-finish interval scheduling',
+        'interval scheduling',
+        'meeting room',
+        'greedy choice',
+      ],
+    },
+  },
+  'hanoi-recursion': {
+    category: 'computing',
+    minAge: 10,
+    keywords: {
+      zh: ['汉诺塔递归', '汉诺塔', '递归', '最少步数'],
+      en: ['Tower of Hanoi recursion', 'Towers of Hanoi', 'recursion', 'minimum moves'],
+    },
+  },
+  'exoplanet-transit': {
+    category: 'nature',
+    minAge: 10,
+    keywords: {
+      zh: ['行星凌星', '凌星', '光变', '系外行星'],
+      en: ['A planet crosses its star', 'transit', 'light curve', 'exoplanet'],
+    },
+  },
+  'stellar-radial-velocity': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['恒星的速度摆动', '径向速度', '多普勒', '视向速度'],
+      en: ['The wobble in a stellar spectrum', 'radial velocity', 'Doppler', 'wobble'],
+    },
+  },
+  'point-microlensing': {
+    category: 'nature',
+    minAge: 14,
+    keywords: {
+      zh: ['引力微透镜', '引力透镜', '放大率', '爱因斯坦半径'],
+      en: ['A passing gravitational lens', 'microlensing', 'magnification', 'Einstein radius'],
+    },
+  },
+  'apparent-retrograde': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['火星的视逆行', '视逆行', '火星', '冲日'],
+      en: ['When Mars appears to reverse', 'retrograde', 'Mars', 'opposition'],
+    },
+  },
+  'synchronous-moon': {
+    category: 'nature',
+    minAge: 8,
+    keywords: {
+      zh: ['月球的同面朝向', '潮汐锁定', '同步自转', '月球背面'],
+      en: ['The Moon’s familiar face', 'synchronous rotation', 'tidal locking', 'far side'],
+    },
+  },
+  'polar-star-trails': {
+    category: 'nature',
+    minAge: 8,
+    keywords: {
+      zh: ['星轨的同心弧', '星轨', '长曝光', '天极'],
+      en: ['Star trails around the pole', 'star trails', 'exposure', 'celestial pole'],
+    },
+  },
+  'solar-differential-rotation': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['太阳表面的差速自转', '太阳黑子', '差速自转', '纬度'],
+      en: [
+        'A Sun with different rotation rates',
+        'sunspots',
+        'differential rotation',
+        'solar latitude',
+      ],
+    },
+  },
+  'dust-light-echo': {
+    category: 'nature',
+    minAge: 14,
+    keywords: {
+      zh: ['尘埃中的光回声', '光回声', '星际尘埃', '光程差'],
+      en: ['A light echo in dust', 'light echo', 'dust', 'arrival delay'],
+    },
+  },
+  'pulsar-beam': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['脉冲星的灯塔束', '脉冲星', '中子星', '灯塔效应'],
+      en: ['A pulsar’s lighthouse beam', 'pulsar', 'neutron star', 'lighthouse'],
+    },
+  },
+  'mountain-roots': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['山脉下面的地壳根', '地壳均衡', '山根', '艾里模型'],
+      en: ['The crustal root of a mountain', 'isostasy', 'crustal root', 'Airy'],
+    },
+  },
+  'magnetic-seafloor': {
+    category: 'nature',
+    minAge: 10,
+    keywords: {
+      zh: ['海底的磁条带', '海底扩张', '古地磁', '大洋中脊'],
+      en: [
+        'The seafloor’s magnetic tape',
+        'seafloor spreading',
+        'magnetic stripes',
+        'palaeomagnetism',
+      ],
+    },
+  },
+  'glacier-mass-budget': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['冰川的年度质量账', '冰川', '物质平衡', '平衡线'],
+      en: ['A glacier’s annual mass budget', 'glacier', 'mass balance', 'equilibrium line'],
+    },
+  },
+  'mountain-rain-shadow': {
+    category: 'nature',
+    minAge: 12,
+    keywords: {
+      zh: ['雨影与越山气流', '焚风', '雨影', '地形抬升'],
+      en: ['A mountain’s rain shadow', 'rain shadow', 'foehn', 'orographic lift'],
+    },
+  },
+  'rock-crosscutting': {
+    category: 'nature',
+    minAge: 10,
+    keywords: {
+      zh: ['从岩脉切痕读年代', '切割关系', '相对年代', '侵入岩'],
+      en: ['Dating a rock cross-cut', 'cross-cutting', 'dike', 'relative dating'],
+    },
+  },
+  'watershed-divide': {
+    category: 'nature',
+    minAge: 10,
+    keywords: {
+      zh: ['一滴水选择哪条河', '分水岭', '流域', '径流'],
+      en: ['On opposite sides of a divide', 'drainage divide', 'watershed', 'runoff'],
+    },
+  },
+  'contour-spacing': {
+    category: 'nature',
+    minAge: 10,
+    keywords: {
+      zh: ['把山坡切成等高线', '等高线', '坡度', '地形图'],
+      en: ['Reading the spacing of contours', 'contours', 'slope', 'topographic map'],
+    },
+  },
+  'soil-water-bucket': {
+    category: 'nature',
+    minAge: 10,
+    keywords: {
+      zh: ['暴雨中的土壤蓄水', '入渗超量', '饱和产流', '土壤水'],
+      en: ['When a soil store fills', 'infiltration', 'runoff', 'soil storage'],
+    },
+  },
+  'birthday-collision': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['生日相遇', '同生日', '生日悖论', '碰撞概率'],
+      en: ['Birthday collisions', 'shared birthday', 'birthday paradox', 'collision probability'],
+    },
+  },
+  'coupon-collector': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['最后一张集卡', '集卡', '重复款', '期望等待'],
+      en: ['The last missing card', 'collectible cards', 'duplicates', 'expected wait'],
+    },
+  },
+  'monty-hall': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['主持人留下的门', '三门问题', '换门', '条件概率'],
+      en: [
+        'The door the host leaves shut',
+        'Monty Hall',
+        'switching doors',
+        'conditional probability',
+      ],
+    },
+  },
+  'hat-derangements': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['帽子归错人', '错排', '固定点', '排列'],
+      en: ['When every hat misses', 'derangement', 'fixed point', 'permutations'],
+    },
+  },
+  'dice-sums': {
+    category: 'math-systems',
+    minAge: 8,
+    keywords: {
+      zh: ['骰盘上的斜线', '骰子', '样本空间', '计数'],
+      en: ['Diagonals on a dice board', 'dice', 'ordered pairs', 'sample space'],
+    },
+  },
+  'finite-urn': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['抽走的球不会回来', '不放回抽样', '超几何', '抽球'],
+      en: [
+        'Four draws without replacement',
+        'sampling without replacement',
+        'hypergeometric',
+        'urn',
+      ],
+    },
+  },
+  'inspection-paradox': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['站台上的时间偏差', '等公交', '长度偏差', '视察悖论'],
+      en: ['The wait at the bus stop', 'bus wait', 'length bias', 'inspection paradox'],
+    },
+  },
+  'absorbing-walk': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['会截住行人的边界', '吸收边界', '破产问题', '首达概率'],
+      en: [
+        'A walk with absorbing ends',
+        'absorbing boundary',
+        'gambler ruin',
+        'hitting probability',
+      ],
+    },
+  },
+  'leading-digits': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['倍增数列的首位', '首位数', '本福特定律', '对数刻度'],
+      en: ['First digits of powers of two', 'leading digits', 'Benford law', 'logarithmic scale'],
+    },
+  },
+  'simpson-reversal': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['合并后的名次反转', '辛普森悖论', '加权平均', '分层'],
+      en: [
+        'When pooling reverses the ranking',
+        'Simpson paradox',
+        'weighted average',
+        'stratification',
+      ],
+    },
+  },
+  'mean-and-median': {
+    category: 'math-systems',
+    minAge: 8,
+    keywords: {
+      zh: ['谁拉动了平均数', '平均数', '中位数', '异常值'],
+      en: ['Which center moves?', 'arithmetic mean', 'median', 'outlier'],
+    },
+  },
+  'residual-squares': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['误差拼成的方块', '最小二乘', '回归', '残差平方和'],
+      en: ['The squares left by a line', 'least squares', 'regression', 'residual sum of squares'],
+    },
+  },
+  'pearson-correlation': {
+    category: 'math-systems',
+    minAge: 14,
+    keywords: {
+      zh: ['弯曲的零相关', '皮尔逊相关', '非线性', '协方差'],
+      en: [
+        'A curve with zero correlation',
+        'Pearson correlation',
+        'nonlinear association',
+        'covariance',
+      ],
+    },
+  },
+  'lorenz-curve': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['分配曲线里的空隙', '洛伦兹曲线', '基尼系数', '集中度'],
+      en: ['The gap in a Lorenz curve', 'Lorenz curve', 'Gini coefficient', 'concentration'],
+    },
+  },
+  'empirical-cdf': {
+    category: 'math-systems',
+    minAge: 10,
+    keywords: {
+      zh: ['样本堆出的阶梯', '经验分布', '累计比例', '并列值'],
+      en: ['A staircase made of observations', 'empirical distribution', 'threshold', 'ECDF'],
+    },
+  },
+  'bootstrap-means': {
+    category: 'math-systems',
+    minAge: 12,
+    keywords: {
+      zh: ['从六个数再抽六个', '自助法', '重抽样', '样本均值'],
+      en: ['Drawing six values from six', 'bootstrap', 'resampling', 'sample mean'],
+    },
+  },
+  'differential-drive-turn': {
+    category: 'mechanisms',
+    minAge: 10,
+    keywords: {
+      zh: ['差速小车如何转弯', '差速底盘', '瞬时转动中心', '轮速'],
+      en: [
+        'How a differential drive turns',
+        'differential drive',
+        'instantaneous center',
+        'wheel speed',
+      ],
+    },
+  },
+  'omniwheel-mobility': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['三只全向轮怎样合成横移', '全向底盘', '全向轮', '轮速分解'],
+      en: [
+        'How three omniwheels translate a chassis',
+        'omniwheel',
+        'holonomic chassis',
+        'wheel projection',
+      ],
+    },
+  },
+  'planar-arm-ik': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['同一个目标，两种肘姿', '机械臂', '逆运动学', '两连杆'],
+      en: ['Two elbows for one target', 'inverse kinematics', 'two-link arm', 'elbow up'],
+    },
+  },
+  'manipulability-ellipse': {
+    category: 'mechanisms',
+    minAge: 14,
+    keywords: {
+      zh: ['机械臂伸直时丢掉了哪个速度方向', '雅可比', '可操作度', '奇异位形'],
+      en: [
+        'The direction a straight arm loses',
+        'Jacobian',
+        'manipulability ellipse',
+        'singularity',
+      ],
+    },
+  },
+  'wrench-jacobian': {
+    category: 'mechanisms',
+    minAge: 14,
+    keywords: {
+      zh: ['同一股推力，两个关节各承担多少', '静力学', '雅可比转置', '力臂'],
+      en: ['How a tip force loads two joints', 'statics', 'Jacobian transpose', 'moment arm'],
+    },
+  },
+  'redundant-arm-nullspace': {
+    category: 'mechanisms',
+    minAge: 14,
+    keywords: {
+      zh: ['手端钉住，机械臂为何仍能动', '冗余自由度', '零空间', '自运动'],
+      en: ['Moving an arm around a fixed tip', 'null space', 'kinematic redundancy', 'self-motion'],
+    },
+  },
+  'robot-frame-composition': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['先转再移，还是先移再转', '坐标变换', '刚体变换', '矩阵乘法'],
+      en: [
+        'When rotation and translation swap order',
+        'frame composition',
+        'rigid transform',
+        'noncommutativity',
+      ],
+    },
+  },
+  'quintic-time-scaling': {
+    category: 'mechanisms',
+    minAge: 14,
+    keywords: {
+      zh: ['同一段滑轨，两种启停方式', '五次多项式', '轨迹规划', '时间标度'],
+      en: [
+        'Two ways to start and stop on one rail',
+        'quintic time scaling',
+        'cubic motion',
+        'trajectory',
+      ],
+    },
+  },
+  'trapezoidal-motion-profile': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['滑轨太短，为什么来不及匀速', '梯形速度', '三角速度', '加速度限制'],
+      en: [
+        'When a speed trapezoid loses its roof',
+        'trapezoidal velocity',
+        'triangular profile',
+        'acceleration limit',
+      ],
+    },
+  },
+  'configuration-obstacle': {
+    category: 'mechanisms',
+    minAge: 10,
+    keywords: {
+      zh: ['把圆形机器人缩成一个点', '构型空间', '障碍膨胀', '净空'],
+      en: [
+        'Shrinking a round robot to a point',
+        'configuration space',
+        'obstacle inflation',
+        'clearance',
+      ],
+    },
+  },
+  'potential-field-trap': {
+    category: 'mechanisms',
+    minAge: 14,
+    keywords: {
+      zh: ['一直沿下坡，为何到不了全局最低点', '人工势场', '局部极小值', '梯度下降'],
+      en: [
+        'Why downhill motion can miss the lowest well',
+        'artificial potential field',
+        'local minimum',
+        'double well',
+      ],
+    },
+  },
+  'wheel-odometry-bias': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['编码器同圈数，车为什么走弯了', '轮速里程计', '航向漂移', '轮径标定'],
+      en: [
+        'How equal encoder counts conceal a turn',
+        'wheel odometry',
+        'heading drift',
+        'radius calibration',
+      ],
+    },
+  },
+  'proportional-load-error': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['比例控制为什么停在目标下面', '比例控制', '稳态误差', '扰动'],
+      en: [
+        'Why proportional control settles short',
+        'proportional control',
+        'steady-state error',
+        'disturbance rejection',
+      ],
+    },
+  },
+  'integrator-windup': {
+    category: 'mechanisms',
+    minAge: 14,
+    keywords: {
+      zh: ['指令已经回落，积分器为什么还在推', '积分饱和', '抗积分饱和', '条件积分'],
+      en: [
+        'Why an integrator keeps pushing after a reversal',
+        'integrator windup',
+        'anti-windup',
+        'conditional integration',
+      ],
+    },
+  },
+  'gravity-feedforward': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['机械臂怎样预先托住重力', '重力补偿', '前馈控制', '静态力矩'],
+      en: [
+        'Predicting the torque that holds an arm',
+        'gravity compensation',
+        'feedforward',
+        'holding torque',
+      ],
+    },
+  },
+  'pure-pursuit-steering': {
+    category: 'mechanisms',
+    minAge: 12,
+    keywords: {
+      zh: ['纯追踪怎样用一个目标点决定转弯', '纯追踪', '前视距离', '曲率控制'],
+      en: [
+        'Steering a tangent arc toward one point',
+        'pure pursuit',
+        'lookahead',
+        'steering curvature',
+      ],
+    },
+  },
   'chem-pigment-chromatography': {
     category: 'chemistry',
     minAge: 14,

@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Over an opaque background, the foreground contributes its alpha share and the existing composite supplies the rest. Swapping layers changes which one gets its full share first.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the overlaps with the warm layer transparent and then opaque. Track the teal that remains when its layer is on top.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Source-over is evaluated channel by channel in a single RGB working space; teal opacity is fixed at 65 percent. This graphics model omits physical spectral filtering.

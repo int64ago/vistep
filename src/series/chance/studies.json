@@ -1,0 +1,1340 @@
+[
+  {
+    "slug": "birthday-collision",
+    "title": ["生日相遇", "Birthday collisions"],
+    "question": [
+      "只进来 23 个人，同生日的机会就过半了吗？",
+      "Can a room of just 23 people tip the chance of a shared birthday past half?"
+    ],
+    "summary": [
+      "沿着一个圆桌数新添的配对，再把每次避开旧生日的概率连乘。",
+      "Count the new pairs around a table, then multiply the chances of avoiding every previous birthday."
+    ],
+    "control": ["房间人数", "People in the room"],
+    "min": 1,
+    "max": 55,
+    "step": 1,
+    "initial": 23,
+    "age": 10,
+    "aliases": [
+      ["同生日", "生日悖论", "碰撞概率"],
+      ["shared birthday", "birthday paradox", "collision probability"]
+    ],
+    "related": ["monte-carlo", "coupon-collector"],
+    "sources": [
+      {
+        "title": "Random · The birthday problem",
+        "url": "https://www.randomservices.org/random/urn/Birthday.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["添一把椅子", "Add a chair"],
+        "caption": [
+          "每张新椅子都能和前面每一张配对。",
+          "Each newcomer forms a pair with every earlier guest."
+        ],
+        "speech": [
+          "盯住亮色的点，它是最后入座的人。连线只数这一个人新添的配对。第六个人进来时，新添的是五条线。",
+          "Watch the bright dot, the newest guest. Each spoke is a fresh pair with somebody already seated. The sixth arrival adds five pairs in one go."
+        ],
+        "from": 1.0,
+        "to": 6.0
+      },
+      {
+        "title": ["越过一半", "Cross one half"],
+        "caption": [
+          "23 人形成 253 对，至少一对同生日的概率约为 50.7%。",
+          "At 23 guests there are 253 pairs and about a 50.7% chance of a match."
+        ],
+        "speech": [
+          "不能把每一对的概率直接相加。我们反过来算，一直都没有碰上的机会还剩多少。看概率带移过中线，此时人数只有二十三。",
+          "Pairs can share guests, so adding their chances would overcount. Track the opposite event, that all dates differ. The match band crosses halfway with just twenty-three people."
+        ],
+        "from": 6.0,
+        "to": 23.0
+      },
+      {
+        "title": ["把房间坐满", "Grow the room"],
+        "caption": [
+          "发展到 50 人时，完全错开的机会只剩约 3%。",
+          "At 50 people only about 3% of rooms still have all distinct dates."
+        ],
+        "speech": [
+          "座位继续增加，每个新人又多了一批要避开的日期。亮色概率带快要铺满，灰色窄缝仍然留下了完全错开的可能。",
+          "As the room fills, every newcomer faces more occupied dates. The narrow remainder is the chance that every date is still different, even with fifty guests."
+        ],
+        "from": 23.0,
+        "to": 50.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "假设生日相互独立，365 天等可能。第一个人可以任选一天；如果前面的人都不同，下一人必须避开所有已经占用的日期。",
+        "Assume independent birthdays spread uniformly over 365 days. The first person is unrestricted. Conditional on earlier dates being distinct, each newcomer must avoid every occupied date."
+      ],
+      "try": [
+        "在 22 和 23 人之间切换，比较整个房间至少有一对同生日的概率。再想想，只要求和某个指定的人同生日，为什么是另一个问题？",
+        "Switch between 22 and 23. Which side of fifty percent is each room on? Compare this with asking whether anyone matches one designated guest."
+      ],
+      "deeper": [
+        "没有碰撞的概率是连续的条件概率之积。用一减去这个乘积，直接涵盖两对甚至更多人相遇的情形，也避免了重复计数。",
+        "The no-collision probability is a product of conditional probabilities. Its complement includes rooms with multiple matches without counting a room twice."
+      ]
+    }
+  },
+  {
+    "slug": "coupon-collector",
+    "title": ["最后一张集卡", "The last missing card"],
+    "question": [
+      "六种卡片里，为什么最后一张特别难等？",
+      "Why does the last missing design take so long?"
+    ],
+    "summary": [
+      "一本六格集卡册，把每个空格对应的下一张命中机会变成可读的等待长度。",
+      "A six-slot album turns the shrinking chance of something new into an expected wait."
+    ],
+    "control": ["已经集齐的款数", "Distinct designs owned"],
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "initial": 4,
+    "age": 10,
+    "aliases": [
+      ["集卡", "重复款", "期望等待"],
+      ["collectible cards", "duplicates", "expected wait"]
+    ],
+    "related": ["markov-chain", "birthday-collision"],
+    "sources": [
+      {
+        "title": "Random · The coupon collector problem",
+        "url": "https://www.randomservices.org/random/urn/Coupon.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["打开卡册", "Open the album"],
+        "caption": ["空册的第一包一定是新款。", "The first pack always adds a new design."],
+        "speech": [
+          "六个格子各对应一种图案。开始时任何一张都能填格子。填进第一张后，那种图案还可能在后面的包里再次出现。",
+          "Each pocket stands for one design. Every possible first draw fills a pocket. Once a design is present, it can turn up in later packets without filling another pocket."
+        ],
+        "from": 0.0,
+        "to": 2.0
+      },
+      {
+        "title": ["寻找空格", "Chase an empty pocket"],
+        "caption": [
+          "只缺最后一种时，下一包命中的机会降到六分之一。",
+          "With one missing design the next pack succeeds only one time in six on average."
+        ],
+        "speech": [
+          "看看当前阶段的等待条。已有的款式越多，抽到重复卡的机会越大。等最后一种平均要六包，和收第一张时相比长了六倍。",
+          "Follow the bar for the current stage. Duplicates get more likely as pockets fill. The last empty pocket costs six packs on average, six times the wait for the first."
+        ],
+        "from": 2.0,
+        "to": 5.0
+      },
+      {
+        "title": ["把等待相加", "Add up the waits"],
+        "caption": [
+          "六段等待合起来，集齐平均要 14.7 包。",
+          "Together the six stages cost 14.7 packs on average."
+        ],
+        "speech": [
+          "每一条都表示从当前款数前进一格要等多久。把六条的长度相加，就得到从空册开始的总期望。卡册填满时，剩余等待归零。",
+          "Every bar measures the wait to advance one more pocket. Add their lengths to get the total expected wait from an empty album. With every design present the remaining wait is zero."
+        ],
+        "from": 5.0,
+        "to": 6.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "每包一张，六种等可能，各包相互独立。已有 k 种时，下一包抽到新款的机会是 (6−k)/6。每个阶段的平均等待等于这个机会的倒数。",
+        "Each independent packet contains one of six equally likely designs. With k collected, a new design has probability (6−k)/6 per pack. Its reciprocal gives the expected packs to the next discovery."
+      ],
+      "try": [
+        "从空册开始，每拿到一种，比较剩余空格和彩色等待条。只剩一种时，连续拆六包也可能一张都没中。",
+        "Start with the empty album. Compare its empty pockets with the waiting bars after each discovery. A six-pack wait for the last design is an average, so six misses are possible."
+      ],
+      "deeper": [
+        "集齐的期望包数是六段平均等待之和，约 14.7 包。这里追踪的是每个阶段的期望值，单次真实收集可能短得多或长得多。",
+        "The six expected stage lengths add to 14.7 packs. The bars are expectations; any single collecting run can finish much earlier or later."
+      ]
+    }
+  },
+  {
+    "slug": "monty-hall",
+    "title": ["主持人留下的门", "The door the host leaves shut"],
+    "question": [
+      "空门打开后，换门为什么有优势？",
+      "Why does switching help after the empty doors open?"
+    ],
+    "summary": [
+      "把奖品的所有可能位置逐行铺开，让知情主持人每次只留下一个换门选项。",
+      "Lay out every possible prize location and let an informed host leave one switching option in each case."
+    ],
+    "control": ["门的数量", "Number of doors"],
+    "min": 3,
+    "max": 8,
+    "step": 1,
+    "initial": 3,
+    "age": 10,
+    "aliases": [
+      ["三门问题", "换门", "条件概率"],
+      ["Monty Hall", "switching doors", "conditional probability"]
+    ],
+    "related": ["bayes-updating", "dice-sums"],
+    "sources": [
+      {
+        "title": "Random · The Monty Hall problem",
+        "url": "https://www.randomservices.org/random/games/MontyHall.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["摆出所有奖品位置", "List the possible worlds"],
+        "caption": [
+          "每行是一种等可能的奖品位置，初选始终是门一。",
+          "Each row is an equally likely prize location. The initial pick is always door one."
+        ],
+        "speech": [
+          "沿着金色奖品点从一行看到下一行。三行把奖品可能藏的位置列全，第一列标出固定的初选。别把三行当成同一局的连续动作。",
+          "Follow the gold prize dot from row to row. The rows are separate possible worlds, and the first column is the same initial pick in each. All three locations are equally likely."
+        ],
+        "from": 3.0,
+        "to": 3.0
+      },
+      {
+        "title": ["打开空门", "Open the empty doors"],
+        "caption": [
+          "主持人避开奖品，只留一扇可换的门。",
+          "The host protects the prize and leaves just one switching option."
+        ],
+        "speech": [
+          "看空门的轮廓变淡。初选错的每一行，主持人的排除动作都会把真正的奖品留在可换的门后。初选对时，换门就会输。",
+          "Watch the empty doors fade. Whenever the first pick was wrong, eliminating the empty doors leaves the prize behind the switch door. When the first pick was right, switching loses."
+        ],
+        "from": 3.0,
+        "to": 3.0
+      },
+      {
+        "title": ["放大门数", "Add more doors"],
+        "caption": [
+          "初选错的每一行都对应一次换门获胜。",
+          "Every wrong initial pick becomes a switching win."
+        ],
+        "speech": [
+          "增加门数，第一列依然只赢一行。其余每一行都能靠换门获胜。八扇门意味着八行里面有七行换门能赢，前提始终是主持人遵守刚才的规则。",
+          "Add doors. Staying wins in exactly one row, however many there are. In all other rows switching wins. At eight doors that means seven winning rows, given the same informed-host rule."
+        ],
+        "from": 3.0,
+        "to": 8.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "先选门一，奖品等可能放在任意门后。主持人知道奖品位置，总会在没选的门中打开空门，直到只剩一个换门选项，并且总会允许换门。",
+        "Door one is the initial pick and every prize location is equally likely. The informed host always opens unchosen empty doors, leaves one alternative, and offers the switch."
+      ],
+      "try": [
+        "看每行金点的位置，先数坚持原门能赢的行，再数换门能赢的行。把门数增到八，看两种策略的差距。",
+        "Locate the prize dot in each row. Count how often staying wins, then how often switching wins. Try eight doors and compare the strategies again."
+      ],
+      "deeper": [
+        "若第一次就选中，模型约定主持人保留最后一道门。这个平局规则不改变事先承诺总是换门的胜率；指定某一道门被打开后的条件概率还要考虑主持人的规则。",
+        "When the initial pick is correct the host here leaves the last door as the alternative. This tie rule leaves the unconditional always-switch success rate unchanged. Conditioning on a particular opened door can depend on the host policy."
+      ]
+    }
+  },
+  {
+    "slug": "hat-derangements",
+    "title": ["帽子归错人", "When every hat misses"],
+    "question": [
+      "帽子越多，人人都拿错的机会会消失吗？",
+      "Does an all-wrong hat return become rare as more people join?"
+    ],
+    "summary": [
+      "沿丝线从编号帽子走到领取人，再用错排的精确计数衡量这类结果。",
+      "Trace numbered hats to their recipients and compare complete misses with all possible assignments."
+    ],
+    "control": ["帽子顶数", "Number of hats"],
+    "min": 1,
+    "max": 7,
+    "step": 1,
+    "initial": 4,
+    "age": 12,
+    "aliases": [
+      ["错排", "固定点", "排列"],
+      ["derangement", "fixed point", "permutations"]
+    ],
+    "related": ["monte-carlo", "birthday-collision"],
+    "sources": [
+      {
+        "title": "Random · The matching problem",
+        "url": "https://www.randomservices.org/random/urn/Matching.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["从一根丝线开始", "Trace the first threads"],
+        "caption": [
+          "两顶帽子只有原样交还和互换两种排列。",
+          "Two hats can either stay put or swap owners."
+        ],
+        "speech": [
+          "两排编号分别属于帽子和主人。同号连线意味着帽子回到原主。只有一个人时必定归还正确，两个人时已经能同时拿错。",
+          "The two rows label hats and owners. A link between equal labels returns one hat correctly. With a single person that must happen. Two people can both miss by swapping."
+        ],
+        "from": 1.0,
+        "to": 2.0
+      },
+      {
+        "title": ["清点所有结果", "Count complete misses"],
+        "caption": [
+          "四顶帽子的 24 种排列中，9 种没有原主拿对。",
+          "Nine of the 24 four-hat assignments miss every owner."
+        ],
+        "speech": [
+          "图上的丝线给你一组可逐个检查的发放方式。下方分数则把所有发放方式算进去。四顶帽子时，人人都拿错占九份，总共有二十四份。",
+          "Trace one assignment in the threads, then compare it with the fraction for the entire collection. At four hats, nine arrangements return no hat to its owner, among twenty-four equally likely possibilities."
+        ],
+        "from": 2.0,
+        "to": 4.0
+      },
+      {
+        "title": ["扩大衣帽间", "Extend the cloakroom"],
+        "caption": [
+          "完全错开的概率逐渐靠近 36.8%。",
+          "The chance of a complete miss settles near 36.8%."
+        ],
+        "speech": [
+          "沿着分数看五、六、七个人的变化。总排列迅速增长，完全错开的排列也在增长。两者的比值只在一个稳定数值附近轻轻摆动。",
+          "Watch the fraction at five, six and seven hats. The number of arrangements grows rapidly, but complete misses multiply too. Their ratio moves back and forth around a stable value."
+        ],
+        "from": 4.0,
+        "to": 7.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "一顶帽子给一人，每种排列等可能。把帽子编号与领帽人编号比较，完全没有相同编号的排列称为错排。图中连线是一个具体排列。",
+        "Each person takes one hat and every permutation is equally likely. An assignment with no matching owner and hat is a derangement. The threads show one particular assignment."
+      ],
+      "try": [
+        "先看一顶和两顶帽子，两种情况都可以列举。到四顶时暂停，看看分母的 24 种排列里，有多少种人人拿错。",
+        "Start with one and two hats, where you can list every assignment. Pause at four and compare the all-wrong count with the 24 possible assignments."
+      ],
+      "deeper": [
+        "错排数满足 D₀=1、D₁=0 和 Dₙ=(n−1)(Dₙ₋₁+Dₙ₋₂)。将它除以 n! 得到概率，随 n 增大在 1/e 两侧收敛。",
+        "Derangement counts obey D₀=1, D₁=0 and Dₙ=(n−1)(Dₙ₋₁+Dₙ₋₂). Dividing by n! gives the probability, which converges to 1/e with alternating deviations."
+      ]
+    }
+  },
+  {
+    "slug": "dice-sums",
+    "title": ["骰盘上的斜线", "Diagonals on a dice board"],
+    "question": [
+      "两个骰子摇出 7，为什么比摇出 12 更容易？",
+      "Why is seven easier to roll than twelve?"
+    ],
+    "summary": [
+      "把两枚六面骰的有序结果排进方格，沿同一条斜线数出一种点数和。",
+      "Place the ordered outcomes of two dice on a board and count the diagonal for a chosen sum."
+    ],
+    "control": ["目标点数和", "Target sum"],
+    "min": 2,
+    "max": 12,
+    "step": 1,
+    "initial": 7,
+    "age": 8,
+    "aliases": [
+      ["骰子", "样本空间", "计数"],
+      ["dice", "ordered pairs", "sample space"]
+    ],
+    "related": ["convolution", "finite-urn"],
+    "sources": [
+      {
+        "title": "Random · The dice experiment",
+        "url": "https://www.randomservices.org/random/apps/Dice.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["从角落出发", "Start at a corner"],
+        "caption": [
+          "和为 2 的格子只有一个，两枚骰子都必须是 1。",
+          "Only the double-one corner sums to two."
+        ],
+        "speech": [
+          "找到两条标尺上的一。交点就是双一。把目标提高一点，现在一加二和二加一分别占一格，因为两枚骰子的身份一直没有交换。",
+          "Meet the ones on the two scales. Their shared corner is double one. One step higher, one plus two and two plus one occupy separate cells because each die retains its identity."
+        ],
+        "from": 2.0,
+        "to": 3.0
+      },
+      {
+        "title": ["找到最长斜线", "Find the longest diagonal"],
+        "caption": [
+          "目标和为 7 时，第一枚骰子的六种点数都能配成。",
+          "At seven, every face of the first die has a valid partner."
+        ],
+        "speech": [
+          "让视线顺着亮带走。每向一边走一格，另一枚骰子就少一点，所以总和不动。抵达七时，整条斜线有六个等可能落点。",
+          "Follow the bright diagonal. One die rises by a pip as the other falls by one, preserving the total. The diagonal for seven contains six equally likely landings."
+        ],
+        "from": 3.0,
+        "to": 7.0
+      },
+      {
+        "title": ["掠过另一半", "Cross the far side"],
+        "caption": [
+          "斜线开始缩短，最后只留下双六。",
+          "The diagonal shrinks until only double six remains."
+        ],
+        "speech": [
+          "再增大目标，骰面上的六挡住了一些组合。九与五的亮格一样多，十二与二也一样。相同长度就表示相同机会。",
+          "As the target rises, the six-face limit cuts off combinations. Nine has as many cells as five, and twelve as many as two. Equal lengths mean equal chances."
+        ],
+        "from": 7.0,
+        "to": 12.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "横向是第一枚骰子的点数，纵向是第二枚。两枚公平、独立的骰子产生 36 个等可能格子。",
+        "One axis records the first die, the other the second. Two fair independent dice give 36 equally likely cells."
+      ],
+      "try": [
+        "把目标和从 2 推到 7，再推到 12。寻找一对位于中线两侧、拥有相同亮格数的目标和。",
+        "Sweep the target from two to seven and on to twelve. Find two different sums on opposite sides of seven with equally many lit cells."
+      ],
+      "deeper": [
+        "交换两枚骰子的位置通常会产生另一格。把每个点数换成七减去原点数，还会把总和 s 的每一格对应到总和 14−s 的一格。",
+        "Swapping the dice usually produces a different ordered pair. Replacing each face by seven minus its value pairs every outcome of sum s with one of sum 14−s."
+      ]
+    }
+  },
+  {
+    "slug": "finite-urn",
+    "title": ["抽走的球不会回来", "Four draws without replacement"],
+    "question": [
+      "四次抽取中，有些命中数为什么根本不可能？",
+      "Why are some hit counts impossible in four draws?"
+    ],
+    "summary": [
+      "从十二个带身份的球中选四个，利用库存为每种命中数划出边界。",
+      "Choose four of twelve distinct balls and watch the inventory restrict the possible hit counts."
+    ],
+    "control": ["标记球数", "Marked balls"],
+    "min": 0,
+    "max": 12,
+    "step": 1,
+    "initial": 4,
+    "age": 10,
+    "aliases": [
+      ["不放回抽样", "超几何", "抽球"],
+      ["sampling without replacement", "hypergeometric", "urn"]
+    ],
+    "related": ["monte-carlo", "dice-sums"],
+    "sources": [
+      {
+        "title": "Random · The hypergeometric distribution",
+        "url": "https://www.randomservices.org/random/urn/Hypergeometric.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["库存的硬边界", "Inventory sets a limit"],
+        "caption": [
+          "只有一个标记球时，抽四次也只能命中零次或一次。",
+          "With one marked ball, four draws can score only zero or one hit."
+        ],
+        "speech": [
+          "看球盘里唯一改变颜色的球。每个球只能进样本一次，所以从两次到四次的柱子都没有高度。分布的空白直接来自库存。",
+          "Find the one colored ball in the tray. Each ball can enter a sample only once. The columns at two, three and four hits stay empty because the stock cannot supply them."
+        ],
+        "from": 0.0,
+        "to": 1.0
+      },
+      {
+        "title": ["给组合计数", "Count the subsets"],
+        "caption": [
+          "柱高等于该命中数的四球组合在全部组合中的占比。",
+          "Each bar counts four-ball subsets with exactly that many hits."
+        ],
+        "speech": [
+          "六个标记球和六个普通球分居两色。抽到两种各两颗的选法最多。对调颜色不会改变总选法，于是柱形以两次命中为中心对称。",
+          "At six of each color, choosing two from each creates the largest family of samples. Interchanging the colors preserves counts, so the bars mirror around two hits."
+        ],
+        "from": 1.0,
+        "to": 6.0
+      },
+      {
+        "title": ["消失的零命中", "Watch zero hits disappear"],
+        "caption": [
+          "普通球少于四个时，每个样本都必然命中。",
+          "With fewer than four plain balls every sample must contain a hit."
+        ],
+        "speech": [
+          "跟住零次命中的那根柱。普通球耗到只剩三颗，就再也凑不成全普通的四球样本。最后十二颗都标记时，只剩四次命中的柱。",
+          "Keep your eye on zero. Once only three plain balls remain, no four-ball sample can be all plain. With every ball marked, exactly four hits are certain."
+        ],
+        "from": 6.0,
+        "to": 12.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "每个四球子集被抽到的机会相同。命中 k 个，需要从标记球中选 k 个、从普通球中选四减 k 个，两边的选法可以相乘。",
+        "Every four-ball subset is equally likely. To obtain k hits, choose k marked balls and four minus k plain ones. Multiplying these counts gives the favorable subsets."
+      ],
+      "try": [
+        "只标一个球。达到两次命中的柱为什么消失？再标十一个球，观察柱子如何在另一端出现同样的限制。",
+        "Mark just one ball. Why do two hits disappear? Mark eleven instead and look for the matching restriction at the opposite end."
+      ],
+      "deeper": [
+        "分母始终是十二选四，共 495 个子集。柱高展示各命中数的精确概率。抽走一颗球就会改变后续库存，固定成功率的独立抛币模型不适用。",
+        "The denominator stays at 495, the number of four-element subsets of twelve. Each bar is an exact probability. Removing a ball changes the next draw's inventory."
+      ]
+    }
+  },
+  {
+    "slug": "inspection-paradox",
+    "title": ["站台上的时间偏差", "The wait at the bus stop"],
+    "question": [
+      "班次一长一短，随时到站的乘客通常撞上哪一段？",
+      "Which gap does a randomly arriving passenger usually encounter?"
+    ],
+    "summary": [
+      "沿重复时刻表展开每分钟的剩余等待，用三角形面积衡量乘客的平均等待。",
+      "Unfold a repeating timetable into a countdown trace and read average waiting time from its triangular areas."
+    ],
+    "control": ["较长间隔（分钟）", "Long gap (minutes)"],
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "initial": 12,
+    "age": 12,
+    "aliases": [
+      ["等公交", "长度偏差", "视察悖论"],
+      ["bus wait", "length bias", "inspection paradox"]
+    ],
+    "related": ["random-walk", "empirical-cdf"],
+    "sources": [
+      {
+        "title": "Allen B. Downey · The inspection paradox is everywhere",
+        "url": "https://allendowney.blogspot.com/2015/08/the-inspection-paradox-is-everywhere.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先看匀速班表", "Equal spacing"],
+        "caption": [
+          "两段都长四分钟，平均剩余等待是两分钟。",
+          "Two four-minute gaps give a two-minute average wait."
+        ],
+        "speech": [
+          "想象把手指落在横轴上的任一时刻。三角形在那里的高度就是到下一班的等待。等间隔时，每块底和高相同，平均高度正好是一半。",
+          "Land a finger anywhere along the time axis. The triangle above that spot measures the wait to the next bus. With equal gaps both triangles match, and the average height is half a gap."
+        ],
+        "from": 4.0,
+        "to": 4.0
+      },
+      {
+        "title": ["拉长其中一段", "Stretch one gap"],
+        "caption": [
+          "四分钟和十二分钟交替时，四分之三的时刻在长间隔中。",
+          "With four- and twelve-minute gaps, three quarters of time lies in the long one."
+        ],
+        "speech": [
+          "发车次数没有变化，长间隔却占去更多横轴。随机时刻更容易落进去，进去后还要面对一个更高的等待三角形。",
+          "There are still two departures per cycle. The longer gap now takes up more horizontal space, making it easier to land in, and its waiting triangle is taller as well."
+        ],
+        "from": 4.0,
+        "to": 12.0
+      },
+      {
+        "title": ["按时刻求平均", "Average over time"],
+        "caption": [
+          "整段剩余等待的面积除以总时长，就是随机乘客的平均等待。",
+          "Area under the countdown divided by cycle length gives mean passenger wait."
+        ],
+        "speech": [
+          "把两块三角形的面积都计入，再摊到整个周期。拉长一段对面积的影响超过对底边的影响，这就是平均等待偏高的来源。",
+          "Collect the area of both triangles and spread it over the entire cycle. A longer gap adds waiting area faster than it adds time, which lifts the average seen by a passenger."
+        ],
+        "from": 12.0,
+        "to": 20.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "公交按四分钟、L 分钟交替发车。随机选一个间隔，长短各占一半；在连续时间上等可能地选一个到站时刻，就按间隔长度加权。",
+        "Buses alternate between four-minute gaps and L-minute gaps. Picking a gap gives the two types equal weight. Picking a uniform arrival time gives weight in proportion to duration."
+      ],
+      "try": [
+        "把两个间隔都设为四分钟，检查平均等待。再把长间隔设为十二分钟，比较平均等待和平均班距的一半。",
+        "Set both gaps to four minutes and read the average wait. Set the long gap to twelve and compare the answer with half the mean scheduled gap."
+      ],
+      "deeper": [
+        "每段的剩余等待从整段长度线性减到零，曲线下的面积是该段长度平方的一半。两块面积相加除以周期，便得随机乘客的平均等待。",
+        "The remaining wait decreases linearly to zero across each gap. Its area is half the squared gap. Dividing the two areas by the full cycle gives the wait for a uniform random arrival."
+      ]
+    }
+  },
+  {
+    "slug": "absorbing-walk",
+    "title": ["会截住行人的边界", "A walk with absorbing ends"],
+    "question": [
+      "每一步都公平，从哪里出发会决定先到哪一端吗？",
+      "Can a fair step favor one finish when you move the starting tile?"
+    ],
+    "summary": [
+      "让概率质量在九格走廊上分流，观察两端如何永久收下抵达的份额。",
+      "Split probability across a nine-tile corridor and watch the ends retain every arrival."
+    ],
+    "control": ["起点格", "Starting tile"],
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 2,
+    "age": 12,
+    "aliases": [
+      ["吸收边界", "破产问题", "首达概率"],
+      ["absorbing boundary", "gambler ruin", "hitting probability"]
+    ],
+    "related": ["random-walk", "markov-chain"],
+    "sources": [
+      {
+        "title": "Random · Stopping times",
+        "url": "https://www.randomservices.org/random/martingales/Stop.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["分开一份质量", "Split the mass"],
+        "caption": [
+          "内格的每一份概率，都向两个邻格各送一半。",
+          "Every interior tile sends half its mass to each neighbor."
+        ],
+        "speech": [
+          "从标记的起点出发，观察柱子如何分岔，再在一些格子上汇合。中间每一格都遵守同一条平分规则，两端却会留住流入的质量。",
+          "Start at the marked tile. Watch columns split and sometimes merge again. Every interior tile obeys the same half-and-half rule, while the end tiles retain their arrivals."
+        ],
+        "from": 2.0,
+        "to": 2.0
+      },
+      {
+        "title": ["等候边界积累", "Let the ends collect"],
+        "caption": [
+          "靠近起点的一端先收下更多质量，走到边界的份额不再流出。",
+          "The nearer end collects more early mass, and absorbed mass stays put."
+        ],
+        "speech": [
+          "继续走，中央的柱子越来越矮。已到端点的份额不会在下一步回头。区分此刻已经抵达的质量和最终会抵达的总份额。",
+          "Keep stepping. Interior columns shrink as arrivals accumulate at either end. Mass that reaches an endpoint stays there. The current total at an end can still be below its eventual share."
+        ],
+        "from": 2.0,
+        "to": 2.0
+      },
+      {
+        "title": ["改变起点", "Move the start"],
+        "caption": [
+          "终点在右侧的最终概率，是起点编号除以八。",
+          "The eventual right-end share equals the starting tile divided by eight."
+        ],
+        "speech": [
+          "把起点沿走廊移向右端。中点对称地把最终机会平分。起点每向右挪一格，右端的最终份额增加八分之一；就在边界出发时马上结束。",
+          "Move the start toward the right. At the center symmetry splits the eventual outcomes equally. Each tile to the right adds one eighth to the ultimate right share. Starting on an end stops immediately."
+        ],
+        "from": 2.0,
+        "to": 8.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "从格 i 出发，每次等可能移动到相邻格。抵达 0 或 8 就停在那里。柱高代表全部路径分配到该格的概率，不是某一名行人的轨迹。",
+        "Each interior step goes left or right with equal probability. Tiles zero and eight absorb arrivals permanently. Column height represents probability across paths, rather than the path of one walker."
+      ],
+      "try": [
+        "把起点放到最左或最右格。观察无须迈步就已经确定的结局，然后比较从第 2 格和第 6 格最终到右端的概率。",
+        "Try starting at either endpoint and observe the immediate outcome. Compare the eventual chance of finishing on the right when starting at tiles two and six."
+      ],
+      "deeper": [
+        "右端最终命中率在中间格等于两邻格命中率的平均，边界值是 0 和 1。这个差分方程的解是 i/8。有限步时，中间仍可能留有质量。",
+        "At interior tiles the eventual right-hit probability equals the average of the two neighbors, with endpoint values zero and one. The solution is i/8. Finite-time mass may still remain inside."
+      ]
+    }
+  },
+  {
+    "slug": "leading-digits",
+    "title": ["倍增数列的首位", "First digits of powers of two"],
+    "question": [
+      "连续翻倍，首位数字为什么常常是 1？",
+      "Why does repeated doubling often produce a leading one?"
+    ],
+    "summary": [
+      "把二的整数幂投到十进对数刻度，对照九个首位区间的宽度和实际频数。",
+      "Map powers of two onto a logarithmic decade and compare the nine interval widths with observed counts."
+    ],
+    "control": ["取前多少个幂", "Powers counted"],
+    "min": 1,
+    "max": 512,
+    "step": 1,
+    "initial": 128,
+    "age": 12,
+    "aliases": [
+      ["首位数", "本福特定律", "对数刻度"],
+      ["leading digits", "Benford law", "logarithmic scale"]
+    ],
+    "related": ["growth-logistic", "empirical-cdf"],
+    "sources": [
+      {
+        "title": "Gelman and Nolan · Teaching Benford’s law",
+        "url": "https://www.stat.berkeley.edu/~nolan/Papers/NCTM.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["看翻倍的落点", "Follow each doubling"],
+        "caption": [
+          "落点在对数刻度上匀步前进，越过一整段就折返到开头。",
+          "Each doubling advances a fixed log step and wraps after one decade."
+        ],
+        "speech": [
+          "从一、二、四、八开始数。下一项十六又落在首位一的区间。这里的刻度把相乘变成平移，所以每一次翻倍走同样远。",
+          "Read one, two, four, eight. Sixteen lands in the leading-one interval again. On this logarithmic scale multiplication turns into translation, so every doubling moves by the same distance."
+        ],
+        "from": 1.0,
+        "to": 8.0
+      },
+      {
+        "title": ["比较九段宽度", "Compare the nine widths"],
+        "caption": [
+          "从 1 到 2 的对数距离比从 8 到 9 大得多。",
+          "The log interval from one to two is much wider than eight to nine."
+        ],
+        "speech": [
+          "看首位条带。相邻整数之间虽然都差一，对数宽度却逐段变窄。落点在较宽的一号区间有更多位置可以停。",
+          "Inspect the digit strip. Adjacent integers differ by one, yet their log intervals steadily narrow. The wide first interval offers the moving point more places to land."
+        ],
+        "from": 8.0,
+        "to": 64.0
+      },
+      {
+        "title": ["累积首位频数", "Accumulate digit counts"],
+        "caption": [
+          "样本逐渐增多时，首位柱形靠近各自的对数区间占比。",
+          "With more terms the first-digit shares approach their log interval widths."
+        ],
+        "speech": [
+          "每一柱累积一个首位的真实出现次数，旁边的刻痕是区间宽度给出的比例。有限项数仍有偏差，一号柱却已经明显高于九号柱。",
+          "Each bar counts actual leading digits. Its guide mark gives the corresponding log interval share. A finite record still departs from the guides, while one clearly leads nine."
+        ],
+        "from": 64.0,
+        "to": 512.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "从 2⁰=1 开始，每次乘二。首位是 d，意味着该数的十进对数小数部分落在 log₁₀ d 到 log₁₀(d+1) 之间。",
+        "Start at one and double. A leading digit d corresponds to a fractional part of the base-ten logarithm between log₁₀ d and log₁₀(d+1)."
+      ],
+      "try": [
+        "只保留前八个幂，跟着指示点看它跨过哪些区间。把项数拉大，与表示各区间理论占比的短线比较。",
+        "Use eight powers and follow the marker around the decade. Increase the count and compare the bars with the marks for the theoretical shares."
+      ],
+      "deeper": [
+        "每乘二，对数小数部分就绕圈前进 log₁₀2。这个步长是无理数，长期位置会均匀铺开。有限样本会波动，任意号码或任意数据集都不必遵守此分布。",
+        "Each doubling advances by log₁₀2 modulo one. This irrational step gives equidistribution in the long run. A finite prefix fluctuates, and arbitrary assigned numbers need not follow this distribution."
+      ]
+    }
+  },
+  {
+    "slug": "simpson-reversal",
+    "title": ["合并后的名次反转", "When pooling reverses the ranking"],
+    "question": [
+      "每类零件上甲线都更好，合起来怎么会落后？",
+      "How can line A win in each grade but lose overall?"
+    ],
+    "summary": [
+      "让两条产线交换容易件和难件的任务份额，追踪各自的合格面积。",
+      "Exchange easy and hard batches between two lines and follow the passing area in each strip."
+    ],
+    "control": ["甲线每十批中的难件批数", "Hard batches per ten on line A"],
+    "min": 1,
+    "max": 9,
+    "step": 1,
+    "initial": 8,
+    "age": 12,
+    "aliases": [
+      ["辛普森悖论", "加权平均", "分层"],
+      ["Simpson paradox", "weighted average", "stratification"]
+    ],
+    "related": ["bayes-updating", "mean-and-median"],
+    "sources": [
+      {
+        "title": "Penn State STAT 504 · Three-way tables",
+        "url": "https://online.stat.psu.edu/stat504/Lesson05"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["对齐任务构成", "Match the workloads"],
+        "caption": [
+          "任务构成相同时，甲线在每一层的优势也保留在总体中。",
+          "With equal mixes A's within-grade advantage carries into the total."
+        ],
+        "speech": [
+          "每条横带代表一百件产品。两种底色分开容易和困难任务，实色高度显示各自合格比例。相同构成下，甲线两类面积都更大。",
+          "Each strip represents a hundred items. Background fills distinguish easy and hard work; the filled height gives the within-grade pass rate. With identical mixes A has more passing area in both grades."
+        ],
+        "from": 5.0,
+        "to": 5.0
+      },
+      {
+        "title": ["改派困难任务", "Reassign hard work"],
+        "caption": [
+          "甲线接到更多难件，两组成功率保持不动。",
+          "A takes more hard work while the within-grade rates hold still."
+        ],
+        "speech": [
+          "留意色块的宽度。两条线在同类任务上的高度始终相差十个百分点。改变的是甲线矮块的宽度，以及乙线高块的宽度。",
+          "Watch the widths. The within-grade heights on the two lines keep their ten-point difference. What expands is A's shorter hard-work block and B's taller easy-work block."
+        ],
+        "from": 5.0,
+        "to": 8.0
+      },
+      {
+        "title": ["读合并面积", "Read the pooled areas"],
+        "caption": [
+          "低合格率任务占比更大，足以压低甲线的整体合格率。",
+          "Giving A more low-pass work can push its overall rate below B's."
+        ],
+        "speech": [
+          "现在把每条线的实色面积相加。甲仍然在固定难度下领先，合并起来却落后。重新给两条线同样的任务配比，排名就会翻回来。",
+          "Add the filled area within each strip. A still wins at either fixed grade, yet its total falls below B's. Restoring a common mix would restore the within-grade ordering."
+        ],
+        "from": 8.0,
+        "to": 9.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "容易件在甲、乙线上的合格率分别是 90%、80%，难件分别是 40%、30%。每条线都加工一百件，合格率分层固定，只有任务构成会变。",
+        "For easy work, A and B pass 90% and 80%. For hard work they pass 40% and 30%. Each line handles 100 items. The within-grade rates stay fixed as the work mix changes."
+      ],
+      "try": [
+        "先把甲线的难件批数设为五，两条线的构成相同。再提高到八，比较各层色块的高度与合格总面积的变化。",
+        "Give A five hard batches, making the mixes identical. Increase to eight and compare each colored block's height with the total passing area."
+      ],
+      "deeper": [
+        "面积等于工作份额乘以该层合格率，各面积之和得到整体合格率。组别构成失衡可以反转总体比较，单凭合并率无法判定哪条线有因果优势。",
+        "Each area is workload share times its pass rate. Their sum gives pooled performance. Unequal group weights can reverse the comparison; pooled rates alone do not identify a causal advantage."
+      ]
+    }
+  },
+  {
+    "slug": "mean-and-median",
+    "title": ["谁拉动了平均数", "Which center moves?"],
+    "question": [
+      "只移动一个点，为什么两种“中间”有时只动一个？",
+      "Why can moving one observation shift just one of two centers?"
+    ],
+    "summary": [
+      "在同一把数尺上追踪七个观测，比较均分总量的支点与排在第四位的数据。",
+      "Follow seven observations on one ruler and compare the balancing point with the fourth ranked value."
+    ],
+    "control": ["可移动数据点", "Movable observation"],
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "initial": 6,
+    "age": 8,
+    "aliases": [
+      ["平均数", "中位数", "异常值"],
+      ["arithmetic mean", "median", "outlier"]
+    ],
+    "related": ["central-limit-theorem", "residual-squares"],
+    "sources": [
+      {
+        "title": "NIST · Measures of location",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["给七个点排队", "Line up the seven"],
+        "caption": ["排序后第四个点对应中位数。", "The fourth sorted observation sets the median."],
+        "speech": [
+          "看七个编号位置排出来的数列。第四名的底色标出中位数。数尺上的三角支点按所有点的总量定位，可以落在没有观测的地方。",
+          "Read the seven values in rank order. The fourth slot marks the median. On the ruler a triangle balances all seven values and may land where there is no observation."
+        ],
+        "from": 4.0,
+        "to": 6.0
+      },
+      {
+        "title": ["单独拉远一点", "Pull one point away"],
+        "caption": [
+          "活动点向右 14 格，平均数向右移动 2 格。",
+          "A fourteen-unit move pulls the mean two units right."
+        ],
+        "speech": [
+          "盯住金色活动点。它远离其余点，总和跟着长大。因为一共七个点，活动点移动的距离被摊成七份；第四名仍然是四。",
+          "Follow the loose gold point away from the cluster. It adds its full displacement to the total. Shared among seven observations, the mean moves only one seventh as far, while four holds the middle rank."
+        ],
+        "from": 6.0,
+        "to": 20.0
+      },
+      {
+        "title": ["穿过整个队列", "Cross the ranks"],
+        "caption": [
+          "活动点穿过其他值时，重新排序仍守住正确的第四名。",
+          "As the point passes its neighbors, the ordered row keeps identifying the true fourth rank."
+        ],
+        "speech": [
+          "把点移回，再穿过队列的另一端。固定的两个四夹住中间位置，所以这组数据的中位数一直守在四。支点则随每一次数值变化移动。",
+          "Bring the point back through the whole group. The duplicate fours keep a four in the middle slot throughout this example. The balancing point responds to every change in value."
+        ],
+        "from": 20.0,
+        "to": 0.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "平均数把总量均分到七人，任意一个值的变化都会改动总量。中位数先排序再取第四个，它取决于谁占据中间名次。",
+        "The mean shares the total among seven, so every value affects it. The median sorts the values and picks the fourth, making it depend on rank."
+      ],
+      "try": [
+        "将活动点由 6 移到 20，预测平均数会增加几格，再看读数。把活动点移到 0，重新排一次，检查第四位上是什么数。",
+        "Move the loose point from six to twenty. Predict the mean's change before reading it. Then move it to zero, reorder the observations, and inspect the fourth rank."
+      ],
+      "deeper": [
+        "这里活动点改变 Δ，平均数恰好改变 Δ/7。固定样本故意让 4 重复两次，因此第四位在整个可调范围里都是 4。一般数据的中位数也可能随名次改变。",
+        "Moving the loose point by Δ shifts the mean by Δ/7. This particular sample repeats four twice, keeping the fourth rank at four throughout the control range. Other samples can have a moving median."
+      ]
+    }
+  },
+  {
+    "slug": "residual-squares",
+    "title": ["误差拼成的方块", "The squares left by a line"],
+    "question": [
+      "让直线穿过点云中心，还能怎样选出最合适的斜率？",
+      "What picks the best slope among lines through the data center?"
+    ],
+    "summary": [
+      "用垂直残差作为边长，把五次预测的代价拼成看得见的面积。",
+      "Turn five vertical prediction errors into squares and read the cost of a line as their combined area."
+    ],
+    "control": ["直线斜率", "Line slope"],
+    "min": -1,
+    "max": 2,
+    "step": 0.05,
+    "initial": 1,
+    "age": 14,
+    "aliases": [
+      ["最小二乘", "回归", "残差平方和"],
+      ["least squares", "regression", "residual sum of squares"]
+    ],
+    "related": ["gradient-descent", "pearson-correlation"],
+    "sources": [
+      {
+        "title": "NIST · Least squares",
+        "url": "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["读出竖直误差", "Read vertical errors"],
+        "caption": [
+          "每条竖线从一个观测点连到相同横坐标上的预测。",
+          "Each vertical joins an observation to the prediction at its own x."
+        ],
+        "speech": [
+          "选一条彩色竖线，从点走到拟合线。越过拟合线会改变误差的正负。用竖线长度作方块的边，正负两边的误差就都贡献面积。",
+          "Trace a colored vertical from a point to the line. Moving across the line changes the sign of the error. Using its length as the side of a square gives positive area on either side."
+        ],
+        "from": -1.0,
+        "to": 0.0
+      },
+      {
+        "title": ["让总面积缩小", "Shrink the total area"],
+        "caption": [
+          "转动直线，五个残差方块的大小随之改变。",
+          "Rotating the line changes all five residual squares."
+        ],
+        "speech": [
+          "直线绕点云中心转动。有的方块收缩，有的仍然存在。目标是让五块面积之和最小，所以最佳线不要求碰到每个观测点。",
+          "The line pivots at the centroid. Some squares shrink while others remain. The aim is to minimize their combined area, so the best line need not pass through every observation."
+        ],
+        "from": 0.0,
+        "to": 1.0
+      },
+      {
+        "title": ["越过最低点", "Pass the minimum"],
+        "caption": [
+          "斜率越过 1，总平方误差重新增大。",
+          "Beyond slope one the total squared error rises again."
+        ],
+        "speech": [
+          "注意最佳位置附近剩余的方块。继续转动，面积又长起来。可以回到斜率一核对这个低点，再在两边走同样远，比较两次总误差。",
+          "Notice the squares still present at the optimum. Turning farther makes the total grow again. Return to slope one, then move equally far to either side and compare the two costs."
+        ],
+        "from": 1.0,
+        "to": 2.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "所有候选直线通过样本中心。对每个横坐标，观测值和预测值的竖直距离构成残差。以这个距离为边的正方形面积就是该点对代价的贡献。",
+        "All candidate lines pass through the sample centroid. At each x read the vertical difference between the observation and the line. A square of that side length is the observation's contribution to the cost."
+      ],
+      "try": [
+        "从水平线出发，尝试把残差平方和压到最小。最佳斜率两侧各移动 0.20，比较增加的面积。",
+        "Start with a flat line and try to minimize the total squared error. Move 0.20 to either side of the best slope and compare the extra area."
+      ],
+      "deeper": [
+        "中心化后，最佳斜率是 Σx(y−ȳ)/Σx²。这组数据给出 1。该准则保留竖直误差，横坐标与纵坐标的角色不同。",
+        "With x centered, the optimal slope is Σx(y−ȳ)/Σx². These data give one. Vertical errors make x and y play different roles in the fit."
+      ]
+    }
+  },
+  {
+    "slug": "pearson-correlation",
+    "title": ["弯曲的零相关", "A curve with zero correlation"],
+    "question": [
+      "所有点都严格落在一条曲线上，相关系数也会是零吗？",
+      "Can points follow an exact curve and still have zero correlation?"
+    ],
+    "summary": [
+      "观察抛物线上成对的数据点，追踪中心化乘积如何相互抵消。",
+      "Inspect paired observations on a parabola and see how their centered products cancel."
+    ],
+    "control": ["叠加的线性倾斜", "Added linear tilt"],
+    "min": -1,
+    "max": 1,
+    "step": 0.05,
+    "initial": 0,
+    "age": 14,
+    "aliases": [
+      ["皮尔逊相关", "非线性", "协方差"],
+      ["Pearson correlation", "nonlinear association", "covariance"]
+    ],
+    "related": ["principal-components", "residual-squares"],
+    "sources": [
+      {
+        "title": "NIST Dataplot · Correlation",
+        "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/correlat.htm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["把弯曲摆正", "Center the curve"],
+        "caption": [
+          "倾斜量减弱，散点仍然精确落在确定的曲线上。",
+          "As the tilt fades, the observations still trace an exact curve."
+        ],
+        "speech": [
+          "看一排点怎样弯成碗形。每个点都由同一条公式给出。虚线穿过横纵坐标的均值，接下来要比较每个点相对这两条线的位置。",
+          "Watch the points form a bowl. Every one follows the same formula. The dashed lines mark the coordinate means, the reference for comparing the position of each observation."
+        ],
+        "from": -1.0,
+        "to": 0.0
+      },
+      {
+        "title": ["配对相消", "Pair the contributions"],
+        "caption": [
+          "在对称抛物线上，横坐标相反的一对贡献大小相等、符号相反。",
+          "Opposite x positions on the symmetric parabola contribute equal and opposite products."
+        ],
+        "speech": [
+          "从左端和右端各取一个点。纵向偏差相同，横向偏差方向相反。看对应两根贡献条，一上一下正好抵消，全部配对后总和是零。",
+          "Pair the two end points. Their vertical deviations match, but their horizontal deviations have opposite signs. The corresponding bars cancel, and so do all the other mirrored pairs."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["加入上升趋势", "Add an upward tilt"],
+        "caption": [
+          "增加线性倾斜后，正贡献开始占上风。",
+          "Adding an upward tilt makes positive contributions outweigh negative ones."
+        ],
+        "speech": [
+          "现在额外加上随横坐标上升的一项。弯曲仍在，贡献条却失去对称抵消。相关系数变成正数，记录的是新增线性趋势的方向。",
+          "Now add a term that rises with x. The bend remains, but the contribution bars no longer balance their mirror partners. The positive correlation picks up this added linear direction."
+        ],
+        "from": 0.0,
+        "to": 1.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "横坐标关于零对称，纵坐标为 x²+t·x。皮尔逊相关先将横纵坐标分别中心化，将对应偏差相乘后求和，再按两组偏差的长度归一化。",
+        "The x positions are symmetric around zero and y=x²+t·x. Pearson correlation centers each coordinate, adds products of paired deviations, then divides by the two deviation lengths."
+      ],
+      "try": [
+        "把倾斜量设为零，选一对横坐标相反的点，看底部对应的两根贡献条。再将倾斜量取相反数，预测相关系数的符号。",
+        "Set tilt to zero and match any two points with opposite x. Compare their contributions in the strip. Reverse a nonzero tilt and predict the correlation's sign."
+      ],
+      "deeper": [
+        "零相关描述线性共变的净贡献为零。这里 y 由 x 完全决定，说明零相关与独立性可以分开；若某个变量完全不变，皮尔逊相关没有定义。",
+        "Zero correlation means the net linear co-movement vanishes. Here x fully determines y, showing that zero correlation does not imply independence. A constant variable would make Pearson correlation undefined."
+      ]
+    }
+  },
+  {
+    "slug": "lorenz-curve",
+    "title": ["分配曲线里的空隙", "The gap in a Lorenz curve"],
+    "question": [
+      "同样五十份资源，怎样用一条线读出分配集中程度？",
+      "How can one curve show the concentration of the same fifty units?"
+    ],
+    "summary": [
+      "把五人所持份额由少到多累加，观察累计曲线与平均分配线之间的面积。",
+      "Accumulate the shares of five people in ascending order and watch the gap from equal division."
+    ],
+    "control": ["转给第五人的总量", "Total transferred to person five"],
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "initial": 20,
+    "age": 12,
+    "aliases": [
+      ["洛伦兹曲线", "基尼系数", "集中度"],
+      ["Lorenz curve", "Gini coefficient", "concentration"]
+    ],
+    "related": ["principal-components", "empirical-cdf"],
+    "sources": [
+      {
+        "title": "World Bank · Gini index",
+        "url": "https://databank.worldbank.org/metadataglossary/jobs/series/SI.POV.GINI"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["均分的对角线", "Draw equal shares"],
+        "caption": [
+          "每增加五分之一的人口，就同时增加五分之一的资源。",
+          "Under equality each fifth of the people adds a fifth of resources."
+        ],
+        "speech": [
+          "从图的原点向上累计。五个人起初都持有十份，每一个等宽的人口台阶贡献同样多的资源，五段恰好连成对角线。",
+          "Accumulate from the origin. All five people start with ten units. Each equally wide population step contributes an equal resource increment, tracing the diagonal."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["转移份额", "Transfer the shares"],
+        "caption": [
+          "前四人的累计资源份额下降，最后一个点仍在百分之百。",
+          "The cumulative share of the first four drops while the last point stays at 100%."
+        ],
+        "speech": [
+          "跟住第四个点。它表示资源较少的四个人合计拥有多少。转走的资源全进了第五人手中，末端总量不变，前四段却向下弯离对角线。",
+          "Follow the fourth point, the combined holding of the four smaller holders. The fifth receives everything they transfer. The endpoint stays fixed while the earlier segments move below the diagonal."
+        ],
+        "from": 0.0,
+        "to": 20.0
+      },
+      {
+        "title": ["量出缺口", "Measure the gap"],
+        "caption": [
+          "当五人中一人拥有全部资源，本例的基尼系数达到 0.8。",
+          "One person holding all fifty units gives a Gini coefficient of 0.8 here."
+        ],
+        "speech": [
+          "阴影扩大，表示累计份额离均分更远。最后前四个人合计为零，曲线要等到末段才上升。对这五个人的分配，阴影面积乘二得到零点八。",
+          "The shaded gap widens as the holdings move farther from equality. At the extreme the curve stays flat through four people. Doubling the area gives point eight for this population of five."
+        ],
+        "from": 20.0,
+        "to": 40.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "每人先得十份，前四人各转出同样数量给第五人。所有人的总量始终为五十。横轴是累计人数份额，纵轴是这些人占有的累计资源份额。",
+        "Start with ten units per person. Four people transfer equal amounts to the fifth, keeping fifty units in total. The axes track cumulative shares of people and of resources, ordered from smallest holder upward."
+      ],
+      "try": [
+        "转移二十份，检查前四人合起来持有多少。把全部四十份移走后，沿前四段寻找曲线第一次开始上升的位置。",
+        "Transfer twenty units and find the combined share of the first four people. Transfer all forty and locate the first segment on which the curve rises."
+      ],
+      "deeper": [
+        "基尼系数等于均分线和洛伦兹曲线之间面积的两倍。本例用五个等权、非负观测和未校正的总体公式；即使一人拥有全部，系数也只到 4/5。",
+        "The Gini coefficient is twice the area between the equality diagonal and the Lorenz curve. With five equally weighted nonnegative observations and the uncorrected population formula, the maximum is four fifths."
+      ]
+    }
+  },
+  {
+    "slug": "empirical-cdf",
+    "title": ["样本堆出的阶梯", "A staircase made of observations"],
+    "question": [
+      "阈值只移动一点，累计比例为什么会一下跳三格？",
+      "How can a tiny threshold change count three observations at once?"
+    ],
+    "summary": [
+      "沿十个样本扫过一条阈值线，将小于等于它的点数直接投成阶梯高度。",
+      "Sweep a line through ten measurements and turn the count at or below the threshold into a staircase."
+    ],
+    "control": ["阈值", "Threshold"],
+    "min": 0,
+    "max": 10,
+    "step": 0.1,
+    "initial": 4,
+    "age": 10,
+    "aliases": [
+      ["经验分布", "累计比例", "并列值"],
+      ["empirical distribution", "threshold", "ECDF"]
+    ],
+    "related": ["central-limit-theorem", "bootstrap-means"],
+    "sources": [
+      {
+        "title": "NIST Dataplot · ECDF plot",
+        "url": "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/ecdfplot.htm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["沿数轴扫过", "Sweep the ruler"],
+        "caption": [
+          "阈值越过一条观测，就把它的份额计入累计高度。",
+          "Crossing an observation adds its share to the running height."
+        ],
+        "speech": [
+          "先看阈值左边有几个点。每个点代表十分之一的样本。亮色点的总数决定阶梯此刻所在的高度，阈值站在空白处时没有新点加入。",
+          "Count the dots at or below the moving threshold. Each contributes one tenth. Their count determines the step height, which holds steady as the marker crosses empty space."
+        ],
+        "from": 0.0,
+        "to": 1.9
+      },
+      {
+        "title": ["一次遇见三个", "Meet three at once"],
+        "caption": [
+          "阈值恰好到 2 时，三个相等的观测同时加入。",
+          "At exactly two the three tied observations enter together."
+        ],
+        "speech": [
+          "盯住叠在二上面的三个点。当阈值抵达二，它们同时满足小于等于的条件，阶梯一下升高十分之三。门槛本身算在里面。",
+          "Watch the three dots stacked at two. The instant the threshold reaches them, all three satisfy the at-or-below rule. The staircase jumps three tenths in one place."
+        ],
+        "from": 1.9,
+        "to": 2.1
+      },
+      {
+        "title": ["走过整条阶梯", "Read the whole staircase"],
+        "caption": [
+          "无观测处保持平坦，超过全部数据后累计比例为 1。",
+          "Empty intervals stay flat and the full sample reaches one."
+        ],
+        "speech": [
+          "继续扫过其余数值。单点给小台阶，并列点给大台阶。走过最后的九，样本已全部计入；阈值再增大也不会改变高度。",
+          "Continue past the remaining values. Singletons make small steps and ties make larger ones. After the nines every observation has been counted, so moving farther leaves the height unchanged."
+        ],
+        "from": 2.1,
+        "to": 10.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "每个观测权重相同。给定阈值 t，经验累积分布函数就是小于等于 t 的观测数除以总数。",
+        "Every observation has equal weight. At threshold t the empirical cumulative distribution is the fraction of observations less than or equal to t."
+      ],
+      "try": [
+        "把阈值设在 1.9 和 2.0，检查数值为 2 的三个点何时被计入。然后在没有观测的 5 到 7 之间慢慢移动。",
+        "Try thresholds of 1.9 and 2.0 and see when the three twos enter the count. Move slowly through the empty stretch between five and seven."
+      ],
+      "deeper": [
+        "十个观测中每个贡献 0.1。重复值共享同一个横坐标，跳跃高度是该值的频数除以十。最大观测以后始终为 1，最小观测以前始终为 0。",
+        "Each of ten observations contributes 0.1. Ties share one x position, giving a jump equal to their count divided by ten. The curve is zero below the minimum and one from the maximum onward."
+      ]
+    }
+  },
+  {
+    "slug": "bootstrap-means",
+    "title": ["从六个数再抽六个", "Drawing six values from six"],
+    "question": [
+      "原始数据只有六个，怎么观察平均数会波动多少？",
+      "With one sample of six, how can we explore variation in its mean?"
+    ],
+    "summary": [
+      "把每次有放回抽取连到原始数据，再把这一轮的均值放入累计分布。",
+      "Trace replacement draws to their six source values and collect the mean of each resample."
+    ],
+    "control": ["重抽次数", "Number of resamples"],
+    "min": 1,
+    "max": 128,
+    "step": 1,
+    "initial": 32,
+    "age": 12,
+    "aliases": [
+      ["自助法", "重抽样", "样本均值"],
+      ["bootstrap", "resampling", "sample mean"]
+    ],
+    "related": ["central-limit-theorem", "empirical-cdf"],
+    "sources": [
+      {
+        "title": "NIST · Bootstrap plot",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/bootplot.htm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["追踪一份样本", "Trace one resample"],
+        "caption": [
+          "每个抽签位置都可以再次连回同一个原观测。",
+          "Each draw can point to a source observation that was already drawn."
+        ],
+        "speech": [
+          "观察两排数字之间的连线。原始数据始终有六个。下排六个位置是重新抽出的样本；只要抽完放回，连线就可能汇向同一个原值。",
+          "Follow the links between the rows. The original six values stay in place. The six draw slots form a new sample, and placing each draw back lets several links return to the same source."
+        ],
+        "from": 1.0,
+        "to": 1.0
+      },
+      {
+        "title": ["把每轮变成一个均值", "Collect an average per draw set"],
+        "caption": [
+          "每一份六数样本只给直方图贡献一个均值。",
+          "A full six-draw resample contributes a single mean to the histogram."
+        ],
+        "speech": [
+          "把下排六个数相加再除以六，这一轮只给直方图加一票。不同轮次可能有重复的均值，也可能把票投到相邻区间。",
+          "Add the six drawn values and divide by six. This whole resample adds one vote to the histogram. Different resamples can land on the same mean or in neighboring bins."
+        ],
+        "from": 1.0,
+        "to": 24.0
+      },
+      {
+        "title": ["重抽分布逐渐成形", "Build the resampling distribution"],
+        "caption": [
+          "更密的直方图描绘从这份经验分布抽样时的均值波动。",
+          "More replicates reveal how means vary when sampling from the empirical distribution."
+        ],
+        "speech": [
+          "原始六个数始终固定，变化的是每次抽中的组合。把大量均值放在一起就能观察波动的范围。重抽次数增长没有给原始数据增加新的测量。",
+          "The same six source values remain throughout. What changes is the draw combination. Collecting many averages reveals a spread, even though no new measurement has entered the original sample."
+        ],
+        "from": 24.0,
+        "to": 128.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "每轮独立从六个原观测中等概率抽六次，每次都放回。同一观测可以出现几次，也可以一次都没被抽到。对每份重抽样本计算均值。",
+        "Each resample draws six times with replacement from the six original observations. The same observation can occur several times or be absent. Compute the mean of every resample."
+      ],
+      "try": [
+        "先看一轮中是否有重复抽到的数。增加到 128 轮，再把次数调回同一个值，检查相同抽签历史是否恢复。",
+        "Look for repeated source values in a single resample. Increase to 128 repetitions and return to the same count to recover exactly the same draw history."
+      ],
+      "deeper": [
+        "画面用固定的伪随机序列保证重播一致。更多轮次能减小重抽直方图的模拟波动，却不会增加关于原始总体的新观测；本例只展示均值的重抽分布。",
+        "A fixed pseudorandom sequence makes the draws replayable. More replicates reduce simulation noise in the histogram without supplying new population observations. This example shows the bootstrap distribution of the mean."
+      ]
+    }
+  }
+]

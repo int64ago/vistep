@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Each node represents the prefix read so far. Words follow the same edges until their first differing letter.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare CA, CAR, CART and CARTS. Watch the terminal rings and the number of completions.
+
+<h2 id="deeper">Where the model applies</h2>
+
+This tiny dictionary uses uppercase Latin letters. Following a prefix consumes the query characters; listing all completions also visits its subtree.

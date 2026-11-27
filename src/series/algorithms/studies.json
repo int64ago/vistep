@@ -1,0 +1,1397 @@
+[
+  {
+    "slug": "insertion-sort",
+    "title": ["插入排序", "Insertion sort"],
+    "question": ["一张牌要越过几张邻牌，才能归位？", "How many neighbors must a card cross?"],
+    "summary": [
+      "跟随一张抬起的牌，看已排好的牌列向前生长。",
+      "Follow one lifted card as the ordered hand grows."
+    ],
+    "control": ["开头倒序的牌数", "Reversed prefix length"],
+    "min": 1,
+    "max": 6,
+    "initial": 4,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["整理手牌", "逆序对", "稳定排序"],
+      ["sorting cards", "inversions", "stable sort"]
+    ],
+    "related": ["merge-sort", "counting-sort"],
+    "sources": [
+      {
+        "title": "Princeton Algorithms · Insertion",
+        "url": "https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/Insertion.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["已排好的部分", "The sorted hand"],
+        "caption": ["绿色下划线标出当前已排好的手牌。", "The underline marks the sorted hand."],
+        "speech": [
+          "从第一张牌开始。只有一张时，它自然有序。接下来挑出的牌，只需要在这段手牌里找位置。",
+          "Start with a hand of one. It is already sorted. Each new card only needs to find its place among the cards already in your hand."
+        ],
+        "from": 4,
+        "to": 4
+      },
+      {
+        "title": ["邻牌让位", "Trading places"],
+        "caption": [
+          "每越过一张比它大的牌，交换数就加一。",
+          "Crossing a larger neighbor adds one exchange."
+        ],
+        "speech": [
+          "看抬起的牌向前走。只要前一张更大，两张就交换。遇到更小或相等的牌便可以停下，划线随之延长。",
+          "Watch the raised card cross its larger neighbors. As soon as its neighbor is smaller or equal, the card belongs here. The underline can now grow."
+        ],
+        "from": 4,
+        "to": 4
+      },
+      {
+        "title": ["多翻几张牌", "Reverse a longer prefix"],
+        "caption": [
+          "前 k 张倒序，会产生 k(k−1)/2 次相邻交换。",
+          "Reversing k cards requires k(k−1)/2 adjacent exchanges."
+        ],
+        "speech": [
+          "把更多牌倒过来。第二张跨过一张，第三张跨过两张。交换总数正是这些距离之和；整手已有序时，一次都不用换。",
+          "Reverse a longer run. The second card crosses one, the third crosses two. Add those distances for the exchange count. An already ordered hand needs zero exchanges."
+        ],
+        "from": 1,
+        "to": 6
+      }
+    ],
+    "article": {
+      "understand": [
+        "每一步都保留左侧手牌的顺序。新牌向前经过大于它的元素，直到可以加入已排序区。",
+        "The prefix remains sorted after every insertion. A card crosses larger neighbors until it can join that prefix."
+      ],
+      "try": [
+        "把倒序长度分别设为 1、3、6，预测交换数，再看结尾。",
+        "Predict the exchange counts for reversed runs of length 1, 3 and 6, then check the last frame."
+      ],
+      "deeper": [
+        "这里逐对交换，交换次数恰好等于逆序对数。相等时不交换，因此同值牌维持原先次序。",
+        "With adjacent swaps, each exchange removes one inversion. Leaving equal neighbors in place preserves their original order."
+      ]
+    }
+  },
+  {
+    "slug": "counting-sort",
+    "title": ["计数排序", "Counting sort"],
+    "question": ["只数出现次数，怎样还原次序？", "Can counts alone reconstruct sorted keys?"],
+    "summary": [
+      "把整数放进对应的计数槽，再按槽位次序读回。",
+      "Tally small integer keys, then read their bins in order."
+    ],
+    "control": ["数值 2 的份数", "Copies of key 2"],
+    "min": 0,
+    "max": 4,
+    "initial": 2,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["频数", "整数排序", "直方图"],
+      ["frequencies", "integer sorting", "histogram"]
+    ],
+    "related": ["radix-sort", "merge-sort"],
+    "sources": [
+      {
+        "title": "Open Data Structures · Counting Sort and Radix Sort",
+        "url": "https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["为键开槽", "A bin per key"],
+        "caption": ["每个槽位只记录一种键的数量。", "Each bin counts one key."],
+        "speech": [
+          "先看零到三这四个槽。读到哪个键，就向对应槽位补上一格。槽里的高度渐渐替代了原来的次序。",
+          "Four bins stand for keys zero through three. Each incoming key adds one unit to its own bin. Heights remember the population of each key."
+        ],
+        "from": 2,
+        "to": 2
+      },
+      {
+        "title": ["依次读回", "Read bins in order"],
+        "caption": [
+          "按键从小到大，把每个键写出相应次数。",
+          "Emit each key as many times as its count."
+        ],
+        "speech": [
+          "从零号槽开始，按槽内的数量写回，再转到下一个槽。输出自然有序，因为任何较小的键都已全部写完。",
+          "Start at bin zero and emit exactly its count. Finish a bin before moving on. Every smaller key has already been exhausted when a larger key appears."
+        ],
+        "from": 2,
+        "to": 2
+      },
+      {
+        "title": ["空槽与重键", "Empty and repeated keys"],
+        "caption": [
+          "增加 2 的份数，只会扩展输出中连续的一段。",
+          "More twos extend one contiguous output run."
+        ],
+        "speech": [
+          "让二号槽从空变满。零份时没有任何二要输出；随着份数增加，只有中间这段二变长了。",
+          "Empty the bin for two, then fill it. An empty bin emits nothing. Each additional two lengthens the same run in the sorted output."
+        ],
+        "from": 0,
+        "to": 4
+      }
+    ],
+    "article": {
+      "understand": [
+        "计数槽直接由键值索引，省去了元素之间的大小比较。这里排序的是键本身。",
+        "Keys index bins directly, so the algorithm never compares pairs of input keys. This version sorts bare keys."
+      ],
+      "try": [
+        "把 2 的份数设为零。观察 1 和 3 如何在输出中相邻，再增加一份 2。",
+        "Remove all twos. Watch one and three become neighbors in the output, then restore a single two."
+      ],
+      "deeper": [
+        "时间和整数键域宽度有关。若每个键还带有记录，稳定排序还需要累计计数并把记录放回相应位置。",
+        "Runtime depends on the key range as well as the input length. Sorting attached records stably also needs cumulative positions and a placement pass."
+      ]
+    }
+  },
+  {
+    "slug": "radix-sort",
+    "title": ["按位分拣", "LSD radix sort"],
+    "question": [
+      "先按低位排，为什么高位一排就有序？",
+      "Why sort the least significant digit first?"
+    ],
+    "summary": [
+      "两位三进制数经过两次稳定分拣，同一高位内保留低位顺序。",
+      "Two stable passes sort two-digit ternary keys."
+    ],
+    "control": ["可替换的键（十进制）", "Replacement key in decimal"],
+    "min": 0,
+    "max": 8,
+    "initial": 5,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["基数排序", "低位优先", "分桶"],
+      ["radix sorting", "stable buckets", "least significant digit"]
+    ],
+    "related": ["counting-sort", "merge-sort"],
+    "sources": [
+      {
+        "title": "Open Data Structures · Counting Sort and Radix Sort",
+        "url": "https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["看末位", "Sort the last digit"],
+        "caption": [
+          "末位是 0、1 或 2，决定第一趟的槽位。",
+          "The last ternary digit chooses the first bucket."
+        ],
+        "speech": [
+          "每张牌上有两位三进制数字。先只看末位，把牌依次放进零、一、二号槽。同一槽内，先到的牌仍排在前面。",
+          "These are two-digit base-three keys. Read just the last digit and deal into three buckets. Within a bucket, arrival order is preserved."
+        ],
+        "from": 5,
+        "to": 5
+      },
+      {
+        "title": ["再看首位", "Sort the first digit"],
+        "caption": [
+          "第二趟保留上一次分拣产生的相对次序。",
+          "The next pass preserves the order inside each leading digit."
+        ],
+        "speech": [
+          "按槽号收牌，再按首位分一次。首位相同的牌一起落槽，彼此仍延续上次的末位次序。收回后，两位都已经排好。",
+          "Collect buckets in order and deal by the first digit. Cards with the same first digit keep the order earned on the last pass. Collect once more to read the sorted sequence."
+        ],
+        "from": 5,
+        "to": 5
+      },
+      {
+        "title": ["替换一张牌", "Change a key"],
+        "caption": [
+          "替换键改变分桶路径；同样的两趟仍能完成排序。",
+          "A new key follows a different route through the same passes."
+        ],
+        "speech": [
+          "试着改变替换键。十进制八在牌上写成二二，它会进入最后一组；零则写成零零，回到首组。",
+          "Change the replacement value. Eight appears as two-two in base three and lands in the last group. Zero-zero goes to the first."
+        ],
+        "from": 0,
+        "to": 8
+      }
+    ],
+    "article": {
+      "understand": [
+        "每一趟都稳定地按一位分组。完成第 k 趟，序列就已按最低 k 位有序。",
+        "Each pass stably groups by one digit. After k passes the sequence is sorted by its lowest k digits."
+      ],
+      "try": [
+        "试 0、4、8 三个键，先把它们写成两位三进制数，再预测两次槽号。",
+        "Try keys 0, 4 and 8. Write each in two ternary places and predict both bucket choices."
+      ],
+      "deeper": [
+        "只演示等宽非负整数。保留同槽内的先后顺序是低位优先法的关键。",
+        "The examples are fixed-width nonnegative keys. Stability within each bucket is essential for least-significant-digit sorting."
+      ]
+    }
+  },
+  {
+    "slug": "prefix-sums",
+    "title": ["前缀和", "Prefix sums"],
+    "question": [
+      "怎样只取两个刻度就算出一整段的和？",
+      "How can two readings total an entire interval?"
+    ],
+    "summary": [
+      "沿区间边界读累计值，减去共同的起始部分。",
+      "Read cumulative totals at two boundaries and subtract their shared prefix."
+    ],
+    "control": ["区间右端（不含）", "Right boundary, exclusive"],
+    "min": 2,
+    "max": 8,
+    "initial": 6,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["区间求和", "累计和", "前缀"],
+      ["range sum", "cumulative totals", "partial sums"]
+    ],
+    "related": ["fenwick-tree", "binary-search"],
+    "sources": [
+      {
+        "title": "USACO Guide · Introduction to Prefix Sums",
+        "url": "https://usaco.guide/silver/prefix-sums"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["把和写在边界", "Write totals at boundaries"],
+        "caption": [
+          "第一个边界记零，每向前一格就累加一个值。",
+          "Start at zero and add one cell per boundary."
+        ],
+        "speech": [
+          "先看每格的数。边界从零开始，跨过一格才把它加进累计值。这样八个格子会有九个边界读数。",
+          "Start with zero before the first cell. Add a cell only when you cross it. Eight cells therefore have nine boundary readings."
+        ],
+        "from": 6,
+        "to": 6
+      },
+      {
+        "title": ["消去公共部分", "Cancel the shared prefix"],
+        "caption": [
+          "右端累计值减左端累计值，公共前段抵消。",
+          "Subtract the left reading from the right to cancel the common part."
+        ],
+        "speech": [
+          "两个累计值都含有左边那一段。把较早的边界读数减掉，就只剩两条边界之间的格子。",
+          "Both totals include the cells leading up to the first marker. Subtract that earlier reading and only the marked interval remains."
+        ],
+        "from": 6,
+        "to": 6
+      },
+      {
+        "title": ["移动边界", "Slide the endpoint"],
+        "caption": [
+          "两端重合时差为零，再向前就逐格加入新值。",
+          "Coincident markers give zero; moving right adds new cells."
+        ],
+        "speech": [
+          "让两个边界先重合。即使共同的累计值很大，两者的差仍是零。向前移一步，新进入区间的数正好成为这次增量。",
+          "Bring the markers together. Their difference is zero even when their shared reading is large. Each new cell changes the answer by exactly its own value."
+        ],
+        "from": 2,
+        "to": 8
+      }
+    ],
+    "article": {
+      "understand": [
+        "这里用左闭右开区间。边界 r 的累计值包含下标小于 r 的所有元素。",
+        "The interval includes its left index and excludes its right. Prefix r contains exactly the elements before index r."
+      ],
+      "try": [
+        "从右边界 2 开始逐格移动，同时核对差值与所选格子之和。",
+        "Begin at boundary 2 and advance one cell at a time. Compare the difference with a direct sum of the highlighted cells."
+      ],
+      "deeper": [
+        "只读数组预处理一次即可常数时间求和。更改早期元素会影响其后的每个前缀值。",
+        "After one pass, a static array answers each range sum in constant time. Updating an early value changes every later prefix."
+      ]
+    }
+  },
+  {
+    "slug": "fenwick-tree",
+    "title": ["树状数组", "Fenwick tree"],
+    "question": [
+      "为什么 7 格前缀只需要读取 3 个小计？",
+      "Why do seven cells need just three block reads?"
+    ],
+    "summary": [
+      "观察二进制末位决定的块宽，把相邻小计拼回一个前缀。",
+      "The lowest set bit gives a block width. Join these blocks to reconstruct a prefix."
+    ],
+    "control": ["前缀格数", "Prefix length"],
+    "min": 1,
+    "max": 8,
+    "initial": 7,
+    "step": 1,
+    "age": 14,
+    "aliases": [
+      ["二进制索引树", "前缀查询", "最低有效位"],
+      ["binary indexed tree", "prefix query", "low bit"]
+    ],
+    "related": ["prefix-sums", "binary-search"],
+    "sources": [
+      {
+        "title": "Algorithms for Competitive Programming · Fenwick Tree",
+        "url": "https://cp-algorithms.com/data_structures/fenwick.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["每块止于自己的编号", "A block ends at its index"],
+        "caption": [
+          "块宽等于下标最低的那个 1 所代表的值。",
+          "The lowest set bit of an index gives its block width."
+        ],
+        "speech": [
+          "看第八个边界。八的二进制只有一个一，这个块能一直盖回开头。奇数边界的末位是一，只能保存一格。",
+          "Look at boundary eight. Its lone binary one stands for eight, so its block covers the entire row. An odd boundary has a one in the units place and covers a single cell."
+        ],
+        "from": 7,
+        "to": 7
+      },
+      {
+        "title": ["从右向左剥离", "Peel from the right"],
+        "caption": [
+          "7 → 6 → 4 → 0，三个首尾相接的块刚好覆盖前七格。",
+          "From 7 through 6 and 4 to 0, three blocks tile the prefix."
+        ],
+        "speech": [
+          "先拿走末尾的一格，剩下六格。六号块跨两格，余下四格正好是四号块。每次翻掉二进制最低的那个一。",
+          "Take the last cell of seven. Six remain. The block ending at six covers two, leaving the four-cell block. Each step clears one set bit."
+        ],
+        "from": 7,
+        "to": 7
+      },
+      {
+        "title": ["改变目标边界", "Change the endpoint"],
+        "caption": ["前缀越长，读取的块数也可能越少。", "A longer prefix can require fewer reads."],
+        "speech": [
+          "比较七和八。七需要三块，八却只需一块。决定访问次数的是下标二进制里有几个一。",
+          "Compare seven with eight. Seven needs three visits; eight needs just one. Count the ones in the binary index to predict the number of reads."
+        ],
+        "from": 1,
+        "to": 8
+      }
+    ],
+    "article": {
+      "understand": [
+        "使用从一开始的边界编号 i，每块覆盖其结尾的 lowbit(i) 个元素。",
+        "With one-based endpoint i, the stored block covers the last lowbit(i) elements ending there."
+      ],
+      "try": [
+        "查第 5、6、7、8 个前缀。先写下其二进制，再数图中拼接的小计块。",
+        "Try endpoints 5, 6, 7 and 8. Write each in binary before counting the selected blocks."
+      ],
+      "deeper": [
+        "图中展示静态块与查询。完整树状数组还可向涵盖改动位置的祖先块传播差量。",
+        "This view follows a query over stored sums. A full Fenwick tree also propagates a point update to every containing ancestor block."
+      ]
+    }
+  },
+  {
+    "slug": "segment-tree",
+    "title": ["线段树区间最小值", "Range minimum with a segment tree"],
+    "question": ["查一段最小值，哪些子树可以整棵跳过？", "Which subtrees can a range query skip?"],
+    "summary": [
+      "分层区间各记一个最小值，完全落入查询范围的节点可以直接采用。",
+      "A hierarchy stores interval minima. A fully covered node answers in one visit."
+    ],
+    "control": ["区间右端（不含）", "Right boundary, exclusive"],
+    "min": 2,
+    "max": 8,
+    "initial": 7,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["线段树", "区间最小值", "查询分解"],
+      ["segment tree", "range minimum", "interval cover"]
+    ],
+    "related": ["fenwick-tree", "binary-search"],
+    "sources": [
+      {
+        "title": "Algorithms for Competitive Programming · Segment Tree",
+        "url": "https://cp-algorithms.com/data_structures/segment_tree.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["自下向上合并", "Merge leaf minima"],
+        "caption": [
+          "父区间保存两个子区间中较小的值。",
+          "A parent stores the smaller child minimum."
+        ],
+        "speech": [
+          "从最底层看起。每个格子的最小值就是它自己。上面每一层只需比较两个相邻块，就能代表一个更大的区间。",
+          "A leaf represents one value. Compare the minima of two neighboring children and the winner describes their entire parent interval."
+        ],
+        "from": 7,
+        "to": 7
+      },
+      {
+        "title": ["只有边缘继续分裂", "Descend at partial overlaps"],
+        "caption": [
+          "完全落入范围就取用，只有部分相交的区间需要向下查。",
+          "Accept full coverage and descend through partial overlaps."
+        ],
+        "speech": [
+          "盯住查询的两条边界。跨出边界的块不能直接使用，里面可能有不该算的更小值。完全落在范围内的块则可以就此停下。",
+          "Check the query boundaries. A block that sticks out could contain a smaller value outside the query. Descend there, but stop at any block that fits completely."
+        ],
+        "from": 7,
+        "to": 7
+      },
+      {
+        "title": ["拼出一个精确覆盖", "Tile the exact query"],
+        "caption": [
+          "取所选块的最小值，就得到查询范围的最小值。",
+          "The smallest accepted block minimum answers the query."
+        ],
+        "speech": [
+          "现在移动右界。即使答案暂时相同，用于覆盖区间的块也可能改变。所有选中块无缝相接，而且不会重复计算同一格。",
+          "Slide the endpoint and watch the cover change, even when the answer stays the same. The accepted blocks tile the interval without gaps or overlaps."
+        ],
+        "from": 2,
+        "to": 8
+      }
+    ],
+    "article": {
+      "understand": [
+        "线段树的每一层都把父区间二分。这里只使用八个叶子的完整树，查询区间左闭右开。",
+        "Each parent interval splits in two. This example uses a complete eight-leaf tree and half-open queries."
+      ],
+      "try": [
+        "从最短区间开始增长，找出第一次出现整块替代两个子块的位置。",
+        "Grow the interval from its smallest value and find the first endpoint where a parent replaces two children."
+      ],
+      "deeper": [
+        "最小值满足结合律，所以可以对分块结果再次取最小值。对平均数这样合并时还要传递计数。",
+        "Minimum is associative: taking the minimum of block minima gives the same answer. Combining averages would require carrying counts too."
+      ]
+    }
+  },
+  {
+    "slug": "prefix-trie",
+    "title": ["字典树", "Prefix trie"],
+    "question": [
+      "输入前几个字母后，剩下哪些词有可能匹配？",
+      "Which words survive as a prefix grows?"
+    ],
+    "summary": [
+      "同前缀的词共用一条路径，结束标记区分完整单词与中途节点。",
+      "Words share prefix paths. A terminal mark distinguishes complete words from intermediate nodes."
+    ],
+    "control": ["输入 CARTS 的字母数", "Characters entered from CARTS"],
+    "min": 0,
+    "max": 5,
+    "initial": 3,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["自动补全", "前缀树", "词典"],
+      ["autocomplete", "prefix tree", "dictionary"]
+    ],
+    "related": ["kmp-search", "binary-search"],
+    "sources": [
+      {
+        "title": "Princeton Algorithms · TrieSET",
+        "url": "https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/TrieSET.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["逐字分叉", "Branch one letter at a time"],
+        "caption": ["每一级边只消耗一个字符。", "Each edge consumes one character."],
+        "speech": [
+          "从空前缀出发，第一个字母就把候选词分成两支。沿着 C、A 继续，所有以这两个字母开头的词仍共用同一条路。",
+          "Start at the empty prefix. The first letter splits the dictionary. Follow C and A: every word beginning with those letters still shares this path."
+        ],
+        "from": 0,
+        "to": 2
+      },
+      {
+        "title": ["单词也能继续生长", "A word can have descendants"],
+        "caption": [
+          "双圈标记完整单词；它仍可以有后继节点。",
+          "A double ring marks a word that may also have children."
+        ],
+        "speech": [
+          "来到 CAR 的双圈时，它本身已是词，同时还能接上 T。前缀存在和恰好是一个完整单词，是两件可以分别检查的事。",
+          "At CAR the double ring marks a word. The T branch continues to CART. Test whether the path exists, then separately inspect its terminal mark."
+        ],
+        "from": 2,
+        "to": 4
+      },
+      {
+        "title": ["缺边就停止", "Stop at a missing edge"],
+        "caption": [
+          "CART 后面没有 S 分支，候选集合随即为空。",
+          "No S leaves CART, so the candidate set becomes empty."
+        ],
+        "speech": [
+          "再试着输入 S。停留在 CART 的最后一条有效边，因为下一步走不通，当前查询便没有任何补全项。",
+          "Add an S. The walk reaches CART and stops: there is no S edge. The extra character makes the completion list empty."
+        ],
+        "from": 4,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "节点表示已读取的前缀。不同单词共享相同开头，之后首次不同的字母才会分叉。",
+        "Each node represents the prefix read so far. Words follow the same edges until their first differing letter."
+      ],
+      "try": [
+        "依次输入 CA、CAR、CART 和 CARTS，对照双圈与候选数。",
+        "Compare CA, CAR, CART and CARTS. Watch the terminal rings and the number of completions."
+      ],
+      "deeper": [
+        "这里只放少量大写英文单词。找到前缀路径只需依次读取查询字符，列出全部补全还要访问其子树。",
+        "This tiny dictionary uses uppercase Latin letters. Following a prefix consumes the query characters; listing all completions also visits its subtree."
+      ]
+    }
+  },
+  {
+    "slug": "kmp-search",
+    "title": ["KMP 字符串匹配", "KMP string search"],
+    "question": ["失配时，哪些已读字符还能算数？", "Which matched characters survive a mismatch?"],
+    "summary": [
+      "利用模式串的相同前后缀，在固定文本游标下调整模式对齐位置。",
+      "Matching pattern borders let the pattern shift beneath a stationary text cursor."
+    ],
+    "control": ["文本中连续 AB 的组数", "AB pairs in the text"],
+    "min": 1,
+    "max": 5,
+    "initial": 3,
+    "step": 1,
+    "age": 14,
+    "aliases": [
+      ["字符串查找", "前缀函数", "模式匹配"],
+      ["substring search", "prefix function", "pattern matching"]
+    ],
+    "related": ["prefix-trie", "binary-search"],
+    "sources": [
+      {
+        "title": "Algorithms for Competitive Programming · Prefix Function",
+        "url": "https://cp-algorithms.com/string/prefix-function.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["沿模式配对", "Compare in sequence"],
+        "caption": [
+          "已配对的前缀变绿，文本游标指向下一个字符。",
+          "The matched prefix changes color as the text cursor advances."
+        ],
+        "speech": [
+          "把模式 ABAC 对在文本开头。每配对一个字符，两个游标一起前进。留意已经配好的 ABA，它的开头和末尾都是 A。",
+          "Line up ABAC with the text. Each match advances both cursors. Notice the matched ABA: its first and last character are both A."
+        ],
+        "from": 3,
+        "to": 3
+      },
+      {
+        "title": ["保留相同前后缀", "Reuse a border"],
+        "caption": [
+          "ABA 后遇到 B，与 C 失配；末尾 A 仍是有效前缀。",
+          "B fails against C, but the trailing A remains a valid prefix."
+        ],
+        "speech": [
+          "需要 C 的位置读到了 B。已匹配的 ABA 有一个长度为一的边界，所以模式可以把开头的 A 对准刚才的末尾 A。文本游标保持原位。",
+          "B arrives where C was needed. The matched ABA has a one-letter border. Slide the pattern so its first A sits over that final A; the text cursor can stay put."
+        ],
+        "from": 3,
+        "to": 3
+      },
+      {
+        "title": ["追到最后一个 C", "Reach the final C"],
+        "caption": [
+          "改变重复段长度，命中位置随回退次数而改变。",
+          "More repeated pairs move the eventual match farther along."
+        ],
+        "speech": [
+          "在文本中加入更多 AB。每次缺少 C 时都能沿边界回退，最终文本里的 AC 接上后，四个模式字符全部匹配。",
+          "Extend the run of AB pairs. Each missing C leads to another border shift. The final AC completes a four-character match."
+        ],
+        "from": 1,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "前缀函数记录每段模式的最长真前缀与后缀重合长度。失配时按表缩短匹配前缀。",
+        "The prefix function records the longest proper prefix that is also a suffix. On mismatch it shortens the current match."
+      ],
+      "try": [
+        "暂停在失配与回退两帧之间。检查文本指针是否移动，以及模式保留了几个字符。",
+        "Pause across the mismatch and fallback frames. Check which cursor stays put and how many matched characters survive."
+      ],
+      "deeper": [
+        "演示固定模式 ABAC，报告首次匹配的零基位置。前缀表预处理和扫描的总时间与两串总长度成线性关系。",
+        "The fixed pattern is ABAC. The result is its first zero-based offset. Preprocessing and scanning together take linear time in the two lengths."
+      ]
+    }
+  },
+  {
+    "slug": "edit-distance",
+    "title": ["编辑距离", "Edit distance"],
+    "question": [
+      "一个字母改写，何时会比删掉再插入更贵？",
+      "When does replacing a letter lose to deleting and inserting?"
+    ],
+    "summary": [
+      "比较三个前驱格，计算把 CAT 改成 CUT 的最低代价。",
+      "Compare three predecessor cells to find the cheapest way to turn CAT into CUT."
+    ],
+    "control": ["替换一个字母的代价", "Cost of a substitution"],
+    "min": 1,
+    "max": 4,
+    "initial": 1,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["莱文斯坦距离", "字符串差异", "动态规划"],
+      ["Levenshtein distance", "string difference", "dynamic programming"]
+    ],
+    "related": ["longest-common-subsequence", "gradient-descent"],
+    "sources": [
+      {
+        "title": "Jeff Erickson · Dynamic Programming",
+        "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["空串的价格", "Price the empty prefixes"],
+        "caption": [
+          "边缘数字只用插入或删除就能得到。",
+          "Empty-prefix margins count pure inserts or deletes."
+        ],
+        "speech": [
+          "先看空前缀所在的边缘。从空串变成三个字母，只能依次插入；把已有前缀清空，则逐字删除。每一步收费一。",
+          "At the empty-prefix margins, there is only one kind of work. Insert letters to build a word from nothing, or delete them to reach the empty string. Each costs one."
+        ],
+        "from": 1,
+        "to": 1
+      },
+      {
+        "title": ["三条候选路线", "Three predecessors"],
+        "caption": [
+          "每格取插入、删除、替换或匹配路线中的最低代价。",
+          "Each cell chooses its cheapest incoming edit."
+        ],
+        "speech": [
+          "走到 A 和 U 相遇的格子。斜线可替换一个字母，上下或横向的一步代表一次插删。相同字母的斜线可以免费通过。",
+          "At the A versus U crossing, a diagonal step can replace a letter. A horizontal or vertical step inserts or deletes one. Equal letters make a diagonal free."
+        ],
+        "from": 1,
+        "to": 1
+      },
+      {
+        "title": ["调高替换价格", "Raise the substitution price"],
+        "caption": [
+          "替换价格超过 2 后，一删一插成为更便宜的路径。",
+          "Above two, deleting and inserting beats a substitution."
+        ],
+        "speech": [
+          "抬高替换的价格，再看回溯路径。超过二时，绕一个小弯的两步一共只花二，总成本便不再随替换涨价。",
+          "Raise the substitution charge and inspect the recovered path. Above two, a two-step detour costs only two. The optimal total stops rising."
+        ],
+        "from": 1,
+        "to": 4
+      }
+    ],
+    "article": {
+      "understand": [
+        "矩阵格 (i,j) 保存两个相应前缀的最小编辑费用。每条可行的最后一步都来自一个较小问题。",
+        "Cell (i,j) stores the cheapest edit between two prefixes. Each possible last operation comes from a smaller prefix pair."
+      ],
+      "try": [
+        "把替换代价设为 1、2 和 3，比对最优值与回溯路线。",
+        "Compare the optimal cost and path at substitution prices 1, 2 and 3."
+      ],
+      "deeper": [
+        "插入和删除均花费一。允许替换而不允许交换相邻字符。平局时优先画对角路径。",
+        "Insertion and deletion cost one each. Substitution is allowed; adjacent transposition is outside this model. Diagonal moves win ties."
+      ]
+    }
+  },
+  {
+    "slug": "longest-common-subsequence",
+    "title": ["最长公共子序列", "Longest common subsequence"],
+    "question": [
+      "保留原顺序却允许跳字，两个词能对齐多长？",
+      "How much can two strings share when gaps are allowed?"
+    ],
+    "summary": [
+      "把最优配对画成不交叉的连线，观察跳过字符与匹配字符的区别。",
+      "Join matching letters with noncrossing threads and watch which characters are skipped."
+    ],
+    "control": ["读取第二串的字符数", "Characters read from the second string"],
+    "min": 0,
+    "max": 5,
+    "initial": 5,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["公共子序列", "序列比对", "动态规划"],
+      ["LCS", "sequence alignment", "dynamic programming"]
+    ],
+    "related": ["edit-distance", "merge-sort"],
+    "sources": [
+      {
+        "title": "Jeff Erickson · Dynamic Programming",
+        "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["保留两边的顺序", "Preserve order in both strings"],
+        "caption": [
+          "每根线连接两个相同字母，连线之间不能交叉。",
+          "Threads join equal letters and must never cross."
+        ],
+        "speech": [
+          "把两行字符串摆开。一次配对要选上下两个相同的字母；之后的配对必须在两行里都靠后，因此线不会交叉。",
+          "Lay out the two strings. A match joins equal letters. The next match must come later in both rows, so its thread cannot cross an earlier one."
+        ],
+        "from": 2,
+        "to": 2
+      },
+      {
+        "title": ["可跳过一个字符", "Allow a gap"],
+        "caption": [
+          "遇到不同字符，保留跳过任一端后的较优解。",
+          "On a mismatch, keep the better solution after skipping one end."
+        ],
+        "speech": [
+          "如果两个前缀末尾不同，总得跳过其中一个。比较两种跳法保留的最长长度；遇到相同末尾，就把它接在较短前缀的答案后面。",
+          "Different final letters cannot form a pair. Try dropping either one and keep the longer outcome. Equal final letters extend an optimal alignment of the shorter prefixes."
+        ],
+        "from": 2,
+        "to": 5
+      },
+      {
+        "title": ["长度怎样增长", "Watch the optimum grow"],
+        "caption": [
+          "增加一个字符，最优长度最多增加一。",
+          "One extra character can add at most one match."
+        ],
+        "speech": [
+          "把第二串缩短，再逐字恢复。新字符有时接不上，有时恰好增加一根线。空串则没有任何位置可以配对。",
+          "Shorten the second row and restore it letter by letter. A new letter may add a thread or leave the optimum unchanged. An empty row has no position available to match."
+        ],
+        "from": 0,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "子序列可以跳过字符，但两边顺序必须保持。图中回溯出一组最优配对，可能有同样长的其他配对。",
+        "A subsequence may skip letters while retaining order in both strings. The drawing recovers one optimum, and other alignments may tie."
+      ],
+      "try": [
+        "预测第二串每多读一个字母，连线条数会不会增加。",
+        "Predict whether the thread count grows as each next letter becomes available."
+      ],
+      "deeper": [
+        "计算保留所有前缀对的最优长度，表格规模是两个串长的乘积。公共连续子串有不同的相邻约束。",
+        "The computation stores an optimum for every pair of prefixes, using a table proportional to the product of the lengths. Common substrings additionally require contiguity."
+      ]
+    }
+  },
+  {
+    "slug": "kruskal-mst",
+    "title": ["克鲁斯卡尔最小生成树", "Kruskal’s minimum spanning tree"],
+    "question": ["最便宜的连线为什么也可能被跳过？", "Why might a cheap connection be rejected?"],
+    "summary": [
+      "按费用尝试铺线，观察一次会形成环路的候选连接。",
+      "Consider links in price order and catch a cheap edge that would close a cycle."
+    ],
+    "control": ["B–C 连线费用", "Cost of link B–C"],
+    "min": 1,
+    "max": 9,
+    "initial": 3,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["最小生成树", "布线", "贪心"],
+      ["minimum spanning tree", "network design", "greedy"]
+    ],
+    "related": ["union-find", "dijkstra"],
+    "sources": [
+      {
+        "title": "Princeton Algorithms · KruskalMST",
+        "url": "https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/KruskalMST.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["零条连线", "Start with separate sites"],
+        "caption": ["每个站点起初都是独立连通分量。", "Every site begins in its own component."],
+        "speech": [
+          "假设每条线都有固定费用，目标是让各站点能彼此到达。开始时每个点独自一组，我们先试费用最低的线。",
+          "Each connection has a fixed price. We want every site to be reachable from every other site. At first every site stands alone, so try the cheapest link."
+        ],
+        "from": 3,
+        "to": 3
+      },
+      {
+        "title": ["跳过环路", "Skip a cycle"],
+        "caption": [
+          "端点已经连通的候选线会形成环，被跳过。",
+          "A candidate inside one connected group would close a cycle."
+        ],
+        "speech": [
+          "留意虚线标出的候选边。如果两端本来就能通，这条线不会再合并任何组；只有跨越两组的边才真正加入网络。",
+          "Watch each candidate. If its ends are already connected, adding it cannot merge two groups. Only a link between different groups earns a place in the tree."
+        ],
+        "from": 3,
+        "to": 3
+      },
+      {
+        "title": ["改变一条线的价格", "Reprice a connection"],
+        "caption": [
+          "单边价格变化会改变尝试顺序，也可能换掉树中的边。",
+          "A different price can replace an edge in the final tree."
+        ],
+        "speech": [
+          "只改 B 到 C 的费用，其余连线原样保留。观察它从早早入选，到两端已能绕路相通时被跳过。",
+          "Reprice only B to C and leave all the other offers fixed. Watch it go from an early purchase to an unnecessary link between already connected sites."
+        ],
+        "from": 1,
+        "to": 9
+      }
+    ],
+    "article": {
+      "understand": [
+        "按费用上升处理边；两端分属不同连通分量时接入。连通无向图的结果是最小总权生成树。",
+        "Process undirected edges by increasing cost and join distinct components. For a connected graph the result is a minimum-total-weight spanning tree."
+      ],
+      "try": [
+        "预测提高 B–C 价格后，哪条候选线会取代它，再核对总费用。",
+        "Predict which link replaces B–C when its price rises, then check the total."
+      ],
+      "deeper": [
+        "这里比较总布线费用，各条边的成本可相加。若权值并列，可能存在多棵同价的树。",
+        "Costs add over purchased links. Tied weights can permit several equally inexpensive trees."
+      ]
+    }
+  },
+  {
+    "slug": "breadth-first-search",
+    "title": ["广度优先搜索", "Breadth-first search"],
+    "question": [
+      "站站停的线路怎样找出最少换乘步数？",
+      "How many hops does it take to reach each stop?"
+    ],
+    "summary": [
+      "从单一起点按队列逐层扩展，距离是边数。",
+      "Expand a queue from one origin and measure distance in edges."
+    ],
+    "control": ["起点编号（A=0）", "Origin index (A=0)"],
+    "min": 0,
+    "max": 5,
+    "initial": 0,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["图遍历", "最短跳数", "队列"],
+      ["graph traversal", "minimum hops", "queue"]
+    ],
+    "related": ["dijkstra", "astar-search"],
+    "sources": [
+      {
+        "title": "Princeton Algorithms · BreadthFirstPaths",
+        "url": "https://algs4.cs.princeton.edu/code/javadoc/edu/princeton/cs/algs4/BreadthFirstPaths.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["从一个站开始", "Seed the queue"],
+        "caption": [
+          "起点的距离为零，第一批邻站的距离为一。",
+          "The origin has distance zero and its neighbors have distance one."
+        ],
+        "speech": [
+          "选一个站当起点，先把它排进队尾。取出这个站时才去发现邻站；这些邻站都只隔一条边。",
+          "Put the origin in an empty queue. When it comes out, discover its neighbors. Each newly reached neighbor lies exactly one hop away."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["队首先扩展", "Expand the front"],
+        "caption": [
+          "每个站首次发现时入队并记录前驱。",
+          "A station enters once, with its first predecessor."
+        ],
+        "speech": [
+          "队列中先到的站先展开。标记新站后，它便不会因为第二条路再次入队。沿首次发现的连线，可以追溯一条最少边数的路。",
+          "Expand the front of the queue. Marking a newly reached station prevents a second enqueue from another direction. Its discovery edge remembers one minimum-hop route."
+        ],
+        "from": 0,
+        "to": 0
+      },
+      {
+        "title": ["换一个出发点", "Move the origin"],
+        "caption": [
+          "保持线路不动，换起点会重新分配距离层。",
+          "Moving the origin changes the distance layers on the same network."
+        ],
+        "speech": [
+          "站点和线路都没改，只移动起点。注意数字零也跟着移过去，其他站的最少跳数由新的起点重新计算。",
+          "Keep the same network and move only the origin. The zero travels with it. All other hop counts are measured anew from that station."
+        ],
+        "from": 0,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "队列先进先出。距离 d 的点会先于后来加入的 d+1 层完成扩展。",
+        "A first-in, first-out queue expands a distance-d layer before processing the next layer."
+      ],
+      "try": [
+        "选择两个相隔较远的起点，对照同一个固定站点的距离数字。",
+        "Choose two distant origins and compare the distance shown for the same fixed station."
+      ],
+      "deeper": [
+        "各条边按一步处理。若要比较实际里程或不同耗时，需要使用带权最短路模型。",
+        "Every edge counts as one hop. Actual mileage or unequal travel times require a weighted shortest-path model."
+      ]
+    }
+  },
+  {
+    "slug": "floyd-cycle-detection",
+    "title": ["快慢指针判环", "Floyd’s cycle detection"],
+    "question": [
+      "只记两个位置，可以发现链表绕回去了么？",
+      "Can two remembered positions reveal a loop?"
+    ],
+    "summary": [
+      "慢指针走一步，快指针走两步，环内相对距离每轮改变一格。",
+      "The slow pointer advances once and the fast pointer twice, closing the cyclic gap one link at a time."
+    ],
+    "control": ["尾部回连编号（−1 断开）", "Tail target (−1 ends the list)"],
+    "min": -1,
+    "max": 5,
+    "initial": 2,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["链表环", "龟兔算法", "双指针"],
+      ["linked-list cycle", "tortoise and hare", "two pointers"]
+    ],
+    "related": ["binary-search", "breadth-first-search"],
+    "sources": [
+      {
+        "title": "Algorithms for Competitive Programming · Tortoise and Hare",
+        "url": "https://cp-algorithms.com/others/tortoise_and_hare.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["一快一慢", "Two different speeds"],
+        "caption": [
+          "每一轮慢指针沿一条边，快指针沿两条边。",
+          "One pointer follows one edge per round, the other follows two."
+        ],
+        "speech": [
+          "从零号节点同时出发，先都走一轮，再检查相遇。用外圈追踪慢指针，用内点追踪快指针。",
+          "Both pointers start at node zero. Advance them before the first comparison. The outer ring marks the slow pointer, and the inner dot marks the fast one."
+        ],
+        "from": 2,
+        "to": 2
+      },
+      {
+        "title": ["相对位置合拢", "Close the cyclic gap"],
+        "caption": [
+          "进入同一环后，快指针每轮相对慢指针多走一格。",
+          "Inside a shared loop the faster pointer gains one node per round."
+        ],
+        "speech": [
+          "一旦都到了环内，每轮就缩短一格相对距离。在某个节点，外圈和内点终于重合。这个节点未必就是环的入口。",
+          "Once both pointers are inside the cycle, their relative position changes by one each round. The dot and ring eventually coincide. That meeting need not be the loop entrance."
+        ],
+        "from": 2,
+        "to": 2
+      },
+      {
+        "title": ["拆开或缩短回边", "Open or shorten the loop"],
+        "caption": [
+          "尾部断开时快指针到达终点，自环时也能相遇。",
+          "An open tail ends the walk; a self-loop still produces a meeting."
+        ],
+        "speech": [
+          "改变最后一个节点的下一跳。断开时快指针会走到空位置；接回最后一个节点时，最短的环也能把两个指针留在一起。",
+          "Change the tail link. With an open end, the fast pointer runs out of successors. Link the tail to itself and even a one-node cycle will trap both pointers."
+        ],
+        "from": -1,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "每个节点只有一个后继。快慢速度不同，使环内相对位置遍历所有可能，并最终重合。",
+        "Each node has one successor. The speed difference cycles through all relative positions inside a loop until the pointers coincide."
+      ],
+      "try": [
+        "比较尾部断开、回到零号、回到自身的三种情况。",
+        "Compare a null tail, a return to zero and a tail that points to itself."
+      ],
+      "deeper": [
+        "本演示只判定有无环。相遇点之后还能通过重置一个指针的第二阶段求入口。",
+        "This demonstration detects the presence of a cycle. A second phase that resets one pointer can locate its entry."
+      ]
+    }
+  },
+  {
+    "slug": "sieve-eratosthenes",
+    "title": ["埃拉托色尼筛", "Sieve of Eratosthenes"],
+    "question": ["为什么筛到平方根就可以停？", "Why can a prime sieve stop at the square root?"],
+    "summary": [
+      "从每个未划去质数的平方开始，标记它的倍数。",
+      "Mark multiples beginning at the square of each surviving prime."
+    ],
+    "control": ["筛选上限", "Upper bound"],
+    "min": 10,
+    "max": 36,
+    "initial": 30,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["筛质数", "合数", "素数表"],
+      ["prime sieve", "composites", "prime table"]
+    ],
+    "related": ["euclidean-algorithm", "binary-search"],
+    "sources": [
+      {
+        "title": "Algorithms for Competitive Programming · Sieve of Eratosthenes",
+        "url": "https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先划二的倍数", "Cross out multiples of two"],
+        "caption": [
+          "从 4 起，每隔两格就遇到一个偶合数。",
+          "Starting at four, every second number is composite."
+        ],
+        "speech": [
+          "二本身要留下，从四开始划掉它的倍数。每个被划去的数都有二这个因子，所以肯定是合数。",
+          "Keep two itself. Begin crossing at four and step by two. Every crossed number has a factor two and is therefore composite."
+        ],
+        "from": 30,
+        "to": 30
+      },
+      {
+        "title": ["从平方开始", "Begin at each square"],
+        "caption": [
+          "处理质数 p 时，比 p² 小的合数倍数已被较小因子筛过。",
+          "Earlier prime factors have already handled multiples below p²."
+        ],
+        "speech": [
+          "轮到三时，六早被二划走，可以从九开始。轮到五时同理，从二十五开始。已被划过的格子即使再遇到，身份也不变。",
+          "For three, six was already crossed by two, so start at nine. For five, start at twenty-five. A repeated mark leaves an already composite number unchanged."
+        ],
+        "from": 30,
+        "to": 30
+      },
+      {
+        "title": ["改变上限", "Move the stopping point"],
+        "caption": [
+          "若 p² 超过上限，剩下的未标记数全是质数。",
+          "Once p² exceeds the bound, every surviving number is prime."
+        ],
+        "speech": [
+          "把上限移过二十五，五的平方就进入表中。任何不超过上限的合数都至少有一个因子不超过平方根，小因子早已留下标记。",
+          "Move the bound past twenty-five to admit the square of five. Every composite below the bound has a factor no larger than its square root, so the early primes suffice."
+        ],
+        "from": 10,
+        "to": 36
+      }
+    ],
+    "article": {
+      "understand": [
+        "每个合数都能写成两个大于一的因子，其中至少一个不超过它的平方根。筛掉小质数倍数足以找全合数。",
+        "Every composite has a nontrivial factor at most its square root. Marking the multiples of small primes therefore identifies every composite."
+      ],
+      "try": [
+        "分别把上限设到 24、25、26；预测 25 何时需要被划去。",
+        "Try bounds 24, 25 and 26. Predict when the square 25 must be crossed."
+      ],
+      "deeper": [
+        "范围从 2 开始。1 既不是质数也不是合数。此图保留整张筛表。",
+        "The range starts at two. One is neither prime nor composite. This view stores the full sieve."
+      ]
+    }
+  },
+  {
+    "slug": "euclidean-algorithm",
+    "title": ["辗转相除", "Euclidean algorithm"],
+    "question": [
+      "切掉整段后，为什么剩料仍能决定最大公约数？",
+      "Why does a leftover length preserve the greatest common divisor?"
+    ],
+    "summary": [
+      "把长条分成相同短段与余数，再用较短的一对继续。",
+      "Fit lengths end to end and carry the remainder into the next division."
+    ],
+    "control": ["第二根条的长度", "Second strip length"],
+    "min": 1,
+    "max": 24,
+    "initial": 18,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["最大公约数", "欧几里得算法", "余数"],
+      ["GCD", "Euclid", "remainder"]
+    ],
+    "related": ["sieve-eratosthenes", "binary-search"],
+    "sources": [
+      {
+        "title": "Algorithms for Competitive Programming · Euclidean Algorithm",
+        "url": "https://cp-algorithms.com/algebra/euclid-algorithm.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["排入整段", "Fit whole lengths"],
+        "caption": [
+          "较长条分解为若干整段和一段余料。",
+          "A long strip separates into whole copies and a leftover."
+        ],
+        "speech": [
+          "第一根条长三十，第二根长十八。排下一根十八之后，还剩十二。任何能量尽三十和十八的单位，也一定能量尽这个差。",
+          "The strips measure thirty and eighteen. Fit one eighteen into thirty and twelve remains. Any unit that divides both original lengths also divides their difference."
+        ],
+        "from": 18,
+        "to": 18
+      },
+      {
+        "title": ["换成短的一对", "Keep the shorter pair"],
+        "caption": [
+          "(a,b) 换成 (b,a mod b)，公约数集合保持不变。",
+          "Replacing (a,b) with (b,a mod b) preserves every common divisor."
+        ],
+        "speech": [
+          "接着拿十八和十二，再拿十二和六。反过来能量尽短条和余数的单位，也能把之前的整段重新拼起，因此没有丢掉公约数。",
+          "Continue with eighteen and twelve, then twelve and six. A unit dividing the short length and the remainder can also rebuild the original length from them. No common divisor is lost."
+        ],
+        "from": 18,
+        "to": 18
+      },
+      {
+        "title": ["余数归零", "Finish at zero remainder"],
+        "caption": [
+          "余数为零时，最后一个非零长度就是最大公约数。",
+          "The last nonzero length is the greatest common divisor."
+        ],
+        "speech": [
+          "改变第二根条的长度。某些长度一次就量尽三十，另一些留下越来越短的余料。最后余数为零时，最后一根非零短条给出答案。",
+          "Change the second strip. Some lengths tile thirty at once; others leave a sequence of shorter remainders. At zero remainder, the last nonzero short strip gives the answer."
+        ],
+        "from": 1,
+        "to": 24
+      }
+    ],
+    "article": {
+      "understand": [
+        "若 a=qb+r，同时整除 a 与 b 的数也整除 r；同时整除 b 与 r 的数也整除 a。",
+        "If a=qb+r, any common divisor of a and b divides r, and any common divisor of b and r divides a."
+      ],
+      "try": [
+        "预测第二根条为 15、18、19 时的答案，找出哪组只需一次整除。",
+        "Predict the results for 15, 18 and 19. Which pair finishes in a single division?"
+      ],
+      "deeper": [
+        "这里只处理正整数长度，余数依次严格变小。归零保证过程终止。",
+        "Lengths here are positive integers. Nonzero remainders strictly decrease, ensuring termination."
+      ]
+    }
+  },
+  {
+    "slug": "interval-scheduling",
+    "title": ["最早结束的预约", "Earliest-finish interval scheduling"],
+    "question": [
+      "只用一间房，先接受谁能排进最多场？",
+      "Which booking leaves room for the most others?"
+    ],
+    "summary": [
+      "按结束时间扫描预约，只接受与已选时段相容的场次。",
+      "Scan bookings by finish time and keep each compatible interval."
+    ],
+    "control": ["A 场结束时刻", "Finish time of booking A"],
+    "min": 2,
+    "max": 7,
+    "initial": 3,
+    "step": 1,
+    "age": 12,
+    "aliases": [
+      ["区间调度", "会议室", "贪心选择"],
+      ["interval scheduling", "meeting room", "greedy choice"]
+    ],
+    "related": ["topological-sort", "heap-priority-queue"],
+    "sources": [
+      {
+        "title": "Jeff Erickson · Greedy Algorithms",
+        "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["早开始也可能占得久", "An early start can run long"],
+        "caption": [
+          "时间轴上的横条显示各场的真实占用范围。",
+          "Each bar spans the full duration of one booking."
+        ],
+        "speech": [
+          "每条横线都是一场预约，只有一间房。一个很早开始的长场次可能挡住几场短约；为尽量多排场次，要盯住结束时刻。",
+          "Each bar occupies the sole room for its full length. A long early starter can block several shorter bookings. To maximize the count, compare finish times."
+        ],
+        "from": 3,
+        "to": 3
+      },
+      {
+        "title": ["留出尽量早的空档", "Release the room early"],
+        "caption": [
+          "接受最早结束的可行预约，再跳过与它重叠的候选。",
+          "Keep the earliest compatible finish and skip overlaps."
+        ],
+        "speech": [
+          "看竖线，它是房间重新空出的时刻。下一条预约如果从线之前开始，就发生冲突。恰在线上开始则能接上。",
+          "The vertical marker is the time at which the room becomes free. A booking starting before it conflicts. One starting exactly on the marker fits."
+        ],
+        "from": 3,
+        "to": 3
+      },
+      {
+        "title": ["延后第一场", "Extend the first booking"],
+        "caption": [
+          "改变一个结束时刻，重新排序后可能选中不同组合。",
+          "A new finish time can change the accepted combination."
+        ],
+        "speech": [
+          "拖长 A 场，让另一场抢先结束。把贪心选中的第一场换入任何最优方案，都不会比原来的第一场结束得晚，因此后续不会少留空间。",
+          "Stretch booking A until another one finishes first. Exchanging the first booking of an optimal schedule for the greedy choice leaves the room free at least as early."
+        ],
+        "from": 2,
+        "to": 7
+      }
+    ],
+    "article": {
+      "understand": [
+        "目标是最大化互不重叠的场次数。选择结束最早的可行场次，为以后的预约留下尽量宽的时间窗。",
+        "The objective is the largest number of compatible bookings. Choosing the earliest feasible finish leaves the widest possible window for later choices."
+      ],
+      "try": [
+        "改变 A 的结束时间，记录第一次改变入选名单的位置。",
+        "Move A’s finish and identify the first value at which the selected list changes."
+      ],
+      "deeper": [
+        "每场价值相同，端点相接算相容。若每场收益不同，最早结束贪心法不再保证收益最大。",
+        "Bookings have equal value and touching endpoints are compatible. Unequal rewards require a different optimization rule."
+      ]
+    }
+  },
+  {
+    "slug": "hanoi-recursion",
+    "title": ["汉诺塔递归", "Tower of Hanoi recursion"],
+    "question": [
+      "大盘为什么只动一次，小盘却反复搬？",
+      "Why does the biggest disk move once while smaller disks keep moving?"
+    ],
+    "summary": [
+      "跟踪最大盘移动前后的两段小塔搬运。",
+      "Follow the two smaller-tower transfers that surround the move of the largest disk."
+    ],
+    "control": ["盘片数量", "Number of disks"],
+    "min": 1,
+    "max": 5,
+    "initial": 4,
+    "step": 1,
+    "age": 10,
+    "aliases": [
+      ["汉诺塔", "递归", "最少步数"],
+      ["Towers of Hanoi", "recursion", "minimum moves"]
+    ],
+    "related": ["merge-sort", "heap-priority-queue"],
+    "sources": [
+      {
+        "title": "Jeff Erickson · Recursion",
+        "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["给大盘让路", "Uncover the largest disk"],
+        "caption": [
+          "大盘可动之前，上面的整座小塔必须搬开。",
+          "The entire smaller tower must move away before the largest disk."
+        ],
+        "speech": [
+          "三根柱子，每次只搬一个盘，大盘不能压在小盘上。要把最底下的大盘送到目标柱，先把上面的小塔搬到空闲的柱子。",
+          "Three pegs, one disk per move, and larger disks never rest on smaller ones. To send the base disk to its destination, first move the entire smaller tower onto the spare peg."
+        ],
+        "from": 4,
+        "to": 4
+      },
+      {
+        "title": ["越过中点", "Cross the middle move"],
+        "caption": [
+          "最大盘跨向目标柱，左右两段都是规模更小的同一问题。",
+          "The largest disk moves between two smaller tower transfers."
+        ],
+        "speech": [
+          "注意中央的一步。大盘只搬一次。现在把小塔从暂存柱搬到目标柱，使用的规则和刚才完全一样，只是柱子分工换了。",
+          "At the middle move, the largest disk crosses exactly once. Now move the smaller tower from storage onto it. The same rule applies, with the pegs in different roles."
+        ],
+        "from": 4,
+        "to": 4
+      },
+      {
+        "title": ["再添一个盘", "Add one more disk"],
+        "caption": [
+          "T(n)=2T(n−1)+1，最少步数随盘数翻倍再加一。",
+          "T(n)=2T(n−1)+1: double the smaller transfer and add one move."
+        ],
+        "speech": [
+          "从一个盘逐渐加到五个。原来整座小塔必须搬走一次，再搬回来一次，中间再插入大盘的一步。三根柱子时，这也是最少步数。",
+          "Add disks one at a time. The old tower must move off and then on again, with one base-disk move between. With three pegs, that recurrence also gives the minimum."
+        ],
+        "from": 1,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "把 n 个盘从一柱搬到另一柱，只需递归搬运 n−1 个盘、移动最大盘、再递归搬回小盘。",
+        "Transfer n−1 disks aside, move the largest disk, then transfer the smaller tower onto it."
+      ],
+      "try": [
+        "比较 3、4、5 个盘的总步数，并暂停到正中央的一步。",
+        "Compare totals for 3, 4 and 5 disks, then pause at the middle move."
+      ],
+      "deeper": [
+        "演示使用三根柱子，起点与终点都是完整有序塔。最少步数为 2 的 n 次方减一。",
+        "This version has three pegs and both endpoints are complete ordered towers. The minimum is two to the power n minus one."
+      ]
+    }
+  }
+]

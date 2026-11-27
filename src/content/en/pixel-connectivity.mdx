@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Color a foreground pixel and repeatedly visit its allowed neighbors. Every reachable foreground pixel belongs to that component.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the corner contacts with the distant island. Diagonal moves link the touching chain, but they still cannot jump across the gap.
+
+<h2 id="deeper">Where the model applies</h2>
+
+A breadth-first search labels a binary grid. Colors indicate component IDs; the assigned numbers reflect scan order.

@@ -1,0 +1,250 @@
+{
+  "insertion-sort": {
+    "label": ["一张牌要越过几张邻牌，才能归位？", "How many neighbors must a card cross?"],
+    "control": ["开头倒序的牌数", "Reversed prefix length"],
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [4, 4],
+      [4, 4],
+      [1, 6]
+    ]
+  },
+  "counting-sort": {
+    "label": ["只数出现次数，怎样还原次序？", "Can counts alone reconstruct sorted keys?"],
+    "control": ["数值 2 的份数", "Copies of key 2"],
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 2,
+    "stops": [
+      [2, 2],
+      [2, 2],
+      [0, 4]
+    ]
+  },
+  "radix-sort": {
+    "label": ["先按低位排，为什么高位一排就有序？", "Why sort the least significant digit first?"],
+    "control": ["可替换的键（十进制）", "Replacement key in decimal"],
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [5, 5],
+      [5, 5],
+      [0, 8]
+    ]
+  },
+  "prefix-sums": {
+    "label": [
+      "怎样只取两个刻度就算出一整段的和？",
+      "How can two readings total an entire interval?"
+    ],
+    "control": ["区间右端（不含）", "Right boundary, exclusive"],
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "initial": 6,
+    "stops": [
+      [6, 6],
+      [6, 6],
+      [2, 8]
+    ]
+  },
+  "fenwick-tree": {
+    "label": [
+      "为什么 7 格前缀只需要读取 3 个小计？",
+      "Why do seven cells need just three block reads?"
+    ],
+    "control": ["前缀格数", "Prefix length"],
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "initial": 7,
+    "stops": [
+      [7, 7],
+      [7, 7],
+      [1, 8]
+    ]
+  },
+  "segment-tree": {
+    "label": ["查一段最小值，哪些子树可以整棵跳过？", "Which subtrees can a range query skip?"],
+    "control": ["区间右端（不含）", "Right boundary, exclusive"],
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "initial": 7,
+    "stops": [
+      [7, 7],
+      [7, 7],
+      [2, 8]
+    ]
+  },
+  "prefix-trie": {
+    "label": ["输入前几个字母后，剩下哪些词有可能匹配？", "Which words survive as a prefix grows?"],
+    "control": ["输入 CARTS 的字母数", "Characters entered from CARTS"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [0, 2],
+      [2, 4],
+      [4, 5]
+    ]
+  },
+  "kmp-search": {
+    "label": ["失配时，哪些已读字符还能算数？", "Which matched characters survive a mismatch?"],
+    "control": ["文本中连续 AB 的组数", "AB pairs in the text"],
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [3, 3],
+      [3, 3],
+      [1, 5]
+    ]
+  },
+  "edit-distance": {
+    "label": [
+      "一个字母改写，何时会比删掉再插入更贵？",
+      "When does replacing a letter lose to deleting and inserting?"
+    ],
+    "control": ["替换一个字母的代价", "Cost of a substitution"],
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "initial": 1,
+    "stops": [
+      [1, 1],
+      [1, 1],
+      [1, 4]
+    ]
+  },
+  "longest-common-subsequence": {
+    "label": [
+      "保留原顺序却允许跳字，两个词能对齐多长？",
+      "How much can two strings share when gaps are allowed?"
+    ],
+    "control": ["读取第二串的字符数", "Characters read from the second string"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [2, 2],
+      [2, 5],
+      [0, 5]
+    ]
+  },
+  "kruskal-mst": {
+    "label": ["最便宜的连线为什么也可能被跳过？", "Why might a cheap connection be rejected?"],
+    "control": ["B–C 连线费用", "Cost of link B–C"],
+    "min": 1,
+    "max": 9,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [3, 3],
+      [3, 3],
+      [1, 9]
+    ]
+  },
+  "breadth-first-search": {
+    "label": [
+      "站站停的线路怎样找出最少换乘步数？",
+      "How many hops does it take to reach each stop?"
+    ],
+    "control": ["起点编号（A=0）", "Origin index (A=0)"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 0,
+    "stops": [
+      [0, 0],
+      [0, 0],
+      [0, 5]
+    ]
+  },
+  "floyd-cycle-detection": {
+    "label": [
+      "只记两个位置，可以发现链表绕回去了么？",
+      "Can two remembered positions reveal a loop?"
+    ],
+    "control": ["尾部回连编号（−1 断开）", "Tail target (−1 ends the list)"],
+    "min": -1,
+    "max": 5,
+    "step": 1,
+    "initial": 2,
+    "stops": [
+      [2, 2],
+      [2, 2],
+      [-1, 5]
+    ]
+  },
+  "sieve-eratosthenes": {
+    "label": ["为什么筛到平方根就可以停？", "Why can a prime sieve stop at the square root?"],
+    "control": ["筛选上限", "Upper bound"],
+    "min": 10,
+    "max": 36,
+    "step": 1,
+    "initial": 30,
+    "stops": [
+      [30, 30],
+      [30, 30],
+      [10, 36]
+    ]
+  },
+  "euclidean-algorithm": {
+    "label": [
+      "切掉整段后，为什么剩料仍能决定最大公约数？",
+      "Why does a leftover length preserve the greatest common divisor?"
+    ],
+    "control": ["第二根条的长度", "Second strip length"],
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "initial": 18,
+    "stops": [
+      [18, 18],
+      [18, 18],
+      [1, 24]
+    ]
+  },
+  "interval-scheduling": {
+    "label": [
+      "只用一间房，先接受谁能排进最多场？",
+      "Which booking leaves room for the most others?"
+    ],
+    "control": ["A 场结束时刻", "Finish time of booking A"],
+    "min": 2,
+    "max": 7,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [3, 3],
+      [3, 3],
+      [2, 7]
+    ]
+  },
+  "hanoi-recursion": {
+    "label": [
+      "大盘为什么只动一次，小盘却反复搬？",
+      "Why does the biggest disk move once while smaller disks keep moving?"
+    ],
+    "control": ["盘片数量", "Number of disks"],
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [4, 4],
+      [4, 4],
+      [1, 5]
+    ]
+  }
+}

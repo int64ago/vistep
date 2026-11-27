@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Each ideal switch connects its 2R arm to 0 or 4 V. Another 2R terminates the far end at ground. With all other switches set to zero, each extra stage toward the output adds a factor of one half.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the one-hot codes 0001, 0010, 0100 and 1000. Then predict the difference between 0111 and 1000.
+
+<h2 id="deeper">Model assumptions</h2>
+
+The four-bit unloaded ladder outputs reference voltage times code divided by 16. The model assumes exact resistors, ideal switches and high-impedance measurement and omits carry glitches and settling.

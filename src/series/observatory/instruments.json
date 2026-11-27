@@ -1,0 +1,274 @@
+{
+  "exoplanet-transit": {
+    "label": [
+      "星光只暗了一点，怎样量出行星的大小？",
+      "How can a tiny dip in starlight reveal a planet’s size?"
+    ],
+    "control": ["行星与恒星半径比", "Planet-to-star radius ratio"],
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01,
+    "initial": 0.12,
+    "stops": [
+      [0.12, 0.12],
+      [0.12, 0.12],
+      [0.12, 0.24]
+    ]
+  },
+  "stellar-radial-velocity": {
+    "label": [
+      "看不见行星，为什么仍能测到它牵动恒星？",
+      "How can an unseen planet move a stellar spectral line?"
+    ],
+    "control": ["轨道倾角", "Orbital inclination"],
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "initial": 65,
+    "stops": [
+      [90, 90],
+      [90, 90],
+      [90, 0]
+    ]
+  },
+  "point-microlensing": {
+    "label": [
+      "一颗暗天体经过前方，为什么背景星反而更亮？",
+      "Why can a dark foreground object brighten a background star?"
+    ],
+    "control": ["最近间距（爱因斯坦半径）", "Closest approach (Einstein radii)"],
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "initial": 0.5,
+    "stops": [
+      [1.4, 1.4],
+      [0.55, 0.55],
+      [1, 0.16]
+    ]
+  },
+  "apparent-retrograde": {
+    "label": [
+      "两颗行星都在向前转，火星为什么会在星空中倒退？",
+      "If both planets move forwards, how can Mars reverse in the sky?"
+    ],
+    "control": ["外行星轨道半径（AU）", "Outer orbital radius (AU)"],
+    "min": 1.25,
+    "max": 2.25,
+    "step": 0.01,
+    "initial": 1.52,
+    "stops": [
+      [1.52, 1.52],
+      [1.52, 1.52],
+      [1.52, 2.1]
+    ]
+  },
+  "synchronous-moon": {
+    "label": [
+      "如果月球总让同一面对着地球，它究竟转了几圈？",
+      "How much does a moon spin to keep one face towards its planet?"
+    ],
+    "control": ["每次公转的自转圈数", "Spins per orbit"],
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "initial": 1,
+    "stops": [
+      [0, 0],
+      [1, 1],
+      [1.5, 1.5]
+    ]
+  },
+  "polar-star-trails": {
+    "label": [
+      "同拍一小时，为什么靠近天极的星轨短得多？",
+      "Why does the same exposure draw shorter trails near the pole?"
+    ],
+    "control": ["曝光时长（小时）", "Exposure duration (hours)"],
+    "min": 0,
+    "max": 12,
+    "step": 0.1,
+    "initial": 4,
+    "stops": [
+      [0, 1],
+      [1, 6],
+      [6, 12]
+    ]
+  },
+  "solar-differential-rotation": {
+    "label": [
+      "同一条经线上的两个斑点，为何会渐渐错开？",
+      "Why do solar surface tracers drift apart in longitude?"
+    ],
+    "control": ["比较纬度（度）", "Comparison latitude (degrees)"],
+    "min": 0,
+    "max": 75,
+    "step": 1,
+    "initial": 55,
+    "stops": [
+      [0, 0],
+      [55, 55],
+      [15, 75]
+    ]
+  },
+  "dust-light-echo": {
+    "label": [
+      "静止的尘埃怎么会亮出一圈不断扩大的环？",
+      "How can stationary dust produce an expanding ring of light?"
+    ],
+    "control": ["尘层前景距离（光年）", "Foreground sheet distance (light-years)"],
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "initial": 1,
+    "stops": [
+      [1, 1],
+      [1, 1],
+      [0, 3]
+    ]
+  },
+  "pulsar-beam": {
+    "label": [
+      "连续照亮的一束光，为什么会被看成规律的脉冲？",
+      "How can a steady rotating beam produce distinct pulses?"
+    ],
+    "control": ["视线倾角（度）", "Viewing inclination (degrees)"],
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "initial": 45,
+    "stops": [
+      [45, 45],
+      [45, 45],
+      [45, 78]
+    ]
+  },
+  "mountain-roots": {
+    "label": [
+      "山顶高一公里，下面的地壳要加厚多少？",
+      "What crustal root supports a kilometre of mountain relief?"
+    ],
+    "control": ["山地高差（千米）", "Mountain relief (km)"],
+    "min": 0,
+    "max": 5,
+    "step": 0.1,
+    "initial": 3,
+    "stops": [
+      [0, 0],
+      [0, 3],
+      [3, 5]
+    ]
+  },
+  "magnetic-seafloor": {
+    "label": [
+      "大洋中脊两侧为何排着一对对镜像条带？",
+      "Why do matching magnetic stripes appear on both sides of a ridge?"
+    ],
+    "control": ["单侧扩张速度（千米/百万年）", "Half-spreading rate (km/Myr)"],
+    "min": 1,
+    "max": 5,
+    "step": 0.1,
+    "initial": 3,
+    "stops": [
+      [3, 3],
+      [3, 3],
+      [2, 5]
+    ]
+  },
+  "glacier-mass-budget": {
+    "label": [
+      "高处积雪、低处消融，整条冰川究竟在增重还是减重？",
+      "With snow above and melt below, does a glacier gain or lose mass?"
+    ],
+    "control": ["平衡线海拔（米）", "Equilibrium-line altitude (m)"],
+    "min": 1800,
+    "max": 3200,
+    "step": 25,
+    "initial": 2500,
+    "stops": [
+      [1800, 1800],
+      [1800, 2500],
+      [2500, 3200]
+    ]
+  },
+  "mountain-rain-shadow": {
+    "label": [
+      "同一团空气翻过山后，为何在原海拔变得更暖？",
+      "How can a parcel return to its starting elevation warmer than before?"
+    ],
+    "control": ["山顶高度（千米）", "Summit height (km)"],
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "initial": 2,
+    "stops": [
+      [0.6, 0.6],
+      [2, 2],
+      [2, 3]
+    ]
+  },
+  "rock-crosscutting": {
+    "label": [
+      "一条岩脉和四层岩石，能从切痕判断哪些先后？",
+      "What can a dike and four beds tell us about their relative ages?"
+    ],
+    "control": ["侵入前已形成的岩层数", "Beds present before intrusion"],
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [2, 2],
+      [2, 2],
+      [2, 4]
+    ]
+  },
+  "watershed-divide": {
+    "label": [
+      "两滴相隔很近的雨，怎么会走向不同出口？",
+      "How can neighbouring raindrops reach different outlets?"
+    ],
+    "control": ["落点横坐标", "Drop position"],
+    "min": -1,
+    "max": 1,
+    "step": 0.02,
+    "initial": 0.3,
+    "stops": [
+      [-0.4, -0.4],
+      [0.4, 0.4],
+      [-0.14, 0.14]
+    ]
+  },
+  "contour-spacing": {
+    "label": [
+      "地图上两根线挤得很近，怎样读出山坡有多陡？",
+      "How can spacing between map contours reveal a slope?"
+    ],
+    "control": ["坡度角（度）", "Slope angle (degrees)"],
+    "min": 20,
+    "max": 60,
+    "step": 1,
+    "initial": 35,
+    "stops": [
+      [25, 25],
+      [25, 55],
+      [55, 45]
+    ]
+  },
+  "soil-water-bucket": {
+    "label": [
+      "同一场雨，为何先几乎全被留下，后来却出现径流？",
+      "Why can identical rain first enter soil and later become runoff?"
+    ],
+    "control": ["降雨强度（毫米/小时）", "Rain intensity (mm/hour)"],
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "initial": 25,
+    "stops": [
+      [12, 12],
+      [40, 40],
+      [26, 26]
+    ]
+  }
+}

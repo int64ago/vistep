@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Buses alternate between four-minute gaps and L-minute gaps. Picking a gap gives the two types equal weight. Picking a uniform arrival time gives weight in proportion to duration.
+
+<h2 id="try">Make a prediction</h2>
+
+Set both gaps to four minutes and read the average wait. Set the long gap to twelve and compare the answer with half the mean scheduled gap.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The remaining wait decreases linearly to zero across each gap. Its area is half the squared gap. Dividing the two areas by the full cycle gives the wait for a uniform random arrival.

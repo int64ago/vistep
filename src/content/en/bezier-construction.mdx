@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Fix four control points. Average each neighboring pair with weights 1−t and t. Three successive levels give one point on the cubic.
+
+<h2 id="try">Make a prediction</h2>
+
+Set t to one half and check the three midpoints. Return it to zero and the first point at every level collapses onto the starting control point.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The two inner handles steer the curve and generally lie off it. Equal steps in t give equal parameter increments, which can cover different arc lengths.

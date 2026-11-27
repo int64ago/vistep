@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The example is an undirected connected weighted graph. The current tree and outside vertices define a cut. A lightest edge across that cut is safe to add to some minimum spanning tree.
+
+<h2 id="try">Make a prediction</h2>
+
+Rewind from one edge to zero and find why the weight-one edge starts out ineligible. Then predict the third edge added.
+
+<h2 id="deeper">Model assumptions</h2>
+
+A minimum spanning tree minimizes the cost of connecting the entire graph. Shortest paths from a particular source solve a different objective. Equal weights can yield several equally cheap trees.

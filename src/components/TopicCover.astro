@@ -1,4 +1,5 @@
 ---
+import { StudyCover, hasStudyCover } from '../series/StudyCover';
 import ChemPigmentChromatographyCover from './covers/ChemPigmentChromatographyCover.astro';
 import ChemHostGuestRecognitionCover from './covers/ChemHostGuestRecognitionCover.astro';
 import ChemCorrosionProtectionCover from './covers/ChemCorrosionProtectionCover.astro';
@@ -1640,5 +1641,6 @@ const adder = slug === 'binary-adder' ? fullAdder(1, 1) : null;
   {slug === 'chem-benzoic-recrystallization' && <ChemBenzoicRecrystallizationCover color={color} />}
   {slug === 'chem-corrosion-protection' && <ChemCorrosionProtectionCover color={color} />}
   {slug === 'chem-host-guest-recognition' && <ChemHostGuestRecognitionCover color={color} />}
+  {hasStudyCover(slug) && <StudyCover slug={slug} />}
   {slug === 'chem-pigment-chromatography' && <ChemPigmentChromatographyCover color={color} />}
 </svg>

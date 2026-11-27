@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+On a full array, allocate twice the capacity and copy the previous size, which is 1, 2, 4, 8, and so on. The geometric sum is less than twice the current number of items.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the operation at append eight with append nine, then calculate the average number of copies from the start.
+
+<h2 id="deeper">Model assumptions</h2>
+
+The model counts writes and copies of slots, ignoring allocation details and deep copies. The amortized bound describes total cost across a sequence, with occasional expensive individual operations.

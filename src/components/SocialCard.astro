@@ -5,14 +5,10 @@ import PrinterCover from './covers/PrinterCover.astro';
 import '../i18n/english';
 import { localizedTopic } from '../i18n';
 import { films, filmRunningTime } from '../data/films';
+import { fitSocialTitle } from '../lib/social-title';
 const { topic: source } = Astro.props;
 const topic = source ? localizedTopic(source, 'en') : undefined;
-const title = topic?.name ?? 'See how things work.';
-const lines: string[] = [];
-for (const word of title.split(' ')) {
-  if (!lines.length || lines.at(-1)!.length + word.length > 20) lines.push(word);
-  else lines[lines.length - 1] += ' ' + word;
-}
+const { lines, fontSize, letterSpacing } = fitSocialTitle(topic?.name ?? 'See how things work.');
 const object = !topic || ['bicycle', 'pendulum', 'jpeg'].includes(topic.slug);
 ---
 
@@ -28,7 +24,7 @@ const object = !topic || ['bicycle', 'pendulum', 'jpeg'].includes(topic.slug);
     >
     {
       lines.map((line, i) => (
-        <text x="60" y={260 + i * 65} font-size="51" letter-spacing="-2">
+        <text x="60" y={260 + i * 65} font-size={fontSize} letter-spacing={letterSpacing}>
           {line}
         </text>
       ))

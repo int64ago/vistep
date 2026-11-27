@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The encoders report identical angles and the estimator uses the same nominal radius for both. A biased physical right radius makes its actual travel per turn different. Track width is 0.5 m.
+
+<h2 id="try">Make a prediction</h2>
+
+For 6 m of nominal wheel travel, enlarge the right wheel by two percent. Inspect final heading and lateral offset, then reverse the bias to see which signs change.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The model assumes no slip or encoder noise and a constant radius error. Heading comes from differential travel divided by track width. Here the estimator always infers zero travel difference.

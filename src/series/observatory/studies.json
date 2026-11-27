@@ -1,0 +1,1430 @@
+[
+  {
+    "slug": "exoplanet-transit",
+    "title": ["行星凌星", "A planet crosses its star"],
+    "question": [
+      "星光只暗了一点，怎样量出行星的大小？",
+      "How can a tiny dip in starlight reveal a planet’s size?"
+    ],
+    "summary": [
+      "跟随行星的黑色剪影，把恒星被遮住的面积换算成光变曲线。",
+      "Follow the planet’s silhouette and turn the blocked area into a light curve."
+    ],
+    "control": ["行星与恒星半径比", "Planet-to-star radius ratio"],
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01,
+    "initial": 0.12,
+    "age": 10,
+    "aliases": [
+      ["凌星", "光变", "系外行星"],
+      ["transit", "light curve", "exoplanet"]
+    ],
+    "related": ["solar-eclipse", "stellar-radial-velocity"],
+    "sources": [
+      {
+        "title": "NASA — The Search for Other Earths",
+        "url": "https://science.nasa.gov/wp-content/uploads/2023/09/TheSearchforOtherEarths.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["星面之外", "Before contact"],
+        "caption": [
+          "剪影完全在星面外时，接收的光保持满格。",
+          "The light stays at its baseline before the silhouette touches the star."
+        ],
+        "speech": [
+          "先跟踪小圆盘的前缘。它已向恒星靠近，光度计却要等到两个圆盘相交才有反应。",
+          "Watch the leading edge of the dark disk. Its approach alone changes nothing on the photometer. The disks have to overlap."
+        ],
+        "from": 0.12,
+        "to": 0.12
+      },
+      {
+        "title": ["入凌到出凌", "A chord across the disk"],
+        "caption": [
+          "两圆的重叠面积先增大再减小，画出一次下凹。",
+          "The growing and shrinking overlap draws a dip in the light curve."
+        ],
+        "speech": [
+          "行星完全进入星面后，低谷变平。这里每一块星面一样亮，被挡面积相同时，失去的光也相同。",
+          "The flat floor starts once the whole planet fits inside the stellar disk. On this uniformly bright surface, equal hidden areas cost equal amounts of light."
+        ],
+        "from": 0.12,
+        "to": 0.12
+      },
+      {
+        "title": ["半径加倍", "Double the radius"],
+        "caption": [
+          "半径比从 0.12 加到 0.24，谷深从 1.44% 变成 5.76%。",
+          "Doubling the radius ratio multiplies the full-transit depth by four."
+        ],
+        "speech": [
+          "看中心时刻的光度。行星半径变成两倍，圆面积变成四倍。只有知道恒星半径，才可以把这个比例换成行星大小。",
+          "At mid-transit, twice the radius covers four times the area. Measuring the dip gives a ratio. A planet size in kilometres also needs the star’s radius."
+        ],
+        "from": 0.12,
+        "to": 0.24
+      }
+    ],
+    "article": {
+      "understand": [
+        "把无法分辨的星和行星看成一个光源。行星通过面向我们的星面时，少到达的光正好对应两圆重叠的亮面。",
+        "Even when the star and planet blur into a single point, the missing light carries information about how much of the stellar surface was hidden."
+      ],
+      "try": [
+        "改变半径比并比较满凌的谷深。把它设为零，轨迹仍在，整条光度曲线却回到基线。",
+        "Change the radius ratio and compare the flat troughs. Set it to zero to keep the same trajectory while removing the dip."
+      ],
+      "deeper": [
+        "模型取均匀亮度、中心弦和不发光的行星。满凌时相对光度为 1−k²，入凌和出凌用两圆交叠面积。真实恒星的临边昏暗会使谷底弯曲。",
+        "The model uses a central chord, a dark planet and uniform surface brightness. Full-transit flux is 1−k². Partial phases use circle intersection area. Stellar limb darkening can round the trough."
+      ]
+    }
+  },
+  {
+    "slug": "stellar-radial-velocity",
+    "title": ["恒星的速度摆动", "The wobble in a stellar spectrum"],
+    "question": [
+      "看不见行星，为什么仍能测到它牵动恒星？",
+      "How can an unseen planet move a stellar spectral line?"
+    ],
+    "summary": [
+      "把绕质心的恒星速度投影到视线，匹配谱线移动与正负速度。",
+      "Project the stellar velocity onto the line of sight and match it to a shifting absorption line."
+    ],
+    "control": ["轨道倾角", "Orbital inclination"],
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "initial": 65,
+    "age": 12,
+    "aliases": [
+      ["径向速度", "多普勒", "视向速度"],
+      ["radial velocity", "Doppler", "wobble"]
+    ],
+    "related": ["doppler", "exoplanet-transit"],
+    "sources": [
+      {
+        "title": "NASA — Exoplanet Detection: Radial Velocity Method",
+        "url": "https://science.nasa.gov/resource/exoplanet-detection-radial-velocity-method/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["共有的质心", "A shared centre"],
+        "caption": [
+          "恒星绕质心运动，每一圈都有靠近和远离的部分。",
+          "Around the barycentre, the star alternately approaches and recedes."
+        ],
+        "speech": [
+          "沿轨道追踪金色恒星。十字标记固定在质心，恒星的速度方向却不断转动。观测者只能测到其中的视线分量。",
+          "Follow the gold star around the fixed cross. Its velocity turns continuously, but the observer only measures the component along the line of sight."
+        ],
+        "from": 90,
+        "to": 90
+      },
+      {
+        "title": ["从速度到谱线", "A travelling line"],
+        "caption": [
+          "正的远离速度让同一条吸收线移向更长波长。",
+          "Positive recession shifts the same absorption line to longer wavelengths."
+        ],
+        "speech": [
+          "把移动的暗线和它的静止刻度比较。每一圈里谱线跨过中心两次，节拍给出周期，最大位移给出视向速度振幅。",
+          "Compare the moving line with its rest mark. It crosses twice per orbit. The repeated pattern gives the period, while the largest displacement measures the projected speed."
+        ],
+        "from": 90,
+        "to": 90
+      },
+      {
+        "title": ["转为正面看", "Turn it face-on"],
+        "caption": [
+          "正面观察时，恒星仍在转，视向速度振幅降到零。",
+          "A face-on orbit keeps moving while its radial-velocity signal vanishes."
+        ],
+        "speech": [
+          "把轨道倾角逐渐降到零。轨道看得更圆，谱线摆幅却消失了。同一颗恒星的真实运动可以有截然不同的投影。",
+          "As the orbit turns face-on, its projected shape grows rounder while the spectral wobble disappears. The same physical speed has a different projection."
+        ],
+        "from": 90,
+        "to": 0
+      }
+    ],
+    "article": {
+      "understand": [
+        "速度信号来自恒星绕系统质心的反射运动。给定方向的速度通过低速多普勒关系进入谱线的位置。",
+        "The planet and star orbit a common barycentre. The stellar reflex speed shifts its spectral line through the low-velocity Doppler relation."
+      ],
+      "try": [
+        "侧视时找出暗线离中心最远的两个时刻，再正面观察。画中的轨道半径保持固定，速度曲线的高度由倾角决定。",
+        "Find the two extreme line positions in the edge-on view, then turn the orbit face-on. The physical orbit stays fixed as the velocity amplitude changes."
+      ],
+      "deeper": [
+        "圆轨道的恒星速率取 30 m/s。观测速率振幅是 30 sin i，静止波长取 500 nm，波移符合 Δλ/λ=v/c。谱图故意展开了微小波移。",
+        "The circular example fixes stellar speed at 30 m/s and rest wavelength at 500 nm. The velocity amplitude is 30 sin i and Δλ/λ=v/c. The spectral display magnifies the tiny shifts."
+      ]
+    }
+  },
+  {
+    "slug": "point-microlensing",
+    "title": ["引力微透镜", "A passing gravitational lens"],
+    "question": [
+      "一颗暗天体经过前方，为什么背景星反而更亮？",
+      "Why can a dark foreground object brighten a background star?"
+    ],
+    "summary": [
+      "用爱因斯坦半径作尺，追踪两幅像的亮度之和。",
+      "Measure separation in Einstein radii and follow the combined brightness of two images."
+    ],
+    "control": ["最近间距（爱因斯坦半径）", "Closest approach (Einstein radii)"],
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05,
+    "initial": 0.5,
+    "age": 14,
+    "aliases": [
+      ["引力透镜", "放大率", "爱因斯坦半径"],
+      ["microlensing", "magnification", "Einstein radius"]
+    ],
+    "related": ["stellar-parallax", "exoplanet-transit"],
+    "sources": [
+      {
+        "title": "NASA — Gravitational microlensing",
+        "url": "https://science.nasa.gov/resource/gravitational-microlensing/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["远处的星", "Far from alignment"],
+        "caption": [
+          "偏离视线较远时，总亮度接近背景星的基线。",
+          "Well away from alignment, the total flux approaches its baseline."
+        ],
+        "speech": [
+          "留意前景透镜和背景星的相对位置。两个像分处透镜两侧，近透镜的那幅起初很暗。",
+          "Look for the two image positions on opposite sides of the lens. Far from alignment the inner image contributes very little to the measured light."
+        ],
+        "from": 1.4,
+        "to": 1.4
+      },
+      {
+        "title": ["掠过最近点", "Closest approach"],
+        "caption": [
+          "透镜靠近视线时，两幅像的合计亮度达到峰值。",
+          "The two images brighten to a combined peak at closest approach."
+        ],
+        "speech": [
+          "比较星像方向和下方的光变。引力把不同光路弯向我们；通常望远镜分不开两幅像，记录的是光通量之和。",
+          "The deflected paths arrive as two images. A telescope often cannot separate them, so the light curve records their sum as the lens slides past."
+        ],
+        "from": 0.55,
+        "to": 0.55
+      },
+      {
+        "title": ["更好的对齐", "A closer alignment"],
+        "caption": [
+          "缩小最近间距，固定基线上的峰更高、更尖。",
+          "A closer pass produces a taller, sharper peak above the same baseline."
+        ],
+        "speech": [
+          "保持横穿速度不动，只把路径挪近视线。峰值随最近间距迅速升高，而到达与离开两侧仍然对称。",
+          "Keep the crossing speed fixed and slide the path closer to alignment. The peak grows quickly, with matching wings before and after the encounter."
+        ],
+        "from": 1,
+        "to": 0.16
+      }
+    ],
+    "article": {
+      "understand": [
+        "图中位置是天球上的角位置，单位为爱因斯坦角半径。移动的点表示背景星相对于透镜的本来方向，两幅像的位置由同一个点透镜方程求出。",
+        "Positions are angles on the sky in Einstein-radius units. The source moves relative to the lens, and the point-lens equation yields two apparent image positions."
+      ],
+      "try": [
+        "把最近间距设为 1，中心时刻的放大率约 1.34。继续拉远，光度逐渐回到基线。",
+        "At a closest separation of one Einstein radius, peak magnification is approximately 1.34. Larger separations approach the unlensed baseline."
+      ],
+      "deeper": [
+        "采用匀速直线、点源、单个点质量和透明光路。A=(u²+2)/(u√(u²+4))。真实星面有有限角直径，源点完全对齐时点源近似失效。",
+        "A uniformly moving point source passes a single transparent point-mass lens. A=(u²+2)/(u√(u²+4)). Finite source size matters near perfect alignment."
+      ]
+    }
+  },
+  {
+    "slug": "apparent-retrograde",
+    "title": ["火星的视逆行", "When Mars appears to reverse"],
+    "question": [
+      "两颗行星都在向前转，火星为什么会在星空中倒退？",
+      "If both planets move forwards, how can Mars reverse in the sky?"
+    ],
+    "summary": [
+      "把地球与外行星连起来，将视线方向按日期逐点记下。",
+      "Join Earth to an outer planet and record the sightline at successive dates."
+    ],
+    "control": ["外行星轨道半径（AU）", "Outer orbital radius (AU)"],
+    "min": 1.25,
+    "max": 2.25,
+    "step": 0.01,
+    "initial": 1.52,
+    "age": 12,
+    "aliases": [
+      ["视逆行", "火星", "冲日"],
+      ["retrograde", "Mars", "opposition"]
+    ],
+    "related": ["kepler-orbits", "stellar-parallax"],
+    "sources": [
+      {
+        "title": "NASA — Mars in the Loop",
+        "url": "https://science.nasa.gov/image-article/apod-2025-may-30-mars-in-the-loop/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["两条顺行轨道", "Two prograde orbits"],
+        "caption": [
+          "内圈转得更快，地球从后面追上外行星。",
+          "The faster inner planet catches up with its neighbour."
+        ],
+        "speech": [
+          "圆环上两点都沿同一方向走。把眼睛放在地球上，所见的位置就由两点之间的连线决定。",
+          "Both dots orbit the Sun in the same sense. An observer on the inner planet looks along the line joining the dots."
+        ],
+        "from": 1.52,
+        "to": 1.52
+      },
+      {
+        "title": ["擦肩时刻", "Overtaking"],
+        "caption": [
+          "地球越过外行星时，视线扫过恒星背景的方向翻转。",
+          "At opposition the sightline sweeps backwards across the distant sky."
+        ],
+        "speech": [
+          "读一下视黄经曲线。在最靠近的这段日期，斜率变成负数，尽管两颗行星谁也没有掉头。",
+          "Read the apparent-longitude trace through the close pass. Its slope turns negative even though neither planet changes orbital direction."
+        ],
+        "from": 1.52,
+        "to": 1.52
+      },
+      {
+        "title": ["换一条外轨道", "A different orbit"],
+        "caption": [
+          "改变外轨道半径，会同时改变外行星速度和两次转折的位置。",
+          "Changing orbital radius changes the outer speed and the turning dates."
+        ],
+        "speech": [
+          "把外轨道移远。外行星要走得更慢，两次视运动停顿的位置也会改变；可以暂停在曲线的转折处核对。",
+          "Move the orbit outward. Its planet now travels more slowly, and the stationary points shift along the plotted calendar."
+        ],
+        "from": 1.52,
+        "to": 2.1
+      }
+    ],
+    "article": {
+      "understand": [
+        "本图把远方恒星当作固定坐标，只追踪黄经。曲线上的极值标出视运动停止的一瞬。",
+        "Distant stars supply a fixed reference for longitude. An extremum on the plotted track is an instant of stationary apparent motion."
+      ],
+      "try": [
+        "把半径调到接近地球轨道，检查冲日前后的斜率符号。",
+        "Select a nearby outer orbit and compare the signs of the slope before and near opposition."
+      ],
+      "deeper": [
+        "圆轨道、共面，周期按开普勒第三定律 P²=a³ 计算。模型能解释经度的倒退，真实二维回环还受轨道倾斜影响。",
+        "Circular coplanar orbits obey P²=a³ in years and AU. Longitude reversal is captured, while the full two-dimensional loop also involves orbital inclination."
+      ]
+    }
+  },
+  {
+    "slug": "synchronous-moon",
+    "title": ["月球的同面朝向", "The Moon’s familiar face"],
+    "question": [
+      "如果月球总让同一面对着地球，它究竟转了几圈？",
+      "How much does a moon spin to keep one face towards its planet?"
+    ],
+    "summary": [
+      "用一枚固定在月面的标记区分惯性方向与朝向地球的方向。",
+      "A fixed surface marker distinguishes orientation in space from orientation towards Earth."
+    ],
+    "control": ["每次公转的自转圈数", "Spins per orbit"],
+    "min": 0.0,
+    "max": 2.0,
+    "step": 0.05,
+    "initial": 1.0,
+    "age": 8,
+    "aliases": [
+      ["潮汐锁定", "同步自转", "月球背面"],
+      ["synchronous rotation", "tidal locking", "far side"]
+    ],
+    "related": ["moon-phases", "earth-day"],
+    "sources": [
+      {
+        "title": "NASA — Tidal Locking",
+        "url": "https://science.nasa.gov/moon/tidal-locking/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["保持空间朝向", "Hold orientation in space"],
+        "caption": [
+          "零自转时，表面标记固定朝向远星，半圈后背向地球。",
+          "With zero spin the spot faces a fixed star and turns away from Earth after half an orbit."
+        ],
+        "speech": [
+          "认准月面金点。无论月球走到哪里，金点都朝同一个空间方向；地球上的人却会看到它转到背面。",
+          "The gold spot always points in one direction in space. Move the moon halfway around and watch which hemisphere faces the planet."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["一转配一圈", "One spin per orbit"],
+        "caption": [
+          "自转与公转逐角同步，标记始终对准地心。",
+          "With synchronized angles, the spot keeps pointing towards the planet."
+        ],
+        "speech": [
+          "盯着金点和地心之间的细线。月球每走四分之一圈，标记在空间中也转过四分之一圈。",
+          "Follow the line from the spot to the planet. Every quarter of an orbit requires a quarter-turn in space to keep that line aimed inwards."
+        ],
+        "from": 1.0,
+        "to": 1.0
+      },
+      {
+        "title": ["多转半圈", "Half a turn too many"],
+        "caption": [
+          "每公转一圈自转一圈半，标记相对地球累积半圈偏差。",
+          "An extra half turn per orbit leaves the spot facing away at the end."
+        ],
+        "speech": [
+          "让月球回到出发位置。轨道闭合了，金点却指向相反一侧，显示每圈积累的姿态差。",
+          "The moon returns to the same place, but the spot points the other way. Position can repeat before orientation does."
+        ],
+        "from": 1.5,
+        "to": 1.5
+      }
+    ],
+    "article": {
+      "understand": [
+        "读图时在两种参照之间切换。金点是月面上的同一个地点；径向线每时每刻指向地心。",
+        "The dot belongs to the same patch of lunar ground throughout. The radial guide always points towards the planet."
+      ],
+      "try": [
+        "设为两圈自转。在一圈公转中，标记相对于地心方向转过几圈？",
+        "Select two spins per orbit. Count the turns made by the spot relative to the inward guide during one orbit."
+      ],
+      "deeper": [
+        "相对地心的角变化等于自转角减去公转角。这里取匀速圆轨道和垂直自转轴，省略月球天平动及达到锁定的潮汐演化。",
+        "Relative orientation changes by spin angle minus orbital angle. This circular model omits libration and the tidal evolution towards locking."
+      ]
+    }
+  },
+  {
+    "slug": "polar-star-trails",
+    "title": ["星轨的同心弧", "Star trails around the pole"],
+    "question": [
+      "同拍一小时，为什么靠近天极的星轨短得多？",
+      "Why does the same exposure draw shorter trails near the pole?"
+    ],
+    "summary": [
+      "让固定相机朝向天极，在同一次曝光里比较不同角距的弧长。",
+      "Point a fixed camera at the pole and compare trails from a single exposure."
+    ],
+    "control": ["曝光时长（小时）", "Exposure duration (hours)"],
+    "min": 0.0,
+    "max": 12.0,
+    "step": 0.1,
+    "initial": 4.0,
+    "age": 8,
+    "aliases": [
+      ["星轨", "长曝光", "天极"],
+      ["star trails", "exposure", "celestial pole"]
+    ],
+    "related": ["earth-day", "stellar-parallax"],
+    "sources": [
+      {
+        "title": "NASA — The Sky Turns Above Paranal",
+        "url": "https://science.nasa.gov/image-article/apod-2026-08-28-the-sky-turns-above-paranal/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["打开快门", "Open the shutter"],
+        "caption": [
+          "相机固定在地面，星点在感光面上开始描弧。",
+          "The camera stays fixed to the ground while each star begins to draw an arc."
+        ],
+        "speech": [
+          "找到靠近十字中心的星点，再找一颗远处的。快门保持打开，两个起点就被延展成两条弧线。",
+          "Pick one dot near the cross and one farther out. Holding the shutter open extends both starting positions into trails."
+        ],
+        "from": 0.0,
+        "to": 1.0
+      },
+      {
+        "title": ["相同的转角", "The same angle"],
+        "caption": [
+          "每条半径转过同样的角度，外圈扫出的弧更长。",
+          "Each radius sweeps the same angle, but an outer trail covers more distance."
+        ],
+        "speech": [
+          "把两道亮弧的起点和终点分别连回天极。夹角相同，远处星点在这段时间里要横过更多画面。",
+          "Imagine joining each trail’s endpoints to the pole. The angles match. At the larger image radius the endpoint travels farther."
+        ],
+        "from": 1.0,
+        "to": 6.0
+      },
+      {
+        "title": ["扩大曝光", "Lengthen exposure"],
+        "caption": [
+          "长曝光让弧继续延展，天极处的点仍固定。",
+          "Longer exposures extend the arcs while the pole itself stays fixed."
+        ],
+        "speech": [
+          "延长曝光到接近半个恒星日。每条弧都接近半圈，而转轴方向的点依旧停在中心。",
+          "Leave the shutter open for nearly half a sidereal day. The trails approach semicircles while the exact pole stays put."
+        ],
+        "from": 6.0,
+        "to": 12.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "面向天极时，平行于地球自转轴的方向投影在圆心。各星随地球的视运动绕同一点转动。",
+        "With a pole-centred camera, the direction of Earth’s axis projects to the centre. Apparent daily rotation carries every star around that point."
+      ],
+      "try": [
+        "把曝光减到零，再逐渐增加。固定一颗星，曝光加倍时它在底片上的弧长也加倍。",
+        "Begin with zero exposure and double it from a small value. The length of one star’s arc doubles as well."
+      ],
+      "deeper": [
+        "采用极轴对准的理想固定相机，恒星日取 23.934 小时。图中圆半径是像面坐标；真实摄影还受镜头投影、地平线与天气限制。",
+        "The ideal camera looks along the pole and uses a 23.934-hour sidereal day. Radii belong to the image plane. Real lenses, the horizon and weather limit an exposure."
+      ]
+    }
+  },
+  {
+    "slug": "solar-differential-rotation",
+    "title": ["太阳表面的差速自转", "A Sun with different rotation rates"],
+    "question": [
+      "同一条经线上的两个斑点，为何会渐渐错开？",
+      "Why do solar surface tracers drift apart in longitude?"
+    ],
+    "summary": [
+      "展开太阳表面，比较赤道和高纬度标记的经度相位。",
+      "Unroll the solar surface to compare an equatorial tracer with a higher-latitude tracer."
+    ],
+    "control": ["比较纬度（度）", "Comparison latitude (degrees)"],
+    "min": 0.0,
+    "max": 75.0,
+    "step": 1.0,
+    "initial": 55.0,
+    "age": 12,
+    "aliases": [
+      ["太阳黑子", "差速自转", "纬度"],
+      ["sunspots", "differential rotation", "solar latitude"]
+    ],
+    "related": ["earth-day", "polar-star-trails"],
+    "sources": [
+      {
+        "title": "NASA — COFFIES Drive Science Center",
+        "url": "https://science.nasa.gov/heliophysics/dsc/coffies/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["放在同一纬度", "Start on one latitude"],
+        "caption": [
+          "纬度相同时，两枚示踪标记保持同一经度。",
+          "At the same latitude the two tracers retain the same longitude."
+        ],
+        "speech": [
+          "取一片随太阳表面运动的标记作尺。先让两个标记都在赤道，它们会一起走完每一段经度。",
+          "Begin with two tracers at the equator. Their changing longitudes stay together through the full observing interval."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["移向高纬度", "Trace a higher latitude"],
+        "caption": [
+          "高纬标记的经度逐渐落后于赤道标记。",
+          "The higher-latitude tracer falls behind the equatorial one."
+        ],
+        "speech": [
+          "从同一经线重新出发。赤道标记先走到下一条经线，较高纬度的标记还没有到，间距随时间累积。",
+          "Start again from one meridian. The equatorial marker reaches the next longitude first, and the drift accumulates over time."
+        ],
+        "from": 55.0,
+        "to": 55.0
+      },
+      {
+        "title": ["比较同一天", "Compare at one epoch"],
+        "caption": [
+          "固定观测天数，纬度越高，示例中的经度差越大。",
+          "At a fixed epoch the model predicts a larger drift at higher latitude."
+        ],
+        "speech": [
+          "这次不让日历前进，只抬高比较纬度。两点的末位置显示同一时间段内多走或少走的经度。",
+          "Freeze the calendar and vary only the tracer latitude. The final longitudes show the difference accumulated over an identical interval."
+        ],
+        "from": 15.0,
+        "to": 75.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "太阳表面是流动的等离子体，不能给整个表面指定一个唯一的自转周期。展开图上的斜率表示经度推进的速度。",
+        "The solar surface is flowing plasma. A single rotation period cannot describe every latitude. The drift is measured in longitude."
+      ],
+      "try": [
+        "把纬度调回零，让两条经度读数重合，再比较 30 度及 60 度处的累积差。",
+        "Return to the equator to recover identical longitude readings. Compare the accumulated offset at 30 and 60 degrees."
+      ],
+      "deeper": [
+        "教学律 ω=14.4−2.8sin²φ 度/天，描述相对远星的表面转动趋势。系数取整数近似，固定标记不衰减，不预测某个真实黑子的轨迹。",
+        "The illustrative sidereal law is ω=14.4−2.8sin²φ degrees per day. Fixed tracers ignore spot evolution; the coefficients approximate the latitude trend."
+      ]
+    }
+  },
+  {
+    "slug": "dust-light-echo",
+    "title": ["尘埃中的光回声", "A light echo in dust"],
+    "question": [
+      "静止的尘埃怎么会亮出一圈不断扩大的环？",
+      "How can stationary dust produce an expanding ring of light?"
+    ],
+    "summary": [
+      "将一片前景尘埃与同一到达时差对应起来，比较直达光和散射光的路程。",
+      "Intersect a foreground dust sheet with light paths of equal arrival delay."
+    ],
+    "control": ["尘层前景距离（光年）", "Foreground sheet distance (light-years)"],
+    "min": 0.0,
+    "max": 3.0,
+    "step": 0.05,
+    "initial": 1.0,
+    "age": 14,
+    "aliases": [
+      ["光回声", "星际尘埃", "光程差"],
+      ["light echo", "dust", "arrival delay"]
+    ],
+    "related": ["lidar-ranging", "point-microlensing"],
+    "sources": [
+      {
+        "title": "NASA — Dissecting a Light Echo",
+        "url": "https://science.nasa.gov/photojournal/dissecting-a-light-echo/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["直达的闪光", "The direct flash"],
+        "caption": [
+          "从恒星直达的光最早到达，定义观测时钟的零点。",
+          "The direct flash arrives first and sets the observing clock to zero."
+        ],
+        "speech": [
+          "沿中心线看恒星和前景尘层。一束光直达我们，绕去尘埃再散入视线的光需要走更长的路。",
+          "The central ray takes the direct route. A ray scattered by dust away from that line has an extra detour."
+        ],
+        "from": 1.0,
+        "to": 1.0
+      },
+      {
+        "title": ["逐圈到达", "Rings arrive in order"],
+        "caption": [
+          "时差增加时，满足相同光程差的位置落在更大的圆上。",
+          "At a later delay, equal-length detours intersect the sheet in a larger circle."
+        ],
+        "speech": [
+          "注意亮点换了位置，尘层没有移动。把剖面绕视线旋转，这对亮点对应的就是天球上的整圈。",
+          "The illuminated points change even though the dust stays in place. Rotate the cross-section about the sightline to recover the whole ring."
+        ],
+        "from": 1.0,
+        "to": 1.0
+      },
+      {
+        "title": ["改变尘层位置", "Move the dust sheet"],
+        "caption": [
+          "在同一观测时差下，前景尘层越靠近观察者，环的物理半径越大。",
+          "At fixed delay a sheet farther in front of the star has a larger physical ring."
+        ],
+        "speech": [
+          "固定收到闪光后的时间，只移动示意的尘层。亮环的半径随之改变，说明形状同时编码了路程和尘层位置。",
+          "Keep the observed delay fixed and move the dust sheet. Ring radius depends on both the delay and the sheet’s location."
+        ],
+        "from": 0.0,
+        "to": 3.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "直达光和散射光来自同一次短闪。图中的圆代表在这一时刻被我们看到的散射位置，圆上各处具有相等的额外路程。",
+        "A single flash supplies both direct and scattered light. Each position on the ring adds the same distance to the path towards us."
+      ],
+      "try": [
+        "固定延迟为一年时，把尘层放回恒星平面，环半径应为一光年。",
+        "With a one-year delay, put the sheet in the stellar plane. The ring radius should be one light-year."
+      ],
+      "deeper": [
+        "观察者很远，光速取每年一光年。前景距离 z、额外路程 d 满足 r²=d²+2zd。忽略尘层厚度、吸收及散射相函数。",
+        "A distant observer sees r²=d²+2zd for sheet distance z and excess path d. The thin-sheet model neglects absorption and angle-dependent scattering."
+      ]
+    }
+  },
+  {
+    "slug": "pulsar-beam",
+    "title": ["脉冲星的灯塔束", "A pulsar’s lighthouse beam"],
+    "question": [
+      "连续照亮的一束光，为什么会被看成规律的脉冲？",
+      "How can a steady rotating beam produce distinct pulses?"
+    ],
+    "summary": [
+      "在旋转相位上标出磁轴与视线的夹角，再记录波束扫过的时段。",
+      "Track the angle between magnetic axis and sightline to recover the pulse profile."
+    ],
+    "control": ["视线倾角（度）", "Viewing inclination (degrees)"],
+    "min": 0.0,
+    "max": 90.0,
+    "step": 1.0,
+    "initial": 45.0,
+    "age": 12,
+    "aliases": [
+      ["脉冲星", "中子星", "灯塔效应"],
+      ["pulsar", "neutron star", "lighthouse"]
+    ],
+    "related": ["polar-star-trails", "resonance"],
+    "sources": [
+      {
+        "title": "NASA — Pulsars",
+        "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["固定一根磁轴", "Tilt the magnetic axis"],
+        "caption": [
+          "磁轴偏离自转轴，旋转时束心描出一个圆。",
+          "A tilted magnetic axis carries the beam centre around a small circle."
+        ],
+        "speech": [
+          "俯视自转轴，留意那颗沿圆环运动的亮点。它是波束所指的方向，每圈都会回到同一位置。",
+          "Look down the spin axis. The bright dot marks the beam direction, tracing a closed circle on the sky once per turn."
+        ],
+        "from": 45.0,
+        "to": 45.0
+      },
+      {
+        "title": ["扫过观察者", "Sweep across the observer"],
+        "caption": [
+          "视线靠近束心时，接收曲线出现一个尖峰。",
+          "A close pass across the sightline produces a pulse."
+        ],
+        "speech": [
+          "固定的十字是一个观察者的视线。束心到它最近时信号最强；转过这一小段角度后，信号就迅速衰减。",
+          "The fixed cross marks the observer. Reception peaks when the beam comes closest, then fades as rotation carries the beam away."
+        ],
+        "from": 45.0,
+        "to": 45.0
+      },
+      {
+        "title": ["错过波束", "Miss the beam"],
+        "caption": [
+          "移开观察方向，脉冲衰减，而自转周期保持不变。",
+          "Changing the line of sight weakens the pulse without changing the period."
+        ],
+        "speech": [
+          "把观察者移到波束扫不到的方向。星仍然转动，但接收曲线几乎变平；看见脉冲还取决于我们站在哪里。",
+          "Move the observer well away from the beam’s circle. The star keeps spinning, yet the nearly flat signal reveals how strongly detection depends on viewpoint."
+        ],
+        "from": 45.0,
+        "to": 78.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "用方向图比较视线和磁轴。磁轴与旋转轴成 45 度，随自转描圆。",
+        "Compare the observer and the magnetic pole on a directional map. The pole circles the spin axis at a fixed tilt of 45 degrees."
+      ],
+      "try": [
+        "令视线位于转轴上，转动一圈后看信号会不会周期起伏。",
+        "Put the observer on the spin axis. Check whether a full turn can change the received signal."
+      ],
+      "deeper": [
+        "仅模拟单极高斯波束，角宽标准差 8 度，强度随真实球面夹角变化。方向图用极距作半径，不代表星体的空间大小。",
+        "A single Gaussian beam has angular width σ=8°. Intensity uses spherical angular separation. The polar map places directions by angular distance, not spatial size."
+      ]
+    }
+  },
+  {
+    "slug": "mountain-roots",
+    "title": ["山脉下面的地壳根", "The crustal root of a mountain"],
+    "question": [
+      "山顶高一公里，下面的地壳要加厚多少？",
+      "What crustal root supports a kilometre of mountain relief?"
+    ],
+    "summary": [
+      "比较补偿深度以上的两列岩石，找出山地多出的地壳与少掉的地幔。",
+      "Balance two rock columns by exchanging dense mantle for lighter crust."
+    ],
+    "control": ["山地高差（千米）", "Mountain relief (km)"],
+    "min": 0.0,
+    "max": 5.0,
+    "step": 0.1,
+    "initial": 3.0,
+    "age": 12,
+    "aliases": [
+      ["地壳均衡", "山根", "艾里模型"],
+      ["isostasy", "crustal root", "Airy"]
+    ],
+    "related": ["buoyancy", "plate-boundaries"],
+    "sources": [
+      {
+        "title": "MIT — Isostasy laboratory",
+        "url": "https://web.mit.edu/12.001/Archive2010/Lab%205/Lab5c_isostasy_handout.pdf"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["并排的岩柱", "Two reference columns"],
+        "caption": [
+          "平地上，两列岩石在同一补偿深度具有相同的柱质量。",
+          "At zero relief both columns contain equal masses above the compensation depth."
+        ],
+        "speech": [
+          "选中山地和参考地的两条竖线。先让地面一样高，地壳与地幔交界面也齐平，两列岩石给底部同样的负载。",
+          "Compare columns beneath the hill site and the plain. Start with level ground and a level crustal base, so their loads match."
+        ],
+        "from": 0.0,
+        "to": 0.0
+      },
+      {
+        "title": ["把界面压深", "Lower the crustal base"],
+        "caption": [
+          "轻地壳向下取代密地幔，补偿地面以上新增的质量。",
+          "A deeper root replaces denser mantle to offset the mountain’s extra mass."
+        ],
+        "speech": [
+          "上方增加了一小段山体，下方却多出更深的地壳根。替换地幔时每公里只省下两种岩石的密度差。",
+          "The new mountain is modest compared with its root. Each kilometre of replacement saves only the difference between mantle and crustal density."
+        ],
+        "from": 0.0,
+        "to": 3.0
+      },
+      {
+        "title": ["检验比例", "Test the ratio"],
+        "caption": [
+          "此组密度下，地形每升高 1 千米，山根加深 4.5 千米。",
+          "For these densities one kilometre of relief needs 4.5 kilometres of root."
+        ],
+        "speech": [
+          "提高山顶，再对照水平参考界面。地面起伏和根深成正比，两条柱的质量仍然相等。",
+          "Raise the summit and compare its base with the flat reference interface. Relief and root depth scale together while the column masses stay equal."
+        ],
+        "from": 3.0,
+        "to": 5.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "艾里均衡认为不同位置到固定补偿深度的单位面积质量相同。高地的多余质量靠较深的低密度地壳补偿。",
+        "Airy isostasy equalizes mass per unit area above a compensation depth. Extra mass at the surface is balanced by a low-density root."
+      ],
+      "try": [
+        "把高差从两千米加至四千米，比较剖面上山根相对参考界面的深度。",
+        "Raise relief from two to four kilometres and compare root depths below the original boundary."
+      ],
+      "deeper": [
+        "地壳取 2700、地幔取 3300 kg/m³，根深 r=hρc/(ρm−ρc)。局部均衡忽略岩石圈挠曲与侧向应力。",
+        "With crust at 2700 and mantle at 3300 kg/m³, r=hρc/(ρm−ρc). The local balance omits lithospheric flexure and lateral stress."
+      ]
+    }
+  },
+  {
+    "slug": "magnetic-seafloor",
+    "title": ["海底的磁条带", "The seafloor’s magnetic tape"],
+    "question": [
+      "大洋中脊两侧为何排着一对对镜像条带？",
+      "Why do matching magnetic stripes appear on both sides of a ridge?"
+    ],
+    "summary": [
+      "在脊轴生成带有当时极性的洋壳，再按年龄与扩张速度定位。",
+      "Make crust with the current polarity and carry it outward at the spreading rate."
+    ],
+    "control": ["单侧扩张速度（千米/百万年）", "Half-spreading rate (km/Myr)"],
+    "min": 1.0,
+    "max": 5.0,
+    "step": 0.1,
+    "initial": 3.0,
+    "age": 10,
+    "aliases": [
+      ["海底扩张", "古地磁", "大洋中脊"],
+      ["seafloor spreading", "magnetic stripes", "palaeomagnetism"]
+    ],
+    "related": ["plate-boundaries", "rock-crosscutting"],
+    "sources": [
+      {
+        "title": "USGS — Developing the theory",
+        "url": "https://pubs.usgs.gov/gip/dynamic/developing.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["记录当时的磁场", "Record at the ridge"],
+        "caption": [
+          "新岩石在脊轴处记录冷却时的磁场极性。",
+          "Cooling crust captures the field polarity at the ridge."
+        ],
+        "speech": [
+          "追踪脊轴刚刚形成的那一条窄带。之后磁场即使反转，已经冷却的那条带仍保留原来的颜色。",
+          "Follow a narrow band as it forms. A later reversal changes the colour of newly born crust, while the old band keeps its original polarity."
+        ],
+        "from": 3.0,
+        "to": 3.0
+      },
+      {
+        "title": ["向两边带走", "Carry the record outward"],
+        "caption": [
+          "同龄岩石以相反方向离开脊轴，在两边留下配对的条带。",
+          "Coeval crust travels in opposite directions, leaving matched stripes."
+        ],
+        "speech": [
+          "找出颜色转折的一对边界。它们到轴的距离相同，因为两边用了同一个形成时刻和扩张速率。",
+          "Pick a pair of colour boundaries. Their distances from the ridge match because they share a birth time and equal half-spreading rates."
+        ],
+        "from": 3.0,
+        "to": 3.0
+      },
+      {
+        "title": ["把时间换成距离", "Convert time to distance"],
+        "caption": [
+          "持续时间相同的极性期，在较快扩张时留下更宽的条带。",
+          "The same polarity interval makes a wider band when spreading is faster."
+        ],
+        "speech": [
+          "固定反转时间表，再把扩张速度调高。每条带都变宽，颜色的先后次序与轴两侧的对称性却保留着。",
+          "Keep the reversal history fixed and increase the spreading speed. Widths expand together while the ordering and symmetry remain."
+        ],
+        "from": 2.0,
+        "to": 5.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "条带的正反极性是冷却岩石的磁化方向，岩块离脊越远，形成年龄越大。",
+        "Stripe polarity represents magnetization frozen in cooling rock. Age increases with distance from the ridge axis."
+      ],
+      "try": [
+        "观察持续半个百万年的色带，改变速率后，用带宽除以速率核对它的持续时间。",
+        "Pick a half-million-year interval and divide its width by the chosen rate to recover its duration."
+      ],
+      "deeper": [
+        "单侧距离 d=vt。两侧匀速对称生成；极性切换表为教学用合成序列，不代表已定年的真实倒转年表。",
+        "Each flank follows d=vt. The example assumes symmetric constant rates and uses a synthetic reversal schedule rather than a dated geomagnetic timescale."
+      ]
+    }
+  },
+  {
+    "slug": "glacier-mass-budget",
+    "title": ["冰川的年度质量账", "A glacier’s annual mass budget"],
+    "question": [
+      "高处积雪、低处消融，整条冰川究竟在增重还是减重？",
+      "With snow above and melt below, does a glacier gain or lose mass?"
+    ],
+    "summary": [
+      "把同一条冰川分成等面积带，合计每带一年净水当量。",
+      "Sum the annual water-equivalent balance over equal-area elevation bands."
+    ],
+    "control": ["平衡线海拔（米）", "Equilibrium-line altitude (m)"],
+    "min": 1800.0,
+    "max": 3200.0,
+    "step": 25.0,
+    "initial": 2500.0,
+    "age": 12,
+    "aliases": [
+      ["冰川", "物质平衡", "平衡线"],
+      ["glacier", "mass balance", "equilibrium line"]
+    ],
+    "related": ["latent-heat", "mountain-rain-shadow"],
+    "sources": [
+      {
+        "title": "USGS — Mass Balance Methods",
+        "url": "https://www.usgs.gov/programs/climate-research-and-development-program/science/mass-balance-methods-measuring-glacier"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["在各高度立桩", "Read elevation stakes"],
+        "caption": [
+          "当地海拔高于平衡线，示例中的测点全年净积累。",
+          "In this model, stakes above the equilibrium line show annual gains."
+        ],
+        "speech": [
+          "跟踪一根标桩。它的正负记录是一整年降雪和消融的净差，颜色沿高度带逐渐变化。",
+          "Follow one stake. Its signed annual balance combines accumulation and ablation, and changes from one elevation band to the next."
+        ],
+        "from": 1800.0,
+        "to": 1800.0
+      },
+      {
+        "title": ["从局部到全局", "Add the bands"],
+        "caption": [
+          "等面积带逐项相加；有的区段增厚，冰川平均值仍可能为零。",
+          "Equal-area bands add up; local gains can coexist with zero glacier-wide balance."
+        ],
+        "speech": [
+          "把平衡线移到冰川中段。数一数正负两侧的柱长，每一块代表相同的面积，所以可以直接求平均。",
+          "Move the equilibrium line into the middle. Each band represents the same area, so its signed water-equivalent balance carries equal weight."
+        ],
+        "from": 1800.0,
+        "to": 2500.0
+      },
+      {
+        "title": ["抬高平衡线", "Lift the equilibrium line"],
+        "caption": [
+          "平衡线上升后，更多测点转为净损失，整条冰川的年度账变负。",
+          "A higher equilibrium line shifts more stakes into loss and lowers the total."
+        ],
+        "speech": [
+          "现在让平衡线上移。原来略有积累的标桩转为消融，原来就亏损的标桩亏得更多。",
+          "Raise the boundary. Some formerly positive stakes turn negative, while already negative stakes register larger losses."
+        ],
+        "from": 2500.0,
+        "to": 3200.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "年度表面质量平衡是积累减消融。水当量把不同密度的雪和冰换成可加的水深。",
+        "Annual surface mass balance sums gains and losses. Water equivalent puts snow and ice of differing densities on a common scale."
+      ],
+      "try": [
+        "在 2500 米附近改变平衡线，找出全冰川平均为零的设置。",
+        "Adjust the equilibrium line around 2500 metres until the glacier-wide annual balance reaches zero."
+      ],
+      "deeper": [
+        "九个等面积带中心位于 1900 至 3100 米。年平衡梯度取每升高一百米增加 0.4 米水当量，忽略冰流、崩解与底部变化。",
+        "Nine equal-area bands range from 1900 to 3100 m. The annual balance gradient is 0.4 m water equivalent per 100 m elevation. Flow, calving and basal balance are omitted."
+      ]
+    }
+  },
+  {
+    "slug": "mountain-rain-shadow",
+    "title": ["雨影与越山气流", "A mountain’s rain shadow"],
+    "question": [
+      "同一团空气翻过山后，为何在原海拔变得更暖？",
+      "How can a parcel return to its starting elevation warmer than before?"
+    ],
+    "summary": [
+      "追踪空气团沿山坡的温度，标出达到凝结高度后冷却速率的变化。",
+      "Track a parcel over a ridge and mark where condensation changes its cooling rate."
+    ],
+    "control": ["山顶高度（千米）", "Summit height (km)"],
+    "min": 0.0,
+    "max": 3.0,
+    "step": 0.05,
+    "initial": 2.0,
+    "age": 12,
+    "aliases": [
+      ["焚风", "雨影", "地形抬升"],
+      ["rain shadow", "foehn", "orographic lift"]
+    ],
+    "related": ["dew-point", "adiabatic-compression"],
+    "sources": [
+      {
+        "title": "NOAA — Adiabatic lapse rates",
+        "url": "https://marine.weather.gov/glossary.php?word=adiabatic"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["一座低山", "A low ridge"],
+        "caption": [
+          "低于凝结高度时，空气上升冷却和下沉增温相抵。",
+          "Below the condensation level, ascent cooling cancels descent warming."
+        ],
+        "speech": [
+          "从迎风谷底出发，在背风谷底查看温度。一路保持未饱和，上坡损失几度，下坡就恢复几度。",
+          "Follow the parcel from one valley to the next. While it stays unsaturated, descent reverses the cooling of ascent."
+        ],
+        "from": 0.6,
+        "to": 0.6
+      },
+      {
+        "title": ["越过云底", "Rise past cloud base"],
+        "caption": [
+          "越过凝结高度后，凝结释放潜热，上升冷却变慢。",
+          "Above cloud base, condensation releases latent heat and slows cooling."
+        ],
+        "speech": [
+          "停在空气团跨过一公里高度的位置。温度仍在下降，但坡度变缓；模型让凝结出的水离开空气团。",
+          "Pause as the parcel crosses one kilometre. It still cools, now more slowly. In this example condensed water falls out of the parcel."
+        ],
+        "from": 2.0,
+        "to": 2.0
+      },
+      {
+        "title": ["下沉到同海拔", "Descend to the valley"],
+        "caption": [
+          "背风侧按干绝热率增温，抵达谷底时比出发时更暖。",
+          "Dry descent warms the parcel to a higher final valley temperature."
+        ],
+        "speech": [
+          "比较山体两端的温度。抬高超过云底的那一段山坡，两谷之间的温差会扩大。",
+          "Compare the temperatures at equal elevations. Increasing the part of the ridge above cloud base increases the final difference."
+        ],
+        "from": 2.0,
+        "to": 3.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "地形迫使一团空气上升，气压下降使它膨胀冷却。达到饱和后，水汽凝结并释放潜热。",
+        "Forced ascent lowers parcel pressure, allowing expansion and cooling. Once saturated, condensation releases latent heat."
+      ],
+      "try": [
+        "在一公里上下微调山高。找出背风谷底开始比迎风谷底更暖的临界点。",
+        "Vary summit height just below and above one kilometre. Locate where a valley-to-valley temperature difference first appears."
+      ],
+      "deeper": [
+        "初温 20°C，指定云底为 1 km。干绝热率 9.8°C/km，湿绝热率以 6°C/km 示范；假定凝结水完全移除，下沉无蒸发。实际湿绝热率随状态改变。",
+        "Start at 20°C with a prescribed 1 km cloud base. Use 9.8°C/km dry and an illustrative 6°C/km moist. All condensate falls out and descent is dry; real moist rates vary."
+      ]
+    }
+  },
+  {
+    "slug": "rock-crosscutting",
+    "title": ["从岩脉切痕读年代", "Dating a rock cross-cut"],
+    "question": [
+      "一条岩脉和四层岩石，能从切痕判断哪些先后？",
+      "What can a dike and four beds tell us about their relative ages?"
+    ],
+    "summary": [
+      "改变侵入事件出现的时序，追踪切穿和覆盖这两类证据。",
+      "Shift the intrusion in a deposition sequence and compare cut beds with covering beds."
+    ],
+    "control": ["侵入前已形成的岩层数", "Beds present before intrusion"],
+    "min": 1.0,
+    "max": 4.0,
+    "step": 1.0,
+    "initial": 3.0,
+    "age": 10,
+    "aliases": [
+      ["切割关系", "相对年代", "侵入岩"],
+      ["cross-cutting", "dike", "relative dating"]
+    ],
+    "related": ["magnetic-seafloor", "plate-boundaries"],
+    "sources": [
+      {
+        "title": "NPS — Cross-cutting relationships",
+        "url": "https://www.nps.gov/articles/geologic-principles-cross-cutting-relationships.htm"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先沉积", "Deposit the beds"],
+        "caption": [
+          "先形成的岩层保留上下叠置关系。",
+          "Deposition leaves older beds beneath younger beds."
+        ],
+        "speech": [
+          "从最底层开始，跟住每一层出现的次序。到岩脉侵入时，已经存在的岩层构成它能切穿的材料。",
+          "Start at the bottom and watch the beds appear. Only layers already in place can be cut by the upcoming intrusion."
+        ],
+        "from": 2.0,
+        "to": 2.0
+      },
+      {
+        "title": ["岩脉贯入", "Intrude the dike"],
+        "caption": [
+          "岩脉切过先前岩层，却停在随后沉积的盖层之下。",
+          "The dike cuts existing beds and ends beneath the later cover."
+        ],
+        "speech": [
+          "找出斜向岩脉的尖端。它穿过的岩层都比它老；这里后来的沉积物完整盖住被切过的界面。",
+          "Locate the dike tip. Every bed it penetrates predates it, and the later cover seals the cut surface in this sequence."
+        ],
+        "from": 2.0,
+        "to": 2.0
+      },
+      {
+        "title": ["交换事件次序", "Reorder the event"],
+        "caption": [
+          "让侵入晚些发生，新增被切穿的岩层，可检验对先后的判断。",
+          "A later intrusion cuts more layers, changing the relative-age evidence."
+        ],
+        "speech": [
+          "依次推迟侵入时刻，再数一遍被切的层数。没有给出任何年数，仍能排出有证据支持的先后顺序。",
+          "Delay the intrusion and recount the cut layers. No numerical ages were supplied, yet the exposed contacts still constrain the order."
+        ],
+        "from": 2.0,
+        "to": 4.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "叠置原理给出未倒转沉积层之间的顺序。切割关系把侵入事件插进这一顺序。",
+        "Superposition orders an undisturbed stack. Cross-cutting adds the intrusion to that relative sequence."
+      ],
+      "try": [
+        "把侵入安排在第一层之后与第四层之后，比较同一条岩脉穿过哪些界面。",
+        "Place the intrusion after bed one and then after bed four. Compare which interfaces the same dike crosses."
+      ],
+      "deeper": [
+        "剖面指定每次侵入都贯穿当时已有的全部地层并到达当时地表。真实地下停止的岩脉单凭尖端高度不能证明上覆层形成更晚。",
+        "Here the dike always reaches the surface of its time and is later buried. A real dike that stops underground cannot, from tip height alone, date the overlying beds."
+      ]
+    }
+  },
+  {
+    "slug": "watershed-divide",
+    "title": ["一滴水选择哪条河", "On opposite sides of a divide"],
+    "question": [
+      "两滴相隔很近的雨，怎么会走向不同出口？",
+      "How can neighbouring raindrops reach different outlets?"
+    ],
+    "summary": [
+      "把落点移过山脊，沿同一地形的最陡下降方向追踪地表径流。",
+      "Move a drop across a ridge and follow steepest descent on one fixed terrain."
+    ],
+    "control": ["落点横坐标", "Drop position"],
+    "min": -1.0,
+    "max": 1.0,
+    "step": 0.02,
+    "initial": 0.3,
+    "age": 10,
+    "aliases": [
+      ["分水岭", "流域", "径流"],
+      ["drainage divide", "watershed", "runoff"]
+    ],
+    "related": ["contour-spacing", "plate-boundaries"],
+    "sources": [
+      {
+        "title": "USGS — Drainage Area",
+        "url": "https://water.usgs.gov/themes/hydrofabric/drainage-area/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["沿坡落下", "Follow the slope"],
+        "caption": [
+          "脊线一侧的地表水顺着坡面进入该侧出口。",
+          "Rain on one side follows the descending surface towards its outlet."
+        ],
+        "speech": [
+          "选中雨滴下方的落点。跟着路径往下走，每一步海拔都在降低，直到它离开这个示意集水区。",
+          "Start at the marked landing point and follow the route. Elevation decreases at every step until the parcel reaches the outlet edge."
+        ],
+        "from": -0.4,
+        "to": -0.4
+      },
+      {
+        "title": ["越过脊线", "Cross the crest"],
+        "caption": [
+          "换到另一侧，落点虽近，下坡分量却指向另一条谷地。",
+          "On the opposite flank the downslope component points into a different valley."
+        ],
+        "speech": [
+          "地形完全没有变。换一个起点，脊线两边的横向坡度符号相反，两个水滴就会逐渐分开。",
+          "Keep the terrain fixed and change only the starting point. The cross-slope gradient changes sign at the crest, separating the two routes."
+        ],
+        "from": 0.4,
+        "to": 0.4
+      },
+      {
+        "title": ["缩小落点间距", "Bring the drops closer"],
+        "caption": [
+          "分界线上极小的横向偏差，可以改变最终汇入的流域。",
+          "A tiny offset across the divide can change the receiving basin."
+        ],
+        "speech": [
+          "慢慢把落点移过中线，观察出口何时换边。恰在理想脊线上的起点具有对称性，需要一个扰动才会偏向某侧。",
+          "Move the start slowly across the centre. At perfect symmetry the parcel follows the ridge; a tiny sideways perturbation chooses a flank."
+        ],
+        "from": -0.14,
+        "to": 0.14
+      }
+    ],
+    "article": {
+      "understand": [
+        "流域按水从哪里汇出划分。这里的连续地形有两条侧谷，中间的高脊分隔它们。",
+        "A catchment is defined by its outlet. This continuous surface has two flanking valleys separated by a central ridge."
+      ],
+      "try": [
+        "分别选择 −0.02、0、+0.02，比较三条确定性路径。",
+        "Compare the deterministic paths starting at −0.02, zero and +0.02."
+      ],
+      "deeper": [
+        "高度场 h=(x²−1)²−0.8y，轨迹沿负梯度积分，在下游边界停止。没有地下渗流、惯性或河蚀，精确脊线是此对称模型的特殊情形。",
+        "The surface h=(x²−1)²−0.8y drains along its negative gradient to a downstream boundary. Infiltration, inertia and erosion are omitted; the exact crest is a special symmetric path."
+      ]
+    }
+  },
+  {
+    "slug": "contour-spacing",
+    "title": ["把山坡切成等高线", "Reading the spacing of contours"],
+    "question": [
+      "地图上两根线挤得很近，怎样读出山坡有多陡？",
+      "How can spacing between map contours reveal a slope?"
+    ],
+    "summary": [
+      "用相同高度间隔切开理想圆锥山，再把截线投影到地图上。",
+      "Slice a conical hill at equal vertical intervals and project its rings onto a map."
+    ],
+    "control": ["坡度角（度）", "Slope angle (degrees)"],
+    "min": 20.0,
+    "max": 60.0,
+    "step": 1.0,
+    "initial": 35.0,
+    "age": 10,
+    "aliases": [
+      ["等高线", "坡度", "地形图"],
+      ["contours", "slope", "topographic map"]
+    ],
+    "related": ["inclined-plane", "watershed-divide"],
+    "sources": [
+      {
+        "title": "USGS — Finding Your Way With Map and Compass",
+        "url": "https://pubs.usgs.gov/fs/2001/0035/"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["等高切片", "Level slices"],
+        "caption": [
+          "相邻切片的垂直高差固定为 20 米。",
+          "Adjacent horizontal slices are separated by 20 metres vertically."
+        ],
+        "speech": [
+          "在剖面上认准两条相邻的水平切线。把交点投到地图上，同一高度的点围成一整圈。",
+          "Select neighbouring horizontal slices. Their intersections with the hillside project to rings, each made of points at a single elevation."
+        ],
+        "from": 25.0,
+        "to": 25.0
+      },
+      {
+        "title": ["把山坡变陡", "Steepen the hillside"],
+        "caption": [
+          "山坡变陡，跨过同样高差所需的水平距离缩短。",
+          "A steeper slope needs less horizontal travel for the same rise."
+        ],
+        "speech": [
+          "保持山顶高度和切片高度不动，只改变斜面角度。圆环变密，而高度刻度之间的间距不变。",
+          "Keep the summit and slice elevations fixed and change the slope angle. Plan-view rings crowd together even though the vertical intervals do not change."
+        ],
+        "from": 25.0,
+        "to": 55.0
+      },
+      {
+        "title": ["四十五度的检验", "The 45-degree check"],
+        "caption": [
+          "45° 坡面上，每升高 20 米，水平也移动 20 米。",
+          "On a 45° slope a 20 m rise takes a 20 m horizontal run."
+        ],
+        "speech": [
+          "停在四十五度。剖面上的直角三角形两条直角边相等，这给读图尺度一个可以心算的校验。",
+          "Stop at forty-five degrees. The two legs of the slope triangle are equal, giving a quick scale check for the map."
+        ],
+        "from": 55.0,
+        "to": 45.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "等高线连起相同海拔的点。等高距固定后，在最陡方向量取水平线距，可以估计局部坡度。",
+        "A contour joins points of equal elevation. With a fixed contour interval, spacing measured along steepest slope estimates the local grade."
+      ],
+      "try": [
+        "从 30 度改到 60 度，比较地图上圆环之间的距离，保持等高距为 20 米。",
+        "Compare ring spacings at 30 and 60 degrees while retaining the 20 m contour interval."
+      ],
+      "deeper": [
+        "圆锥高 100 米，水平线距 Δr=Δz/tan θ。一般地形的等高线并非圆形；斜穿线群会量到更长的距离。",
+        "The cone is 100 m tall, giving Δr=Δz/tan θ. Real contours need not be circular; an oblique crossing measures a longer distance."
+      ]
+    }
+  },
+  {
+    "slug": "soil-water-bucket",
+    "title": ["暴雨中的土壤蓄水", "When a soil store fills"],
+    "question": [
+      "同一场雨，为何先几乎全被留下，后来却出现径流？",
+      "Why can identical rain first enter soil and later become runoff?"
+    ],
+    "summary": [
+      "跟踪一小时的降雨，逐份核对入渗水深、剩余库容与地表径流。",
+      "Account for one hour of rain as infiltration, remaining soil capacity and surface runoff."
+    ],
+    "control": ["降雨强度（毫米/小时）", "Rain intensity (mm/hour)"],
+    "min": 0.0,
+    "max": 60.0,
+    "step": 1.0,
+    "initial": 25.0,
+    "age": 10,
+    "aliases": [
+      ["入渗超量", "饱和产流", "土壤水"],
+      ["infiltration", "runoff", "soil storage"]
+    ],
+    "related": ["watershed-divide", "osmosis"],
+    "sources": [
+      {
+        "title": "USGS — Infiltration and the Water Cycle",
+        "url": "https://www.usgs.gov/special-topics/water-science-school/science/infiltration-and-water-cycle"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["雨落入土", "Rain enters soil"],
+        "caption": [
+          "小雨未超过入渗能力，有限时段内的降水全部存入土层。",
+          "Gentle rain enters the soil while both intake and storage are available."
+        ],
+        "speech": [
+          "留意雨量柱和土壤水位的同步增长。最初有足够的储水空间，入渗速率也跟得上这场雨。",
+          "Watch cumulative rain and soil water rise together. There is space to store the water and the intake can keep up."
+        ],
+        "from": 12.0,
+        "to": 12.0
+      },
+      {
+        "title": ["超过入渗速率", "Exceed the intake rate"],
+        "caption": [
+          "强雨开始即超过每小时 30 毫米的入渗上限，土未满也有径流。",
+          "Intense rain exceeds the 30 mm/h intake limit before the store fills."
+        ],
+        "speech": [
+          "看最初一刻。尚有空隙可用，但雨到达得比水能进入土壤更快，超出的部分就在地表累计。",
+          "Inspect the start of the storm. Empty storage is still available, but rain arrives faster than the surface accepts it, and the surplus builds up as runoff."
+        ],
+        "from": 40.0,
+        "to": 40.0
+      },
+      {
+        "title": ["填满以后", "After saturation"],
+        "caption": [
+          "另一场雨低于速率上限，直到 20 毫米余量填完才产生径流。",
+          "Rain below intake capacity produces runoff once the 20 mm of storage fills."
+        ],
+        "speech": [
+          "这次雨不够猛，不会一开始就产流。沿时间看土层何时填满，之后新增的每一份降水都计入径流。",
+          "This storm is too gentle for immediate runoff. Find the instant storage fills, after which additional precipitation adds directly to runoff."
+        ],
+        "from": 26.0,
+        "to": 26.0
+      }
+    ],
+    "article": {
+      "understand": [
+        "土壤能以多快的速率接水，和它还能容纳多少水，是两个独立限制。示意中水深均按同一单位面积计算。",
+        "Intake rate and remaining storage impose independent limits. All water depths are measured over the same ground area."
+      ],
+      "try": [
+        "设为 30 毫米/小时，检查第 40 分钟是否刚好填完空余的 20 毫米。",
+        "Set rain to 30 mm/h and check whether the available 20 mm fills at minute forty."
+      ],
+      "deeper": [
+        "给定初始空库容 20 mm、定常入渗能力 30 mm/h，一小时内无深层排水和蒸散。累计入渗为 min(雨量,30t,20)，t 用小时。",
+        "Starting storage capacity is 20 mm and constant intake is 30 mm/h. Drainage and evaporation are neglected. Cumulative infiltration is min(rain depth,30t,20) with t in hours."
+      ]
+    }
+  }
+]

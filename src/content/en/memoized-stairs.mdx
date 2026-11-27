@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+With n stairs left, the initial move leaves n−1 or n−2. Zero and one stair each have one completion. The remaining count fully identifies the subproblem, so it can index a cache.
+
+<h2 id="try">Make a prediction</h2>
+
+Set the stairs to zero or one and compare call totals, then set eight and inspect the gap between the bars.
+
+<h2 id="deeper">Model assumptions</h2>
+
+The call count includes cache hits. Only misses expand. The number of ways follows the Fibonacci sequence with an index offset.

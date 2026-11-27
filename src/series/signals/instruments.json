@@ -1,0 +1,265 @@
+{
+  "spectral-leakage": {
+    "label": ["一根纯音为什么摊成一排谱线？", "How can one tone light up so many frequency bins?"],
+    "control": ["窗内周期数", "Cycles in the record"],
+    "min": 5,
+    "max": 8,
+    "step": 0.05,
+    "initial": 6.5,
+    "stops": [
+      [6, 6],
+      [6, 6.5],
+      [6.5, 7]
+    ]
+  },
+  "chirp-spectrogram": {
+    "label": ["怎样看出声音是什么时候升高的？", "When exactly does a sound climb in pitch?"],
+    "control": ["窗长（采样点）", "Window size (samples)"],
+    "min": 8,
+    "max": 64,
+    "step": 1,
+    "initial": 28,
+    "stops": [
+      [24, 24],
+      [24, 8],
+      [8, 64]
+    ]
+  },
+  "echo-correlation": {
+    "label": ["回声藏在起伏里，怎样量出它晚了几拍？", "How many samples late is a faint echo?"],
+    "control": ["试探延迟（采样点）", "Trial lag (samples)"],
+    "min": 0,
+    "max": 26,
+    "step": 1,
+    "initial": 0,
+    "stops": [
+      [0, 7],
+      [7, 13],
+      [13, 23]
+    ]
+  },
+  "delay-comb-filter": {
+    "label": [
+      "为什么混入一个微小回声，会梳走一排频率？",
+      "How can one short delay carve out a row of frequencies?"
+    ],
+    "control": ["延时（毫秒）", "Delay (ms)"],
+    "min": 0,
+    "max": 8,
+    "step": 0.05,
+    "initial": 2,
+    "stops": [
+      [0, 0],
+      [0, 2],
+      [2, 6]
+    ]
+  },
+  "median-denoising": {
+    "label": [
+      "一粒坏点和一条细线，滤波器分得清吗？",
+      "Can a filter tell a bad pixel from a fine line?"
+    ],
+    "control": ["邻域半径（像素）", "Neighborhood radius (pixels)"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 0,
+    "stops": [
+      [0, 0],
+      [0, 1],
+      [1, 4]
+    ]
+  },
+  "histogram-equalization": {
+    "label": [
+      "一张灰蒙蒙的图，如何用同一张色调表拉开层次？",
+      "How does a single tone map reveal a low-contrast landscape?"
+    ],
+    "control": ["映射强度（%）", "Mapping strength (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 0,
+    "stops": [
+      [0, 0],
+      [0, 55],
+      [55, 100]
+    ]
+  },
+  "otsu-threshold": {
+    "label": [
+      "哪里切一刀，暗背景和亮珠子的灰度最容易分开？",
+      "Where should one threshold separate bright beads from their background?"
+    ],
+    "control": ["灰度阈值", "Gray threshold"],
+    "min": 0,
+    "max": 255,
+    "step": 1,
+    "initial": 109,
+    "stops": [
+      [0, 65],
+      [65, 120],
+      [120, 215]
+    ]
+  },
+  "pixel-connectivity": {
+    "label": [
+      "只在角上碰一下，两个色块算不算同一个？",
+      "Do two patches touching at a corner count as one?"
+    ],
+    "control": ["允许角相邻（0 / 1）", "Allow diagonals (0 / 1)"],
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "initial": 0,
+    "stops": [
+      [0, 0],
+      [0, 1],
+      [1, 0]
+    ]
+  },
+  "ordered-dithering": {
+    "label": [
+      "只有黑白两种墨点，怎样画出半灰？",
+      "How can black and white dots describe a middle gray?"
+    ],
+    "control": ["目标亮度（%）", "Target lightness (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 50,
+    "stops": [
+      [0, 25],
+      [25, 50],
+      [50, 100]
+    ]
+  },
+  "alpha-compositing": {
+    "label": [
+      "叠上两张透明色片，谁在上面为什么要紧？",
+      "Why does the order of two translucent layers matter?"
+    ],
+    "control": ["暖色层不透明度（%）", "Warm layer opacity (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 65,
+    "stops": [
+      [0, 0],
+      [0, 65],
+      [65, 100]
+    ]
+  },
+  "linear-light-blending": {
+    "label": [
+      "黑与白各取一半，屏幕应该写入 128 还是 188？",
+      "For half the light between black and white, should a screen receive 128 or 188?"
+    ],
+    "control": ["白光份额（%）", "Fraction of white (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 50,
+    "stops": [
+      [0, 30],
+      [30, 50],
+      [50, 100]
+    ]
+  },
+  "bilinear-resampling": {
+    "label": [
+      "放大图像时，夹在四个像素中间的颜色从哪来？",
+      "Where does the color between four image samples come from?"
+    ],
+    "control": ["对角行程（%）", "Diagonal position (%)"],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "initial": 50,
+    "stops": [
+      [0, 18],
+      [18, 50],
+      [50, 100]
+    ]
+  },
+  "sobel-edges": {
+    "label": [
+      "同一条边旋转以后，横向和纵向检测器各看到了什么？",
+      "What do the two Sobel detectors see as one edge rotates?"
+    ],
+    "control": ["法线角度（°）", "Normal angle (°)"],
+    "min": 0,
+    "max": 90,
+    "step": 1,
+    "initial": 45,
+    "stops": [
+      [0, 0],
+      [0, 45],
+      [45, 90]
+    ]
+  },
+  "unsharp-masking": {
+    "label": [
+      "为什么从图像里减去一层模糊，反而能让边缘更清楚？",
+      "Why does subtracting a blur make an edge look sharper?"
+    ],
+    "control": ["细节增益", "Detail gain"],
+    "min": 0,
+    "max": 4,
+    "step": 0.05,
+    "initial": 1.5,
+    "stops": [
+      [0, 0],
+      [0, 1.2],
+      [1.2, 4]
+    ]
+  },
+  "pcm-quantization": {
+    "label": [
+      "采样时刻没变，为什么多几位就能把波形写得更准？",
+      "How do more bits improve amplitude accuracy without changing sample times?"
+    ],
+    "control": ["量化位数（bit）", "Bit depth"],
+    "min": 1,
+    "max": 8,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [2, 2],
+      [2, 4],
+      [4, 8]
+    ]
+  },
+  "dynamic-compression": {
+    "label": [
+      "录音超过门槛后又大了十二分贝，输出为什么只大三分贝？",
+      "How can twelve extra decibels in become only three out?"
+    ],
+    "control": ["压缩比（比 1）", "Compression ratio (:1)"],
+    "min": 1,
+    "max": 10,
+    "step": 0.1,
+    "initial": 4,
+    "stops": [
+      [1, 1],
+      [1, 4],
+      [4, 10]
+    ]
+  },
+  "image-erosion": {
+    "label": [
+      "为什么加大一个方形探针，细桥会先断？",
+      "Why does a growing square probe sever a narrow bridge first?"
+    ],
+    "control": ["探针半径（像素）", "Probe radius (pixels)"],
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "initial": 1,
+    "stops": [
+      [0, 0],
+      [0, 1],
+      [1, 3]
+    ]
+  }
+}

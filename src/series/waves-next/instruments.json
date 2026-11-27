@@ -1,0 +1,415 @@
+{
+  "loaded-voltage-divider": {
+    "label": [
+      "两只相同的电阻，为何不总能把电压对半分？",
+      "Why do equal resistors sometimes fail to halve the voltage?"
+    ],
+    "control": ["负载电阻", "Load resistance"],
+    "unit": "kΩ",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "initial": 10,
+    "stops": [
+      [100, 100],
+      [100, 5],
+      [5, 100]
+    ]
+  },
+  "load-power-transfer": {
+    "label": [
+      "负载越小，电流越大，它得到的功率也越大吗？",
+      "Does the extra current through a smaller load always deliver more power to it?"
+    ],
+    "control": ["负载与内阻之比", "Load/source resistance ratio"],
+    "min": 0,
+    "max": 4,
+    "step": 0.05,
+    "initial": 1,
+    "stops": [
+      [0, 0.25],
+      [0.25, 1],
+      [1, 4]
+    ]
+  },
+  "resistor-ladder-dac": {
+    "label": [
+      "四个位的权重相差八倍，梯形电路为何只用两种电阻？",
+      "Four bit weights span a factor of eight. How can the ladder use only two resistor sizes?"
+    ],
+    "control": ["四位二进制输入", "Four-bit input code"],
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "initial": 8,
+    "stops": [
+      [0, 7],
+      [7, 8],
+      [8, 15]
+    ]
+  },
+  "series-rlc-resonance": {
+    "label": [
+      "线圈和电容两端都有电压，为什么在某个频率下总电流反而最大？",
+      "Why is the total current largest at a frequency where both coil and capacitor still have voltage?"
+    ],
+    "control": ["驱动频率 ÷ 谐振频率", "Drive / resonant frequency"],
+    "min": 0.35,
+    "max": 2.8,
+    "step": 0.01,
+    "initial": 1,
+    "stops": [
+      [0.35, 0.65],
+      [0.65, 1],
+      [1, 2.8]
+    ]
+  },
+  "diode-wave-limiter": {
+    "label": [
+      "让二极管跨在信号线上，为什么只有波峰被削掉？",
+      "Why does a shunt diode clip just the peaks of an input wave?"
+    ],
+    "control": ["正负限幅阈值", "Positive and negative clipping level"],
+    "unit": "V",
+    "min": 0.15,
+    "max": 1.1,
+    "step": 0.01,
+    "initial": 0.55,
+    "stops": [
+      [1.1, 1],
+      [1, 0.38],
+      [0.38, 0.74]
+    ]
+  },
+  "cable-pulse-reflection": {
+    "label": [
+      "电缆的负载换一只电阻，为什么回来的脉冲可能翻转？",
+      "Why can replacing a cable’s load resistor flip the returning pulse?"
+    ],
+    "control": ["终端电阻", "Termination resistance"],
+    "unit": "Ω",
+    "min": 0,
+    "max": 250,
+    "step": 1,
+    "initial": 50,
+    "stops": [
+      [200, 200],
+      [200, 200],
+      [200, 0]
+    ]
+  },
+  "conductor-skin-depth": {
+    "label": [
+      "铜里面明明也是铜，频率升高时，为什么电流集中在外层？",
+      "If the whole conductor is copper, why does high-frequency current concentrate at the surface?"
+    ],
+    "control": ["频率", "Frequency"],
+    "unit": "kHz",
+    "min": 1,
+    "max": 2000,
+    "step": 1,
+    "initial": 100,
+    "stops": [
+      [1, 4],
+      [4, 120],
+      [120, 2000]
+    ]
+  },
+  "common-mode-rejection": {
+    "label": [
+      "两根线都带着同样的干扰，差分读取还能找回信号吗？",
+      "Can differential sensing recover a signal when both leads pick up the same disturbance?"
+    ],
+    "control": ["共模抑制比", "Common-mode rejection ratio"],
+    "unit": "dB",
+    "min": 8,
+    "max": 80,
+    "step": 1,
+    "initial": 42,
+    "stops": [
+      [70, 70],
+      [70, 14],
+      [14, 72]
+    ]
+  },
+  "coaxial-electric-field": {
+    "label": [
+      "内导体带电时，为什么理想同轴线的外面没有径向电场？",
+      "Why does the radial field stay inside an ideal coax when the center conductor is charged?"
+    ],
+    "control": ["屏蔽层内半径", "Inner radius of the shield"],
+    "unit": "mm",
+    "min": 2,
+    "max": 7,
+    "step": 0.05,
+    "initial": 4,
+    "stops": [
+      [2.2, 3.5],
+      [3.5, 5.5],
+      [5.5, 7]
+    ]
+  },
+  "rectangular-waveguide-cutoff": {
+    "label": [
+      "金属管明明是通的，为什么频率过低，波却走不过去？",
+      "Why can an open metal guide fail to carry a low-frequency wave?"
+    ],
+    "control": ["频率 ÷ 截止频率", "Frequency / cutoff frequency"],
+    "min": 0.35,
+    "max": 2.25,
+    "step": 0.01,
+    "initial": 1.35,
+    "stops": [
+      [0.4, 0.62],
+      [0.62, 1],
+      [1, 2.25]
+    ]
+  },
+  "optical-tunneling-gap": {
+    "label": [
+      "第一块玻璃本来会全反射，靠近第二块为什么又能透光？",
+      "A glass surface totally reflects on its own. Why does nearby glass let the light through?"
+    ],
+    "control": ["空气隙 ÷ 真空波长", "Gap / vacuum wavelength"],
+    "min": 0.02,
+    "max": 1.45,
+    "step": 0.01,
+    "initial": 0.5,
+    "stops": [
+      [1.45, 1.1],
+      [1.1, 0.15],
+      [0.15, 0.02]
+    ]
+  },
+  "airy-diffraction-rings": {
+    "label": [
+      "只打开一个圆孔，为什么中心亮斑外还有同心环？",
+      "Why does a single circular aperture make rings around its bright center?"
+    ],
+    "control": ["圆孔直径", "Circular aperture diameter"],
+    "unit": "μm",
+    "min": 75,
+    "max": 235,
+    "step": 1,
+    "initial": 145,
+    "stops": [
+      [215, 215],
+      [215, 95],
+      [95, 190]
+    ]
+  },
+  "fabry-perot-etalon": {
+    "label": [
+      "如果镜子更容易反光，为什么透射峰仍能很高，还会更窄？",
+      "How can more reflective mirrors produce an equally tall but narrower transmission peak?"
+    ],
+    "control": ["镜面功率反射率", "Mirror power reflectance"],
+    "min": 0.1,
+    "max": 0.93,
+    "step": 0.01,
+    "initial": 0.63,
+    "stops": [
+      [0.12, 0.32],
+      [0.32, 0.74],
+      [0.74, 0.93]
+    ]
+  },
+  "mach-zehnder-ports": {
+    "label": [
+      "在一条路里只改相位，为什么另一个出口会由暗变亮？",
+      "Why can shifting phase in just one path turn on the other output?"
+    ],
+    "control": ["一臂的相对相移", "Relative phase shift in one arm"],
+    "unit": "°",
+    "min": 0,
+    "max": 360,
+    "step": 1,
+    "initial": 90,
+    "stops": [
+      [0, 0],
+      [0, 180],
+      [180, 360]
+    ]
+  },
+  "quarter-wave-retarder": {
+    "label": [
+      "两分量的振幅没变，光的电场方向为什么开始转圈？",
+      "How can two unchanged field amplitudes begin tracing a circle?"
+    ],
+    "control": ["两个电场分量的相位差", "Phase delay between field components"],
+    "unit": "°",
+    "min": 0,
+    "max": 360,
+    "step": 1,
+    "initial": 90,
+    "stops": [
+      [0, 0],
+      [0, 90],
+      [90, 180]
+    ]
+  },
+  "coffee-cup-caustic": {
+    "label": [
+      "光几乎平行照进杯子，反射的亮线为什么会弯出尖端？",
+      "How does nearly parallel light make a curved line with a cusp inside a cup?"
+    ],
+    "control": ["被照亮的半角范围", "Illuminated half-angle"],
+    "unit": "°",
+    "min": 5,
+    "max": 88,
+    "step": 1,
+    "initial": 70,
+    "stops": [
+      [9, 26],
+      [26, 63],
+      [63, 87]
+    ]
+  },
+  "achromatic-doublet": {
+    "label": [
+      "一种玻璃已经让红蓝光走散，为什么再添一枚透镜反而能把它们对齐？",
+      "Why can a second lens align the red and blue foci that one lens spreads apart?"
+    ],
+    "control": ["负透镜的补偿倍率", "Negative-lens compensation"],
+    "min": 0,
+    "max": 1.2,
+    "step": 0.01,
+    "initial": 1,
+    "stops": [
+      [0, 0],
+      [0, 1],
+      [1, 1.2]
+    ]
+  },
+  "fresnel-zone-plate": {
+    "label": [
+      "挡住一半环带，为什么某个位置的光反而更亮？",
+      "How can blocking alternate rings make one position brighter?"
+    ],
+    "control": ["屏距 ÷ 设计焦距", "Screen distance / design focus"],
+    "min": 0.45,
+    "max": 1.55,
+    "step": 0.01,
+    "initial": 1,
+    "stops": [
+      [0.5, 0.82],
+      [0.82, 1],
+      [1, 1.52]
+    ]
+  },
+  "fourier-plane-stop": {
+    "label": [
+      "挡在两枚镜头中间的遮光片，为什么能抹掉细纹，却留下大的明暗起伏？",
+      "Why can a stop between two lenses erase fine stripes while leaving broad light–dark changes?"
+    ],
+    "control": ["滤光片的空间频率上限", "Spatial-frequency cutoff"],
+    "unit": "cycles",
+    "min": 0,
+    "max": 10,
+    "step": 0.1,
+    "initial": 4.5,
+    "stops": [
+      [10, 10],
+      [10, 4.5],
+      [4.5, 0]
+    ]
+  },
+  "michelson-coherence-envelope": {
+    "label": [
+      "光程差很小时能看见条纹，镜子多移一点，宽谱光为什么变成一片灰？",
+      "Why do broadband fringes fade to gray when one optical path grows a little longer?"
+    ],
+    "control": ["两臂光程差", "Optical path difference"],
+    "unit": "μm",
+    "min": -12,
+    "max": 12,
+    "step": 0.05,
+    "initial": 0,
+    "stops": [
+      [-10, 0],
+      [0, 3.6],
+      [3.6, 11.5]
+    ]
+  },
+  "dispersive-wave-packet": {
+    "label": [
+      "一列移动的波究竟有多快，要追踪波峰还是整个波包？",
+      "To measure a traveling wave’s speed, should you follow a crest or the whole packet?"
+    ],
+    "control": ["经过的归一化时间", "Elapsed normalized time"],
+    "min": 0,
+    "max": 4.3,
+    "step": 0.05,
+    "initial": 2.3,
+    "stops": [
+      [0, 1.25],
+      [1.25, 4.2],
+      [0, 4.25]
+    ]
+  },
+  "alternating-mass-chain": {
+    "label": [
+      "同一条弹簧链，为何某些振动频率没有对应的行波？",
+      "Why do some frequencies have no traveling mode on the same spring chain?"
+    ],
+    "control": ["相对波数", "Relative wavenumber"],
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "initial": 0.63,
+    "stops": [
+      [0.02, 0.19],
+      [0.19, 0.68],
+      [0.68, 1]
+    ]
+  },
+  "coupled-pendulum-energy": {
+    "label": [
+      "只拉开左摆，右摆为何会接过几乎全部运动？",
+      "Why can the right pendulum take over when only the left one was released?"
+    ],
+    "control": ["经过的归一化时间", "Elapsed normalized time"],
+    "min": 0,
+    "max": 39,
+    "step": 0.05,
+    "initial": 18.9,
+    "stops": [
+      [0, 7.5],
+      [7.5, 18.9],
+      [18.9, 38]
+    ]
+  },
+  "circular-drum-modes": {
+    "label": [
+      "鼓边已经固定，鼓面内部为什么也会出现一动不动的线和圆？",
+      "With its rim fixed, why can a drumhead also contain still lines and circles inside?"
+    ],
+    "control": ["选取单个鼓膜振型", "Selected drum mode"],
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 1,
+    "stops": [
+      [0, 0],
+      [1, 2],
+      [3, 4]
+    ]
+  },
+  "room-reverberation-decay": {
+    "label": [
+      "声源早已停下，为什么还能听到一阵尾音？",
+      "Why does sound linger after the source itself cuts out?"
+    ],
+    "control": ["等效吸声面积", "Equivalent absorption area"],
+    "unit": "m²",
+    "min": 8,
+    "max": 60,
+    "step": 1,
+    "initial": 24,
+    "stops": [
+      [12, 12],
+      [12, 24],
+      [24, 48]
+    ]
+  }
+}

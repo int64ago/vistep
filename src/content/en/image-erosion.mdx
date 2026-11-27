@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+At each candidate center, erosion checks every site in the structuring element. A single background site excludes that center; wide regions retain an interior core.
+
+<h2 id="try">Make a prediction</h2>
+
+Grow the probe from three by three to five by five. The three-pixel bridge initially retains a center line. The larger probe cannot fit there anywhere.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The finite binary image uses background padding and a solid axis-aligned square footprint. Other footprint shapes and orientations produce different boundaries.

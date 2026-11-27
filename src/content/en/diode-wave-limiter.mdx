@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+A source feeds the output through a series resistor. Two opposite shunt paths limit the output to the positive and negative thresholds. Orange segments show the magnitude of the resistor voltage.
+
+<h2 id="try">Make a prediction</h2>
+
+Set the limit to 1.1 V. Where should a 1 V peak wave clip? Then set the limit to 0.5 V and compare the flat regions.
+
+<h2 id="deeper">Model assumptions</h2>
+
+The piecewise-linear approximation uses Vout = max(−L, min(L, Vin)). It omits the diode’s exponential response, temperature, capacitance and downstream load current.

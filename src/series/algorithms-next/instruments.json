@@ -1,0 +1,402 @@
+{
+  "depth-first-search": {
+    "label": [
+      "走到没有新路的地方，搜索怎样知道该退回哪里？",
+      "When a walk runs out of new roads, how does it know where to backtrack?"
+    ],
+    "control": ["搜索步数", "Search steps"],
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [0, 3],
+      [3, 8],
+      [8, 13]
+    ]
+  },
+  "prim-frontier": {
+    "label": [
+      "图里最便宜的边，为什么有时要晚一点选？",
+      "Why might the cheapest edge in the graph have to wait?"
+    ],
+    "control": ["已接入的边数", "Edges added"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 2,
+    "stops": [
+      [0, 0],
+      [0, 2],
+      [2, 5]
+    ]
+  },
+  "bellman-ford": {
+    "label": [
+      "多走一段能返还费用时，为什么还要重新估计已经到过的地方？",
+      "If a later leg can refund part of the fare, why reconsider a place we already reached?"
+    ],
+    "control": ["最多使用边数", "Maximum edges"],
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [0, 1],
+      [1, 3],
+      [3, 4]
+    ]
+  },
+  "floyd-warshall": {
+    "label": [
+      "允许经过一个新中转站，为什么能同时改进许多条路线？",
+      "Why can admitting a single new intermediate stop improve many routes at once?"
+    ],
+    "control": ["允许使用的中转站数", "Allowed intermediate stops"],
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "initial": 2,
+    "stops": [
+      [0, 0],
+      [0, 2],
+      [2, 4]
+    ]
+  },
+  "bipartite-matching": {
+    "label": [
+      "想要的座位已经有人，怎样让两个人都获得可接受的座位？",
+      "When the only acceptable seat is occupied, can rearranging it give both people a seat?"
+    ],
+    "control": ["配对过程", "Matching steps"],
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [0, 2],
+      [2, 4],
+      [4, 8]
+    ]
+  },
+  "graph-bridges": {
+    "label": [
+      "一条边的两个端点之间，还有没有路可走？",
+      "When one edge closes, can its endpoints still reach one another?"
+    ],
+    "control": ["关闭的边", "Closed edge"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 0,
+    "stops": [
+      [0, 0],
+      [0, 2],
+      [2, 5]
+    ]
+  },
+  "euler-trail": {
+    "label": [
+      "先走到死路，还能找出每条边都只用一次的一笔画吗？",
+      "Can one stroke cover every edge exactly once even if the first walk reaches a dead end?"
+    ],
+    "control": ["试走与回收步数", "Walk and unwind steps"],
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "initial": 8,
+    "stops": [
+      [0, 4],
+      [4, 8],
+      [8, 15]
+    ]
+  },
+  "avl-tree-rotation": {
+    "label": [
+      "把一段搜索树转过来，为什么仍然能按原来的顺序查找？",
+      "How can a search tree rotate and still keep its keys in the same order?"
+    ],
+    "control": ["插入与旋转步骤", "Insertion and rotation steps"],
+    "min": 1,
+    "max": 9,
+    "step": 1,
+    "initial": 3,
+    "stops": [
+      [1, 3],
+      [3, 5],
+      [5, 9]
+    ]
+  },
+  "linear-probing": {
+    "label": [
+      "两个键跳到同一个槽，后放进去的键还能被准确找到吗？",
+      "When two keys jump to the same table slot, can the later key still be found?"
+    ],
+    "control": ["插入与探测步骤", "Insertion and probe steps"],
+    "min": 0,
+    "max": 22,
+    "step": 1,
+    "initial": 7,
+    "stops": [
+      [0, 5],
+      [5, 15],
+      [15, 22]
+    ]
+  },
+  "dynamic-array-growth": {
+    "label": [
+      "偶尔要把全部物品搬一遍，为何平均下来追加仍然很便宜？",
+      "How can appending stay cheap on average if it occasionally moves every item?"
+    ],
+    "control": ["追加件数", "Number of appends"],
+    "min": 0,
+    "max": 9,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [0, 4],
+      [4, 8],
+      [1, 9]
+    ]
+  },
+  "ring-buffer": {
+    "label": [
+      "前面的物品取走以后，后面的物品是否要整个向前挪？",
+      "When the first item leaves, does the rest of a queue have to slide forward?"
+    ],
+    "control": ["读写步骤", "Queue operations"],
+    "min": 0,
+    "max": 16,
+    "step": 1,
+    "initial": 9,
+    "stops": [
+      [0, 6],
+      [6, 10],
+      [10, 16]
+    ]
+  },
+  "monotone-stack": {
+    "label": [
+      "怎样知道今天的价格，已经连续超过了之前几天？",
+      "How can we count the consecutive days at or below today’s price?"
+    ],
+    "control": ["价格扫描步骤", "Price scan steps"],
+    "min": 0,
+    "max": 13,
+    "step": 1,
+    "initial": 7,
+    "stops": [
+      [0, 3],
+      [3, 9],
+      [9, 13]
+    ]
+  },
+  "skip-list": {
+    "label": [
+      "一条有序链表怎样用几层捷径跳过大部分元素？",
+      "How can a few express lanes let a sorted linked list skip most of its items?"
+    ],
+    "control": ["查找的键", "Target key"],
+    "min": 2,
+    "max": 20,
+    "step": 1,
+    "initial": 15,
+    "stops": [
+      [15, 15],
+      [15, 15],
+      [15, 20]
+    ]
+  },
+  "zero-one-knapsack": {
+    "label": [
+      "只看最贵的一件，为什么会错过更值钱的装法？",
+      "Why might taking the most valuable item miss a better load?"
+    ],
+    "control": ["背包容量", "Capacity"],
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [0, 3],
+      [3, 5],
+      [5, 8]
+    ]
+  },
+  "weighted-interval-scheduling": {
+    "label": [
+      "预约之间不能重叠时，接到最多单和赚得最多是同一回事吗？",
+      "When bookings cannot overlap, do the most bookings always give the most value?"
+    ],
+    "control": ["已经考虑的预约数", "Bookings considered"],
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "initial": 6,
+    "stops": [
+      [0, 6],
+      [0, 6],
+      [2, 6]
+    ]
+  },
+  "patience-lis": {
+    "label": [
+      "遇到小牌就盖住大牌，为什么反而能算出最长的递增子序列？",
+      "How does covering large cards with smaller ones reveal the longest increasing subsequence?"
+    ],
+    "control": ["已经发出的牌数", "Cards dealt"],
+    "min": 0,
+    "max": 7,
+    "step": 1,
+    "initial": 6,
+    "stops": [
+      [0, 3],
+      [3, 6],
+      [6, 7]
+    ]
+  },
+  "matrix-chain-order": {
+    "label": [
+      "三个矩阵乘在一起，为什么换括号能少算许多次？",
+      "Why can moving the parentheses save so many multiplications?"
+    ],
+    "control": ["C 的列数", "Columns in C"],
+    "min": 5,
+    "max": 30,
+    "step": 1,
+    "initial": 15,
+    "stops": [
+      [30, 30],
+      [30, 30],
+      [30, 5]
+    ]
+  },
+  "coin-change-combinations": {
+    "label": [
+      "1 加 3 与 3 加 1 是同一种付法，怎样避免把次序也数进去？",
+      "One plus three and three plus one pay the same amount. How can we skip counting their orders?"
+    ],
+    "control": ["要凑出的金额", "Target amount"],
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "initial": 6,
+    "stops": [
+      [0, 5],
+      [5, 6],
+      [6, 10]
+    ]
+  },
+  "memoized-stairs": {
+    "label": [
+      "每次能走一级或两级，怎样避免重复数同一段台阶的走法？",
+      "When moves are one or two steps, how can we stop recounting the same remainder?"
+    ],
+    "control": ["台阶级数", "Number of stairs"],
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [2, 5],
+      [5, 5],
+      [5, 8]
+    ]
+  },
+  "rabin-karp": {
+    "label": [
+      "窗口只移走一个字、加进一个字，还要重新读整段吗？",
+      "When a window drops one letter and adds one, must it reread the entire substring?"
+    ],
+    "control": ["窗口起点", "Window start index"],
+    "min": 0,
+    "max": 7,
+    "step": 1,
+    "initial": 1,
+    "stops": [
+      [0, 1],
+      [1, 2],
+      [2, 7]
+    ]
+  },
+  "reservoir-sampling": {
+    "label": [
+      "只保留三个位置，怎样让第一项和最后一项机会一样？",
+      "With only three slots, how can the first and last arrivals have equal chances?"
+    ],
+    "control": ["已经读入的项目数", "Items read"],
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "initial": 7,
+    "stops": [
+      [0, 3],
+      [3, 6],
+      [6, 10]
+    ]
+  },
+  "deferred-acceptance": {
+    "label": [
+      "双方都有偏好时，怎样分配才不会留下互相更喜欢的两个人？",
+      "With preferences on both sides, how can an assignment avoid a mutually preferred pair?"
+    ],
+    "control": ["申请步数", "Proposal steps"],
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "initial": 4,
+    "stops": [
+      [0, 2],
+      [2, 4],
+      [4, 6]
+    ]
+  },
+  "binary-exponentiation": {
+    "label": [
+      "算整数幂时，怎样把已经得到的乘积整段重用？",
+      "How can a whole block of multiplications be reused when computing a power?"
+    ],
+    "control": ["指数", "Exponent"],
+    "min": 0,
+    "max": 15,
+    "step": 1,
+    "initial": 13,
+    "stops": [
+      [13, 13],
+      [13, 13],
+      [13, 15]
+    ]
+  },
+  "quickselect-partition": {
+    "label": [
+      "想找一组数的中位数时，能否只处理它所在的一部分？",
+      "To find a median, can we work only on the part that contains it?"
+    ],
+    "control": ["从小到大的目标名次", "Target rank, smallest first"],
+    "min": 1,
+    "max": 7,
+    "step": 1,
+    "initial": 5,
+    "stops": [
+      [5, 5],
+      [5, 5],
+      [1, 7]
+    ]
+  },
+  "tournament-second": {
+    "label": [
+      "八个数字两两胜出，找第二大还要把其余七个重新比较吗？",
+      "After eight values play a knockout bracket, must all seven others be compared again for second place?"
+    ],
+    "control": ["第 4 位选手得分", "Fourth contestant’s score"],
+    "min": 8,
+    "max": 15,
+    "step": 1,
+    "initial": 9,
+    "stops": [
+      [9, 9],
+      [9, 9],
+      [9, 15]
+    ]
+  }
+}

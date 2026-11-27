@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Hold the shoulder angle fixed. Allocate instantaneous angular velocities to the two joints while keeping the joint-rate vector at unit length. The Jacobian maps that input circle into an ellipse of tip velocities.
+
+<h2 id="try">Make a prediction</h2>
+
+Set the elbow angle to zero and inspect the surviving line. The initial tip velocity caused by rotating either joint alone is perpendicular to the aligned links.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The picture concerns first-order speed at the current configuration. A later posture can allow new directions. The velocity locus is translated to the tip and drawn with a fixed velocity scale.

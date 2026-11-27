@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+After partition, smaller entries occupy the earliest ranks and equal values occupy the next block. A target in the larger group subtracts the sizes of both earlier blocks before continuing.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare targets at ranks two and three. Predict which can stop immediately and which enters the larger group.
+
+<h2 id="deeper">Model assumptions</h2>
+
+For clear tracking this version uses separate groups and the middle position as a fixed pivot. In-place partitioning is possible; an unlucky fixed rule can still do quadratic work.

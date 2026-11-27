@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Douglas–Peucker first replaces a subchain tentatively by its endpoint segment. When the largest vertex-to-segment distance exceeds tolerance, it splits there and recurses.
+
+<h2 id="try">Make a prediction</h2>
+
+Lower the tolerance slowly. Track one particular bend and observe when the algorithm retains it. Compare segment count with measured error.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Distances use planar Euclidean units and clamp projections to segments. Each accepted subchain meets its local error bound; this method does not guarantee map topology.

@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+A crowded intensity range makes the cumulative count rise quickly. Mapping that count to brightness allocates a wider span of output codes to the crowded range.
+
+<h2 id="try">Make a prediction</h2>
+
+Track one ridge from zero to full strength. Pixels that started at identical gray stay identical, while subtle differences can grow conspicuous.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The discrete 8-bit mapping subtracts the first occupied cumulative count before normalization. Tied input codes cannot split, so equalization need not produce a flat histogram.

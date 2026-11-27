@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Linear probing visits h, h+1, h+2 and so on modulo the table length. Insertion uses the first empty slot. Search stops at the key or at a never-used slot.
+
+<h2 id="try">Make a prediction</h2>
+
+Pause before inserting nineteen and predict which slot follows six. Check the same wrap on the search for twenty-six.
+
+<h2 id="deeper">Model assumptions</h2>
+
+This example omits deletion. Naively clearing a deleted slot can cut off later searches. A deletion marker or rebuilding the affected run can preserve the invariant.

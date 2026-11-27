@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Keys index bins directly, so the algorithm never compares pairs of input keys. This version sorts bare keys.
+
+<h2 id="try">Make a prediction</h2>
+
+Remove all twos. Watch one and three become neighbors in the output, then restore a single two.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Runtime depends on the key range as well as the input length. Sorting attached records stably also needs cumulative positions and a placement pass.

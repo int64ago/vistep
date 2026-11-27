@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Represent the window with polynomial place values modulo a fixed integer. Remove the outgoing leading contribution, multiply by the base, add the incoming digit, and reduce modulo the same integer.
+
+<h2 id="try">Make a prediction</h2>
+
+Switch between offsets one and two. Both fingerprints equal the pattern’s hash. Predict which is a true match.
+
+<h2 id="deeper">Model assumptions</h2>
+
+This example uses uppercase A, B and C and a small modulus of seven to expose collisions. Practical implementations pick a larger modulus. Character-by-character confirmation prevents reporting a collision as a match.

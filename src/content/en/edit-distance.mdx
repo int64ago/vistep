@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Cell (i,j) stores the cheapest edit between two prefixes. Each possible last operation comes from a smaller prefix pair.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the optimal cost and path at substitution prices 1, 2 and 3.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Insertion and deletion cost one each. Substitution is allowed; adjacent transposition is outside this model. Diagonal moves win ties.

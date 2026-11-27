@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Both carriages traverse a unit rail in one time unit with zero endpoint speeds. The quintic also enforces zero endpoint acceleration, trading away some early travel and catching up later.
+
+<h2 id="try">Make a prediction</h2>
+
+Inspect both acceleration arrows at launch and then move to half time. The carriages coincide at the midpoint while passing through it at different speeds.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Position is 3t²−2t³ for the cubic and 10t³−15t⁴+6t⁵ for the quintic. A duration T scales velocities by 1/T and accelerations by 1/T². These are commanded trajectories.

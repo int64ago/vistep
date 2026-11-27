@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Each resample draws six times with replacement from the six original observations. The same observation can occur several times or be absent. Compute the mean of every resample.
+
+<h2 id="try">Make a prediction</h2>
+
+Look for repeated source values in a single resample. Increase to 128 repetitions and return to the same count to recover exactly the same draw history.
+
+<h2 id="deeper">Where the model applies</h2>
+
+A fixed pseudorandom sequence makes the draws replayable. More replicates reduce simulation noise in the histogram without supplying new population observations. This example shows the bootstrap distribution of the mean.

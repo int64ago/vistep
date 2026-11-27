@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+With head h, size n, and capacity m, the next insertion slot is (h+n) mod m. Removing an item advances h and decreases n, without moving other items.
+
+<h2 id="try">Make a prediction</h2>
+
+After G arrives, predict which item will leave next. Advance to that removal and compare departure order with the ordering of slot numbers.
+
+<h2 id="deeper">Model assumptions</h2>
+
+This fixed-capacity example tracks size explicitly, keeps old items when full and skips removals when empty. Other implementations reserve a slot to separate full from empty, or explicitly choose to overwrite the oldest item.

@@ -1,0 +1,405 @@
+{
+  "torricelli-drain": {
+    "label": [
+      "同一个小孔，为什么越漏越近？",
+      "Why does the same outlet send water a shorter distance as the tank drains?"
+    ],
+    "control": ["放水时间（秒）", "Time since opening (s)"],
+    "min": 0.0,
+    "max": 20.0,
+    "step": 0.1,
+    "initial": 8.0,
+    "stops": [
+      [0.0, 4.0],
+      [4.0, 10.0],
+      [10.0, 20.0]
+    ]
+  },
+  "poiseuille-radius": {
+    "label": [
+      "同样的压差，粗一点的圆管能多送多少液体？",
+      "How much more liquid does a round pipe carry under the same pressure drop?"
+    ],
+    "control": ["管道半径（毫米）", "Pipe radius (mm)"],
+    "min": 1.0,
+    "max": 5.0,
+    "step": 0.05,
+    "initial": 4.0,
+    "stops": [
+      [1.5, 2.0],
+      [2.0, 4.0],
+      [4.0, 5.0]
+    ]
+  },
+  "pipe-piezometers": {
+    "label": [
+      "缩口附近少掉的是压力水头，还是总水头？",
+      "At a constriction, what happens to pressure head and total head?"
+    ],
+    "control": ["体积流量（升每秒）", "Volume flow (L/s)"],
+    "min": 0.5,
+    "max": 2.8,
+    "step": 0.05,
+    "initial": 2.25,
+    "stops": [
+      [0.5, 1.5],
+      [1.5, 2.5],
+      [2.5, 2.8]
+    ]
+  },
+  "parallel-pipe-flow": {
+    "label": [
+      "两支管接在同一对节点上，水会平分吗？",
+      "Will two pipes connecting the same pair of junctions split the water evenly?"
+    ],
+    "control": ["第二支管与第一支管的半径比", "Radius of branch 2 divided by branch 1"],
+    "min": 0.55,
+    "max": 1.6,
+    "step": 0.01,
+    "initial": 1.24,
+    "stops": [
+      [1.0, 1.0],
+      [1.0, 1.23],
+      [1.23, 0.55]
+    ]
+  },
+  "pump-operating-point": {
+    "label": [
+      "阀门慢慢关小，泵为什么沿着自己的曲线迁移？",
+      "As a valve closes, why does the running pump move along its curve?"
+    ],
+    "control": ["管路阻力系数", "System resistance coefficient"],
+    "min": 0.06,
+    "max": 0.7,
+    "step": 0.01,
+    "initial": 0.27,
+    "stops": [
+      [0.06, 0.08],
+      [0.08, 0.35],
+      [0.35, 0.7]
+    ]
+  },
+  "jet-vane-momentum": {
+    "label": [
+      "出水速度的大小相同，导流板为什么还会受力？",
+      "Why does a vane feel a push if the jet leaves at the same speed?"
+    ],
+    "control": ["水流转过的角度", "Jet turning angle"],
+    "min": 0.0,
+    "max": 180.0,
+    "step": 1.0,
+    "initial": 90.0,
+    "stops": [
+      [0.0, 25.0],
+      [25.0, 90.0],
+      [90.0, 180.0]
+    ]
+  },
+  "hydraulic-jump": {
+    "label": [
+      "水渠里那道突然抬高的水面从何而来？",
+      "Why does a sudden rise form across a flowing channel?"
+    ],
+    "control": ["上游弗劳德数", "Upstream Froude number"],
+    "min": 1.0,
+    "max": 3.5,
+    "step": 0.01,
+    "initial": 2.35,
+    "stops": [
+      [1.0, 1.45],
+      [1.45, 2.5],
+      [2.5, 3.5]
+    ]
+  },
+  "critical-flume": {
+    "label": [
+      "给定流量时，浅流和深流之间的分界在哪？",
+      "At a fixed discharge, what separates the shallow and deep flow states?"
+    ],
+    "control": ["喉道宽度（米）", "Throat width (m)"],
+    "min": 0.3,
+    "max": 1.28,
+    "step": 0.01,
+    "initial": 0.55,
+    "stops": [
+      [1.28, 0.8],
+      [0.8, 0.63],
+      [0.63, 0.3]
+    ]
+  },
+  "counterflow-exchanger": {
+    "label": [
+      "同一块换热面，两股水改为逆向流动会怎样？",
+      "What changes when two streams travel in opposite directions across the same exchanger?"
+    ],
+    "control": ["换热单元数 NTU", "Number of transfer units"],
+    "min": 0.0,
+    "max": 5.0,
+    "step": 0.05,
+    "initial": 2.2,
+    "stops": [
+      [0.2, 2.2],
+      [2.2, 2.2],
+      [2.2, 4.6]
+    ]
+  },
+  "heat-sink-fin": {
+    "label": [
+      "翅片多伸出一截，能多带走多少热？",
+      "How much extra heat will another length of cooling fin remove?"
+    ],
+    "control": ["翅片长度（厘米）", "Fin length (cm)"],
+    "min": 2.0,
+    "max": 20.0,
+    "step": 0.25,
+    "initial": 8.0,
+    "stops": [
+      [2.0, 5.0],
+      [5.0, 12.0],
+      [12.0, 20.0]
+    ]
+  },
+  "lumped-sphere-cooling": {
+    "label": [
+      "大球表面积更大，为什么降温反而慢？",
+      "A bigger sphere has more surface. Why can it cool more slowly?"
+    ],
+    "control": ["第二个球的半径（厘米）", "Radius of the second sphere (cm)"],
+    "min": 0.6,
+    "max": 3.25,
+    "step": 0.05,
+    "initial": 2.1,
+    "stops": [
+      [1.0, 2.1],
+      [2.1, 2.1],
+      [2.1, 0.6]
+    ]
+  },
+  "thermal-touch-effusivity": {
+    "label": [
+      "材料都在室温，指尖究竟在感受什么？",
+      "Two samples share one room temperature. What does a fingertip actually sense?"
+    ],
+    "control": ["材料热感受率（国际单位）", "Material effusivity (SI units)"],
+    "min": 200.0,
+    "max": 16000.0,
+    "step": 50.0,
+    "initial": 5200.0,
+    "stops": [
+      [200.0, 650.0],
+      [650.0, 3600.0],
+      [3600.0, 16000.0]
+    ]
+  },
+  "layered-wall-heat": {
+    "label": [
+      "温差固定时，哪一层墙最能阻挡热流？",
+      "With fixed temperatures, which wall layer does most to slow the heat?"
+    ],
+    "control": ["保温层厚度（毫米）", "Insulation thickness (mm)"],
+    "min": 0.0,
+    "max": 120.0,
+    "step": 1.0,
+    "initial": 45.0,
+    "stops": [
+      [0.0, 0.0],
+      [0.0, 24.0],
+      [24.0, 112.0]
+    ]
+  },
+  "daily-ground-temperature": {
+    "label": [
+      "下午地表到顶时，地下为何还要继续升温？",
+      "Why does soil keep warming after the surface has reached its daily peak?"
+    ],
+    "control": ["探头深度（厘米）", "Probe depth (cm)"],
+    "min": 0.0,
+    "max": 38.0,
+    "step": 0.5,
+    "initial": 14.0,
+    "stops": [
+      [0.0, 5.0],
+      [5.0, 15.0],
+      [15.0, 38.0]
+    ]
+  },
+  "self-heating-slab": {
+    "label": [
+      "厚板两面保持同温，哪里会先逼近最高温？",
+      "Both faces of a slab are held at one temperature. Where does the maximum lie?"
+    ],
+    "control": ["体积发热率（千瓦每立方米）", "Volumetric heating (kW/m³)"],
+    "min": 0.0,
+    "max": 220.0,
+    "step": 5.0,
+    "initial": 125.0,
+    "stops": [
+      [0.0, 100.0],
+      [100.0, 145.0],
+      [145.0, 220.0]
+    ]
+  },
+  "radiation-shields": {
+    "label": [
+      "屏板自己也会变热，为什么放在中间仍有效？",
+      "If a shield heats up and radiates too, why does it still reduce heat transfer?"
+    ],
+    "control": ["中间屏板数量", "Intermediate radiation shields"],
+    "min": 0.0,
+    "max": 5.0,
+    "step": 1.0,
+    "initial": 2.0,
+    "stops": [
+      [0.0, 0.0],
+      [0.0, 1.0],
+      [1.0, 5.0]
+    ]
+  },
+  "impulsive-plate-flow": {
+    "label": [
+      "一块底板突然启动，远处的液体会立刻一起动吗？",
+      "When the bottom plate suddenly starts moving, does distant liquid move at once?"
+    ],
+    "control": ["启动后的时间（秒）", "Time since the plate started (s)"],
+    "min": 0.0,
+    "max": 40.0,
+    "step": 0.1,
+    "initial": 12.0,
+    "stops": [
+      [0.0, 2.0],
+      [2.0, 10.0],
+      [10.0, 36.0]
+    ]
+  },
+  "oscillatory-stokes-layer": {
+    "label": [
+      "底板改成反复来回运动，为什么流体深处几乎不动？",
+      "Why does repeated back-and-forth motion barely reach the distant liquid?"
+    ],
+    "control": ["底板往复频率（赫兹）", "Wall oscillation frequency (Hz)"],
+    "min": 0.13,
+    "max": 3.5,
+    "step": 0.01,
+    "initial": 0.8,
+    "stops": [
+      [0.13, 0.25],
+      [0.25, 0.25],
+      [0.25, 3.5]
+    ]
+  },
+  "rotating-bucket-surface": {
+    "label": [
+      "一桶水和桶一起匀速转时，为什么中间低、边上高？",
+      "Why does water spinning with a bucket sit lower at the centre and higher at the rim?"
+    ],
+    "control": ["整桶水的转速（转每分）", "Rotation rate (rpm)"],
+    "min": 0.0,
+    "max": 125.0,
+    "step": 1.0,
+    "initial": 75.0,
+    "stops": [
+      [0.0, 40.0],
+      [40.0, 75.0],
+      [75.0, 125.0]
+    ]
+  },
+  "liquid-jet-breakup": {
+    "label": [
+      "表面张力通常抹平起伏，为什么一根液柱有时反而会长出细颈？",
+      "Surface tension tends to smooth surfaces. Why can it amplify necks in a liquid thread?"
+    ],
+    "control": ["无量纲波数 kR", "Dimensionless wavenumber kR"],
+    "min": 0.35,
+    "max": 1.45,
+    "step": 0.01,
+    "initial": 0.7,
+    "stops": [
+      [1.44, 1.16],
+      [0.7, 0.7],
+      [0.7, 1.45]
+    ]
+  },
+  "pipe-taylor-dispersion": {
+    "label": [
+      "同一股平均流速下，染料脉冲为何会变得更宽？",
+      "Why does a dye pulse widen even in a frame moving with the mean pipe flow?"
+    ],
+    "control": ["管半径定义的佩克莱数", "Péclet number based on pipe radius"],
+    "min": 0.0,
+    "max": 40.0,
+    "step": 0.25,
+    "initial": 21.0,
+    "stops": [
+      [8.0, 21.0],
+      [21.0, 21.0],
+      [21.0, 39.0]
+    ]
+  },
+  "layered-groundwater-flow": {
+    "label": [
+      "每一层本身各向相同，叠在一起为何就沿层更好流？",
+      "If each layer is isotropic, why does the stack transmit water more easily along the beds?"
+    ],
+    "control": [
+      "低渗透层与高渗透层的导水率之比",
+      "Tight-layer conductivity as a fraction of the open layer"
+    ],
+    "min": 0.03,
+    "max": 1.0,
+    "step": 0.01,
+    "initial": 0.25,
+    "stops": [
+      [1.0, 0.3],
+      [0.3, 0.09],
+      [0.09, 0.03]
+    ]
+  },
+  "lock-exchange-current": {
+    "label": [
+      "两边水面同高，抽开中间隔板后哪条流会在下面走？",
+      "The two sides start at the same water level. Which current goes underneath when the divider lifts?"
+    ],
+    "control": ["密度差（千分比）", "Relative density contrast (per mille)"],
+    "min": 0.0,
+    "max": 27.0,
+    "step": 0.1,
+    "initial": 10.0,
+    "stops": [
+      [9.0, 9.0],
+      [9.0, 9.0],
+      [3.0, 27.0]
+    ]
+  },
+  "hindered-settling": {
+    "label": [
+      "同样大的颗粒，一起往下掉会和单颗一样快吗？",
+      "Will identical particles fall as fast together as one does alone?"
+    ],
+    "control": ["悬浮颗粒体积分数（%）", "Suspended solids volume fraction (%)"],
+    "min": 0.0,
+    "max": 35.0,
+    "step": 1.0,
+    "initial": 17.0,
+    "stops": [
+      [0.0, 11.0],
+      [11.0, 18.0],
+      [18.0, 35.0]
+    ]
+  },
+  "droplet-evaporation-square": {
+    "label": [
+      "空气条件相同，一滴水的半径翻倍，会晚多久消失？",
+      "In the same air, how much longer does a droplet last if its starting radius doubles?"
+    ],
+    "control": ["第二滴初始半径（微米）", "Starting radius of droplet 2 (µm)"],
+    "min": 22.0,
+    "max": 82.0,
+    "step": 1.0,
+    "initial": 67.0,
+    "stops": [
+      [48.0, 67.0],
+      [67.0, 67.0],
+      [67.0, 24.0]
+    ]
+  }
+}

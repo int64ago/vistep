@@ -1,0 +1,56 @@
+.principle-study {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  color: #273f43;
+  background: #f7f6ef;
+}
+.principle-drawing {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 43svh, 420px);
+  font-family: inherit;
+}
+.principle-settings {
+  width: min(90%, 44rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin: 0 auto 1rem;
+  font-size: 1rem;
+}
+.principle-settings label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+.principle-settings output {
+  font-variant-numeric: tabular-nums;
+}
+.principle-settings input {
+  flex: 1 1 7rem;
+  min-width: 0;
+  height: 44px;
+  accent-color: #376e6b;
+}
+.principle-settings select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+  background: #fffdf7;
+  color: inherit;
+  border: 1px solid #c8cec4;
+  border-radius: 0.6rem;
+  padding: 0 0.6rem;
+}
+@media (max-width: 600px) {
+  .principle-drawing {
+    height: auto;
+    max-height: 40svh;
+  }
+  .principle-settings {
+    gap: 0 0.75rem;
+  }
+}

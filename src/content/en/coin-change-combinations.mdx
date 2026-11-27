@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Let C(d,a) count combinations for amount a using the first d denominations. Split by whether a new coin appears. Removing one new coin from the second group creates a bijection to the smaller amount in the same row.
+
+<h2 id="try">Make a prediction</h2>
+
+Set the amount to seven. Count the hands with a four and the hands without a four separately, then add them to check the result.
+
+<h2 id="deeper">Model assumptions</h2>
+
+Coins are available without quantity limits and amounts are integers. Processing amounts as the outer loop can instead count ordered sequences. Here the rows enforce a denomination order.

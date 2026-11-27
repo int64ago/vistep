@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The span includes today and every consecutive preceding day with price no higher than today. The stack keeps indices with decreasing prices. After popping prices at or below today’s, the top is the closest strictly greater price on the left.
+
+<h2 id="try">Make a prediction</h2>
+
+Pause at the second seven. Decide whether the first seven will pop and check whether the completed bracket crosses it.
+
+<h2 id="deeper">Model assumptions</h2>
+
+Each index enters and leaves the stack at most once, giving O(n) total time. The chart retains all earlier bars for context. Dark bars mark the landmarks that are still on the stack.

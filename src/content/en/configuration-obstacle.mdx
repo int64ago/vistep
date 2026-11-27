@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The posts have radius 0.42 m and are 2 m apart center to center. Contact occurs at the sum of robot and post radii. Expanding each forbidden region by the robot radius turns the moving disk into a center point.
+
+<h2 id="try">Make a prediction</h2>
+
+Find the radius where the expanded outlines touch, then increase it slightly. Compare the robot body against the posts and its center against the shaded regions.
+
+<h2 id="deeper">Where the model applies</h2>
+
+Contact counts as collision, so clearance must be strictly positive. The disk only translates. A noncircular body that can rotate needs an orientation coordinate as well.

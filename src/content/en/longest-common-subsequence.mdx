@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+A subsequence may skip letters while retaining order in both strings. The drawing recovers one optimum, and other alignments may tie.
+
+<h2 id="try">Make a prediction</h2>
+
+Predict whether the thread count grows as each next letter becomes available.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The computation stores an optimum for every pair of prefixes, using a table proportional to the product of the lengths. Common substrings additionally require contiguity.

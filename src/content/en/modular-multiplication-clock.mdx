@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The map is x → m x mod 12. For d = gcd(m,12), it has 12/d distinct outputs and d inputs per occupied output.
+
+<h2 id="try">Make a prediction</h2>
+
+Try multipliers three, five, six and seven. Compute their greatest common divisor with twelve and predict the number of occupied destinations.
+
+<h2 id="deeper">Model assumptions</h2>
+
+A multiplicative inverse exists exactly when the greatest common divisor is one. For example, five is its own inverse because 5×5 leaves remainder one.

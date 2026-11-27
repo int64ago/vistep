@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Each interior step goes left or right with equal probability. Tiles zero and eight absorb arrivals permanently. Column height represents probability across paths, rather than the path of one walker.
+
+<h2 id="try">Make a prediction</h2>
+
+Try starting at either endpoint and observe the immediate outcome. Compare the eventual chance of finishing on the right when starting at tiles two and six.
+
+<h2 id="deeper">Where the model applies</h2>
+
+At interior tiles the eventual right-hit probability equals the average of the two neighbors, with endpoint values zero and one. The solution is i/8. Finite-time mass may still remain inside.

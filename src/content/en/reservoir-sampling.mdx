@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+A reservoir of capacity k accepts its first k items. For arrival n, draw an integer uniformly from one through n and replace the indicated slot if it is at most k.
+
+<h2 id="try">Make a prediction</h2>
+
+Pause on arrival six. Work out the retention chance for an earlier item and compare it with the chance for the new arrival.
+
+<h2 id="deeper">Model assumptions</h2>
+
+For an earlier item the probability is k/(n−1) × (1−1/n) = k/n. Independent uniform draws also yield a uniform k-subset. Playback fixes one draw sequence so it can be repeated.

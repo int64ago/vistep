@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+sRGB code values and light intensities are related by a piecewise nonlinear curve. To mix light, interpolate linear intensities and then encode the result.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare the midpoints at 50 percent. At either endpoint the two methods return exactly the same black or white.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The standard sRGB transfer curve is rounded to 8-bit codes for display. The comparison assumes correct color management and ignores ambient light.

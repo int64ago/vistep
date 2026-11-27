@@ -1,0 +1,1430 @@
+[
+  {
+    "slug": "bezier-construction",
+    "title": ["用直线画出贝塞尔曲线", "Drawing a Bézier curve with straight lines"],
+    "question": [
+      "画笔只会沿直线分点，怎样画出连续的弯钩？",
+      "How can a pen draw a smooth bend using only points on straight lines?"
+    ],
+    "summary": [
+      "沿控制折线按同一比例分点，再对新点重复两次。最末的点描出三次曲线。",
+      "Three rounds of interpolation reduce a four-point control polygon to one point on a cubic curve."
+    ],
+    "control": ["分点比例 t", "Interpolation fraction t"],
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "initial": 0.4,
+    "age": 12,
+    "aliases": [
+      ["字体", "控制点", "德卡斯特里奥"],
+      ["font outlines", "control polygon", "de Casteljau"]
+    ],
+    "related": ["polyline-simplification", "gradient-descent"],
+    "sources": [
+      {
+        "title": "MIT Hyperbook · Algorithms for Bézier curves",
+        "url": "https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node13.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["三段上取同一比例", "One fraction on three edges"],
+        "caption": [
+          "三个青点各自走过原线段的相同比例。",
+          "The three teal points travel the same fraction of their respective edges."
+        ],
+        "speech": [
+          "看三条灰边上的青点。边长不同，它们走过的距离也不同，但走过的比例相同。",
+          "Follow the teal marks on the grey edges. One may travel farther than another. What they share is the fraction of each edge covered."
+        ],
+        "from": 0,
+        "to": 0.25
+      },
+      {
+        "title": ["让新点再分点", "Interpolate again"],
+        "caption": [
+          "两层新线段把三个点收缩为一个落笔点。",
+          "Two further rounds reduce three marks to one pen tip."
+        ],
+        "speech": [
+          "把三个青点连成两条线段，在两段上照样取点。最后再连一次，亮点的位置就确定了。",
+          "Connect adjacent teal marks and repeat the same operation. One final interpolation puts the bright tip at a unique position."
+        ],
+        "from": 0.25,
+        "to": 0.65
+      },
+      {
+        "title": ["留下笔尖的轨迹", "Leave a trace"],
+        "caption": [
+          "连续改变比例，笔尖从第一个端点走到最后一个。",
+          "Changing the fraction continuously carries the tip to the last endpoint."
+        ],
+        "speech": [
+          "曲线留在笔尖身后。比例等于一时，每次分点都取线段末端，所以最后落在第四个控制点。",
+          "Watch the line left behind the tip. At a fraction of one every interpolation takes its second endpoint, so the pen arrives at the fourth control point."
+        ],
+        "from": 0.65,
+        "to": 1
+      }
+    ],
+    "article": {
+      "understand": [
+        "四个控制点固定。每次取相邻两点的加权平均，权重分别为 1−t 与 t；将同一步骤重复三层就求得曲线上的一点。",
+        "Fix four control points. Average each neighboring pair with weights 1−t and t. Three successive levels give one point on the cubic."
+      ],
+      "try": [
+        "设 t 为一半。第一层三个青点都在各自边的中点。再把 t 调到零，所有层的第一个点会重合在起点。",
+        "Set t to one half and check the three midpoints. Return it to zero and the first point at every level collapses onto the starting control point."
+      ],
+      "deeper": [
+        "中间两个控制点牵引曲线的方向，曲线一般不穿过它们。参数 t 表示插值比例，等量增加 t 没有保证相同的弧长。",
+        "The two inner handles steer the curve and generally lie off it. Equal steps in t give equal parameter increments, which can cover different arc lengths."
+      ]
+    }
+  },
+  {
+    "slug": "circle-inversion",
+    "title": ["圆反演把直线弯成什么？", "What becomes of a line under circle inversion?"],
+    "question": [
+      "同一条射线上成对的点，怎样把一条直线变成圆？",
+      "Can pairing points along rays turn a straight line into a circle?"
+    ],
+    "summary": [
+      "让原点和像点到圆心的距离乘积固定，跟踪直线上的一点和它留下的像。",
+      "Keep the product of two radial distances fixed, then follow an entire line through the mapping."
+    ],
+    "control": ["直线上的位置", "Position on the line"],
+    "min": -2,
+    "max": 2,
+    "step": 0.02,
+    "initial": 0,
+    "age": 14,
+    "aliases": [
+      ["圆变换", "倒数", "几何反演"],
+      ["inversive geometry", "reciprocal distance", "circle map"]
+    ],
+    "related": ["bezier-construction", "voronoi"],
+    "sources": [
+      {
+        "title": "MathWorld · Inversion",
+        "url": "https://mathworld.wolfram.com/Inversion.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["找同一条射线", "Find the ray"],
+        "caption": [
+          "原点和像点依次落在同一条射线上。",
+          "Each source-image pair lies on a common ray."
+        ],
+        "speech": [
+          "从圆心出发，穿过直线上的标记。沿着这条视线可以找到对应的像点。",
+          "Start at the center and look through the mark on the straight line. Its partner must lie somewhere along that very same ray."
+        ],
+        "from": 0,
+        "to": -1
+      },
+      {
+        "title": ["距离做乘法", "Couple two distances"],
+        "caption": [
+          "两段半径的乘积恒等于反演圆半径的平方。",
+          "The radial distances multiply to the reference radius squared."
+        ],
+        "speech": [
+          "直线上的点移近圆心时，像点向外移动。半径固定，一段变短，另一段便必须变长。",
+          "As the straight-line mark approaches the center, its partner moves outward. Their radial distances multiply to a fixed number."
+        ],
+        "from": -1,
+        "to": 0
+      },
+      {
+        "title": ["直线的另一半", "Trace the other half"],
+        "caption": [
+          "像点留在经过反演中心的圆上。",
+          "The image follows a circle through the inversion center."
+        ],
+        "speech": [
+          "看另一半直线上各点映到哪里。直线越向远方延伸，像越靠近圆心；任何有限的原点都不会正好映到圆心。",
+          "Continue along the opposite half of the line. Its image curls back toward the center. Only the limiting point at infinity could complete the circle there."
+        ],
+        "from": 0,
+        "to": 2
+      }
+    ],
+    "article": {
+      "understand": [
+        "取反演半径为 1，把非零向量 P 映为 P 除以其长度的平方。两点共线而且方向相同，离中心的距离互为倒数。",
+        "With reference radius one, divide each nonzero position vector by its squared length. The source and image share a direction and have reciprocal distances."
+      ],
+      "try": [
+        "沿蓝直线移动标记。它与反演圆的交点在映射下保持原位；直线最近点对应像圆上离圆心最远的点。",
+        "Sweep along the blue line. Where it crosses the reference circle the pair coincides. The nearest point of the line maps to the farthest point of the image circle."
+      ],
+      "deeper": [
+        "对竖线 x=d，像满足 (x−1/(2d))²+y²=(1/(2d))²。本片取 d=0.68；有限线段只覆盖像圆的一段。中心处没有有限的像。",
+        "For the line x=d the image satisfies (x−1/(2d))²+y²=(1/(2d))². Here d=0.68. A finite segment covers only part of the image circle and the center has no finite inverse."
+      ]
+    }
+  },
+  {
+    "slug": "shoelace-area",
+    "title": ["鞋带公式怎样抵消多算的面积？", "How the shoelace formula cancels extra area"],
+    "question": [
+      "参考点放在多边形外，还能用三角形拼出正确面积吗？",
+      "Can triangles based outside a polygon still measure its area?"
+    ],
+    "summary": [
+      "沿边依次累加带符号的三角形，重叠区域由相反方向的贡献抵消。",
+      "Walk the polygon boundary and add oriented triangle areas so that overlapping contributions cancel."
+    ],
+    "control": ["已走过的边数", "Edges accumulated"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 3,
+    "age": 12,
+    "aliases": [
+      ["测量土地", "有向面积", "多边形"],
+      ["surveying", "oriented area", "polygon area"]
+    ],
+    "related": ["pick-lattice-area", "voronoi"],
+    "sources": [
+      {
+        "title": "MathWorld · Shoelace Formula",
+        "url": "https://mathworld.wolfram.com/ShoelaceFormula.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["逐边扇开", "Fan out from a reference point"],
+        "caption": [
+          "每走一条边，就从同一参考点张开一个三角形。",
+          "Each new boundary edge creates one triangle with the fixed reference point."
+        ],
+        "speech": [
+          "参考点在图形外。沿多边形往前走，每经过一条边，就把它的两个端点和参考点连接起来。",
+          "The reference point sits outside the shape. For every edge you visit, connect its two ends back to that same point."
+        ],
+        "from": 0,
+        "to": 2
+      },
+      {
+        "title": ["反向的贡献", "An opposite contribution"],
+        "caption": [
+          "转向相反时，三角形的面积从累计值中扣除。",
+          "Reversing the turn subtracts a triangle from the running sum."
+        ],
+        "speech": [
+          "两种颜色区分带符号的面积。检查三角形边的走向就能知道，这一步应把面积加上还是扣掉。",
+          "The two colors mark opposite signs. Follow the boundary direction of a fan triangle before deciding whether it contributes a credit or a debit."
+        ],
+        "from": 2,
+        "to": 4
+      },
+      {
+        "title": ["回到起点", "Close the walk"],
+        "caption": [
+          "最后一条边封口，留下多边形的面积。",
+          "The closing edge completes the signed sum."
+        ],
+        "speech": [
+          "闭合之前，读数只是一段边界的累计。现在最后一条边也回到起点，多算的外部区域恰好抵消。",
+          "Until the walk closes, the number is only a partial sum. With the last edge in place, outer overlaps cancel and the polygon area survives."
+        ],
+        "from": 4,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "令 O 为参考点。每条有向边 AB 贡献叉积 OA×OB 的一半。把所有边首尾相连走一圈，三角形的有向面积总和等于多边形的有向面积。",
+        "Taking O as origin, each directed edge AB contributes half the cross product OA×OB. Summing around the closed boundary yields the oriented polygon area."
+      ],
+      "try": [
+        "逐边推进，在每次橙色三角形出现时检查累计值的下降。停在倒数第二条边，再补上回到起点的一条边。",
+        "Step one edge at a time and watch the total drop for a negative triangle. Stop one edge short and then close the polygon."
+      ],
+      "deeper": [
+        "反向遍历会让所有符号一起翻转。简单多边形取总和的绝对值就是面积；自交路径所得是带重绕数的代数面积。",
+        "Reversing the walk flips every sign. For a simple polygon the magnitude gives ordinary area. A self-crossing path instead counts area according to winding."
+      ]
+    }
+  },
+  {
+    "slug": "pick-lattice-area",
+    "title": ["数格点，怎样得到斜边围出的面积？", "Measuring a lattice polygon by counting dots"],
+    "question": [
+      "一条斜边划破许多方格，为什么只数点也够？",
+      "How can dots measure a polygon whose sloping edges cut through squares?"
+    ],
+    "summary": [
+      "区分内部点和边界点，把皮克公式与逐边算出的面积对照。",
+      "Separate interior from boundary lattice points and check Pick’s formula against a coordinate area calculation."
+    ],
+    "control": ["上顶点的格点位置", "Lattice position of the top vertex"],
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "initial": 5,
+    "age": 12,
+    "aliases": [
+      ["格点多边形", "皮克定理", "数方格"],
+      ["Pick theorem", "grid points", "lattice polygon"]
+    ],
+    "related": ["shoelace-area", "voronoi"],
+    "sources": [
+      {
+        "title": "MathWorld · Pick's Theorem",
+        "url": "https://mathworld.wolfram.com/PicksTheorem.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先看点的位置", "Classify the dots"],
+        "caption": [
+          "实心点在内部，空心点都落在边上。",
+          "Solid interior dots and outlined boundary dots have different roles."
+        ],
+        "speech": [
+          "斜边穿过某个格点时，那个点也是边界点。沿着四条边看一圈，别只数顶点。",
+          "Look all along each sloping edge. A lattice point exactly on it counts as boundary even if it is nowhere near a corner."
+        ],
+        "from": 2,
+        "to": 3
+      },
+      {
+        "title": ["加一半，再减一", "Give boundary points half weight"],
+        "caption": [
+          "面积等于内部点数加边界点数的一半，再减一。",
+          "Area equals interior count plus half the boundary count minus one."
+        ],
+        "speech": [
+          "移动一个顶点，边上的点和内部的点会重新归类。把两种计数代入公式，再和坐标算出的面积比较。",
+          "Moving a vertex changes how some dots are classified. Use the two counts in the formula, then check the result against an independent coordinate calculation."
+        ],
+        "from": 3,
+        "to": 6
+      },
+      {
+        "title": ["换一条斜边", "Try a different slope"],
+        "caption": [
+          "顶点移到新格点后，两个独立算法仍应一致。",
+          "At the new lattice vertex the two area calculations still agree."
+        ],
+        "speech": [
+          "让顶点再向外走一步。即使某条边失去中间的格点，只要顶点仍全在格点上，公式仍给出正确面积。",
+          "Take another integer step. An edge can lose an intermediate boundary dot, yet the count still gives the correct area for this simple lattice polygon."
+        ],
+        "from": 6,
+        "to": 8
+      }
+    ],
+    "article": {
+      "understand": [
+        "把格距作为长度单位。取没有洞、边不自交且每个顶点都在格点上的多边形，记内部格点数为 I、边界格点数为 B，则面积为 I+B/2−1。",
+        "Use the grid spacing as one unit. For a simple lattice polygon without holes, with I interior and B boundary lattice points, area is I+B/2−1."
+      ],
+      "try": [
+        "移动上顶点，特别留意格点刚好落在斜边上的一帧。画面独立用叉积和计算面积，可以逐个状态核对。",
+        "Move the upper vertex and identify a frame where a sloping edge passes through an extra grid point. Check the count against an independent signed-area sum."
+      ],
+      "deeper": [
+        "最小格点三角形可由三个边界点围成，内部格点为零，公式仍给 1/2。顶点脱离格点后，此计数关系一般失效。",
+        "A primitive lattice triangle can have three boundary dots and no interior dots, giving area one half. Moving a vertex off the lattice generally invalidates the relation."
+      ]
+    }
+  },
+  {
+    "slug": "euler-line",
+    "title": ["三角形的三个中心为何总在一条线上？", "Three triangle centers on the Euler line"],
+    "question": [
+      "重心、外心和垂心的定义各不相同，为何会排成一行？",
+      "Why should the centroid, circumcenter and orthocenter line up?"
+    ],
+    "summary": [
+      "移动顶点，跟踪三条构造产生的中心，并测量重心分割两端的比例。",
+      "Move one vertex, track three independently defined centers and compare the two intervals on their common line."
+    ],
+    "control": ["顶点的横坐标", "Horizontal position of the apex"],
+    "min": -1.2,
+    "max": 1.7,
+    "step": 0.02,
+    "initial": 0.45,
+    "age": 14,
+    "aliases": [
+      ["欧拉线", "垂心", "重心", "外心"],
+      ["Euler line", "centroid", "circumcenter", "orthocenter"]
+    ],
+    "related": ["affine-shear", "center-of-mass"],
+    "sources": [
+      {
+        "title": "MathWorld · Euler Line",
+        "url": "https://mathworld.wolfram.com/EulerLine.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先找等距点", "Locate the equal-distance point"],
+        "caption": [
+          "外心 O 到三个顶点的距离相同。",
+          "The circumcenter O is equidistant from all three vertices."
+        ],
+        "speech": [
+          "看淡色圆弧，三个顶点都落在同一个圆上。它的中心 O 由边的垂直平分线决定。",
+          "All three vertices meet the pale circumcircle. Its center O sits at the intersection of perpendicular bisectors."
+        ],
+        "from": -1.2,
+        "to": -0.35
+      },
+      {
+        "title": ["中线与高线", "Bring in medians and altitudes"],
+        "caption": ["中线交于 G，高线交于 H。", "Medians meet at G and altitudes meet at H."],
+        "speech": [
+          "再找到一条中线和一条高。它们分别指向重心和垂心。跟踪顶点移动时这两个中心与外心的位置。",
+          "Trace a median toward the centroid and an altitude toward the orthocenter. Watch how both marks shift relative to O as the vertex moves."
+        ],
+        "from": -0.35,
+        "to": 0.65
+      },
+      {
+        "title": ["测两段的比例", "Compare the two gaps"],
+        "caption": [
+          "G 处在 O 与 H 之间，OG 与 GH 的比为一比二。",
+          "G divides OH into two intervals in the ratio one to two."
+        ],
+        "speech": [
+          "这三个标记始终共线。沿直线从外心走到重心，再到垂心，后半段恰是前一段的两倍。",
+          "The three marks stay on one line. Starting at the circumcenter, the second leg of the trip is exactly twice as long as the first."
+        ],
+        "from": 0.65,
+        "to": 1.7
+      }
+    ],
+    "article": {
+      "understand": [
+        "三角形的外心 O 是外接圆心，重心 G 是三顶点位置的平均，垂心 H 是高线交点。在以 O 为原点的坐标系中，H 的位置是三个顶点向量之和。",
+        "O is the circumcenter, G the vertex average and H the altitude intersection. With the origin at O, the position vector of H is the sum of the three vertex vectors."
+      ],
+      "try": [
+        "移动上顶点。检查从顶点发出的高是否经过 H，再比较 OG 与 GH 的长度。三角形变形时，这个比例仍保持。",
+        "Move the apex. Check that the altitude from the apex runs through H, then compare OG to GH as the shape changes."
+      ],
+      "deeper": [
+        "向量 OH=3OG 给出共线和 1:2 分割。对等边三角形，三个点全部重合，不能用这三个重合点确定一条唯一的欧拉线。",
+        "The vector identity OH=3OG gives collinearity and the 1:2 division. In an equilateral triangle the three centers coincide and cannot determine a unique line."
+      ]
+    }
+  },
+  {
+    "slug": "rolling-cycloid",
+    "title": ["轮缘上的一点走哪条路？", "The path of a mark on a rolling wheel"],
+    "question": [
+      "车轮匀速向前，轮缘上的小点也匀速吗？",
+      "Does a rim mark move at constant speed when the wheel center does?"
+    ],
+    "summary": [
+      "把轮心平移与轮缘旋转叠在一起，沿一周轨迹找到尖点和最高点。",
+      "Add rotation to center translation and locate the cusp and crest of a cycloid."
+    ],
+    "control": ["转过的圈数", "Wheel revolutions"],
+    "min": 0,
+    "max": 1,
+    "step": 0.005,
+    "initial": 0.5,
+    "age": 10,
+    "aliases": [
+      ["摆线", "滚轮", "无滑动"],
+      ["cycloid", "wheel track", "no slip"]
+    ],
+    "related": ["circle-sector-area", "bicycle-circular-motion"],
+    "sources": [
+      {
+        "title": "MathWorld · Cycloid",
+        "url": "https://mathworld.wolfram.com/Cycloid.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["地面接触点", "Start at contact"],
+        "caption": [
+          "轮心开始平移，而接触点的瞬时速度为零。",
+          "The center translates while the instantaneous contact point is at rest."
+        ],
+        "speech": [
+          "从地面上的亮点开始。车轮无滑动，接触瞬间转动速度与向前的平移恰好抵消。",
+          "Start with the bright mark touching the ground. With no slip, its rotational velocity at that instant exactly cancels the forward translation."
+        ],
+        "from": 0,
+        "to": 0.25
+      },
+      {
+        "title": ["轮缘越过最高处", "Climb to the crest"],
+        "caption": [
+          "半周时轮缘点恰在轮心上方，运动方向向前。",
+          "At half a turn the rim mark lies directly above the moving center."
+        ],
+        "speech": [
+          "跟着辐条看亮点如何升高。在最高处，转动和平移都指向前方，这一点的速度达到轮心速度的两倍。",
+          "Follow the spoke up to the crest. Rotation and translation now point the same way, so the rim mark moves twice as fast as the center."
+        ],
+        "from": 0.25,
+        "to": 0.5
+      },
+      {
+        "title": ["落地形成尖点", "Return to a cusp"],
+        "caption": [
+          "滚完一周，轮心前进一个周长，亮点再次触地。",
+          "After a full turn the center has advanced one circumference and the mark touches down."
+        ],
+        "speech": [
+          "亮点再次贴地，轨迹回到尖点。量一下两个接地点间的距离，这正是车轮在地上展开的一圈周长。",
+          "The mark descends to its next cusp. The distance between consecutive contacts equals the length of one complete rim unrolled onto the ground."
+        ],
+        "from": 0.5,
+        "to": 1
+      }
+    ],
+    "article": {
+      "understand": [
+        "令转角为 θ、半径为 r。轮心横坐标为 rθ，轮缘点相对轮心同时转动，两种运动合成 x=r(θ−sinθ)、y=r(1−cosθ)。",
+        "For angle θ and radius r the center has advanced rθ. Combining that displacement with rotation gives x=r(θ−sinθ) and y=r(1−cosθ)."
+      ],
+      "try": [
+        "把圈数停在 0、0.5 和 1。比较轮缘点相对于地面的高度，再检查半周时它是否位于轮心的正上方。",
+        "Pause at zero, one half and one full turn. Compare the mark’s height above ground and check its alignment with the center at the crest."
+      ],
+      "deeper": [
+        "模型假定刚性圆轮在直线上无滑动纯滚动。若轮子打滑，轮心平移距离与转角不再保持 rθ 的关系，轨迹会发生变化。",
+        "The construction assumes a rigid wheel rolling on a straight surface without slip. Sliding changes the relationship between translation and rotation and can change the trace."
+      ]
+    }
+  },
+  {
+    "slug": "pythagorean-dissection",
+    "title": ["四块三角形围出的平方关系", "Four triangles and the missing square"],
+    "question": [
+      "四个相同的直角三角形能把两条直角边的平方联系起来吗？",
+      "What do four identical right triangles reveal about their hypotenuse?"
+    ],
+    "summary": [
+      "在边长为 a+b 的方框内保留中央空白，用同一面积的两种算法推导勾股关系。",
+      "Compute the same framed area two ways, using four right triangles and the central square."
+    ],
+    "control": ["第一条直角边 a", "First leg a"],
+    "min": 1,
+    "max": 4,
+    "step": 0.05,
+    "initial": 2,
+    "age": 10,
+    "aliases": [
+      ["勾股定理", "面积证明", "拼图"],
+      ["Pythagoras", "dissection", "area proof"]
+    ],
+    "related": ["affine-shear", "shoelace-area"],
+    "sources": [
+      {
+        "title": "Ghent University · A proof by rearrangement",
+        "url": "https://cage.ugent.be/~hs/pythagoras/pythagorasrear.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["拼出方框", "Frame four copies"],
+        "caption": [
+          "四个直角朝外，四条斜边围住中间的空白。",
+          "Four right angles occupy the outer corners, leaving the hypotenuses inside."
+        ],
+        "speech": [
+          "沿外框走一圈。每条边都由一段短直角边和一段长直角边拼成，所以边长相同。",
+          "Walk around the frame. Each side consists of one leg of each length, giving the same total on every side."
+        ],
+        "from": 1,
+        "to": 1.8
+      },
+      {
+        "title": ["量中央空白", "Measure the opening"],
+        "caption": [
+          "中央四条边都是斜边，相邻的两个锐角互余。",
+          "Every inner edge is a hypotenuse and the two acute angles sum to a right angle."
+        ],
+        "speech": [
+          "中央开口有四条相等的边。直线上的两个锐角合起来九十度，余下的开口角也就是直角。",
+          "Look at an inner corner. The acute angles from the two tiles total ninety degrees, leaving another ninety for the opening."
+        ],
+        "from": 1.8,
+        "to": 3
+      },
+      {
+        "title": ["从总面积扣去四块", "Subtract the four pieces"],
+        "caption": [
+          "总面积扣掉 4×ab/2 后，剩下 c²=a²+b²。",
+          "Subtracting four half-ab tiles gives c²=a²+b²."
+        ],
+        "speech": [
+          "改变一条直角边，四块三角形一起改变。扣完它们的面积以后，中央空白始终正好等于两个直角边平方之和。",
+          "Change one leg and all four pieces respond. Subtracting their areas from the enclosing frame leaves the sum of the two leg squares."
+        ],
+        "from": 3,
+        "to": 4
+      }
+    ],
+    "article": {
+      "understand": [
+        "设另外一条直角边 b=3，斜边 c。外框的边长为 a+b，中央开口是边长为 c 的正方形。",
+        "Fix one leg b at 3 and call the hypotenuse c. The outer frame has side a+b and the inner square has side c."
+      ],
+      "try": [
+        "调到 a=4。四个三角形的总面积为 24，外框面积为 49，剩下的 25 正好是斜边 5 的平方。",
+        "Set a to 4. The four triangles occupy 24 of the outer 49 square units. The remaining 25 is the square of the hypotenuse, 5."
+      ],
+      "deeper": [
+        "展开 (a+b)² 再扣去 2ab，混合项抵消，得到 a²+b²。相邻锐角互余依赖原三角形有直角。",
+        "Expanding (a+b)² and subtracting 2ab cancels the mixed term. The complementary angles needed for the inner square rely on a right triangle."
+      ]
+    }
+  },
+  {
+    "slug": "sierpinski-sieve",
+    "title": ["三角形越分越多，面积为何越来越少？", "More triangles, less area"],
+    "question": [
+      "三角形的块数每次变成三倍，留下的面积会怎样？",
+      "If the number of triangles triples each round, what happens to their total area?"
+    ],
+    "summary": [
+      "逐层移除中心小三角形，同时追踪块数、边长和保留面积。",
+      "Remove each center triangle and track the surviving count, side length and area."
+    ],
+    "control": ["细分层数", "Subdivision depth"],
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "initial": 3,
+    "age": 10,
+    "aliases": [
+      ["谢尔宾斯基", "分形", "递归"],
+      ["Sierpinski gasket", "fractal", "recursion"]
+    ],
+    "related": ["circle-sector-area", "growth-logistic"],
+    "sources": [
+      {
+        "title": "MathWorld · Sierpiński Sieve",
+        "url": "https://mathworld.wolfram.com/SierpinskiSieve.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["去掉正中央", "Remove the center"],
+        "caption": [
+          "连接三边中点，四个全等小三角形只保留三个。",
+          "The midpoints split one triangle into four equal pieces and three survive."
+        ],
+        "speech": [
+          "看第一次分割。中央取走一块，三个角上的小三角形边长都只有原来的一半。",
+          "Watch the first cut remove the middle piece. Each of the three corner triangles measures half the original side length."
+        ],
+        "from": 0,
+        "to": 1
+      },
+      {
+        "title": ["每块重复同一动作", "Repeat in each survivor"],
+        "caption": [
+          "每一层块数乘三，单块面积除以四。",
+          "The count triples while the area of one piece falls by a factor of four."
+        ],
+        "speech": [
+          "现在只在仍有颜色的区域重复刚才的动作。空白处不再填回；每个有色角又留下三个更小的角。",
+          "Apply the same rule inside each colored survivor. Gaps stay empty and each surviving corner gives rise to three smaller corners."
+        ],
+        "from": 1,
+        "to": 3
+      },
+      {
+        "title": ["看总面积", "Track total area"],
+        "caption": [
+          "第 n 层保留原面积的 (3/4)ⁿ。",
+          "After n rounds the surviving fraction is (3/4)ⁿ."
+        ],
+        "speech": [
+          "图案变得越来越繁密，可是每次都会失去上一层有色面积的四分之一。块数增加和面积减少同时发生。",
+          "The pattern grows more intricate even as each round removes one quarter of the previous colored area. Count and total area move in opposite directions."
+        ],
+        "from": 3,
+        "to": 5
+      }
+    ],
+    "article": {
+      "understand": [
+        "连中点并挖去中央三角形，三个角各保留一个相似副本。对全部留下的三角形重复此规则。",
+        "Join the midpoints, remove the middle triangle and repeat on all three corner copies."
+      ],
+      "try": [
+        "从第零层走到第二层。第一层留下三块，第二层留下九块，每块面积变为最初的十六分之一。",
+        "Step from depth zero to depth two. Three pieces become nine, each with one sixteenth of the starting area."
+      ],
+      "deeper": [
+        "展示的是有限层的三角形并集。理想无限次迭代的极限面积为零，有限层的有色面积始终大于零。",
+        "The drawing is a finite union of triangles. Every displayed level has positive area; the ideal limiting set has zero area."
+      ]
+    }
+  },
+  {
+    "slug": "convex-hull-scan",
+    "title": ["一圈绷紧的边界怎样包住点群？", "Wrapping a taut boundary around a point cloud"],
+    "question": [
+      "多一个点，点群的外轮廓一定会变化吗？",
+      "Does one extra point always change the outside outline?"
+    ],
+    "summary": [
+      "逐个引入坐标点，用转向测试重建上下凸链，观察内点被边界跳过。",
+      "Admit points in order and build upper and lower convex chains using orientation tests."
+    ],
+    "control": ["已纳入的点数", "Points included"],
+    "min": 2,
+    "max": 13,
+    "step": 1,
+    "initial": 8,
+    "age": 12,
+    "aliases": [
+      ["凸包", "橡皮筋", "转向测试"],
+      ["convex hull", "monotone chain", "orientation"]
+    ],
+    "related": ["voronoi", "polyline-simplification"],
+    "sources": [
+      {
+        "title": "CGAL · 2D Convex Hulls and Extreme Points",
+        "url": "https://doc.cgal.org/latest/Convex_hull_2/index.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["从两点到轮廓", "From two points to a hull"],
+        "caption": [
+          "加入不共线的点，两点之间的线段扩成一个面。",
+          "A noncollinear point expands the initial segment into a region."
+        ],
+        "speech": [
+          "想象用一圈细线紧紧围住已经亮起的点。只有两个点时它退成线段，第三点偏开后才围出面积。",
+          "Imagine a taut thread enclosing the active dots. Two points give a segment. A third away from that line opens the first region."
+        ],
+        "from": 2,
+        "to": 4
+      },
+      {
+        "title": ["删除向里凹的转弯", "Skip inward bends"],
+        "caption": [
+          "外轮廓只保留向同一侧转的顶点。",
+          "Each convex chain keeps turns of a consistent sign."
+        ],
+        "speech": [
+          "沿一条候选边往前走。如果新点让中间点变成向内凹的弯，绷紧的细线就会跳过那个中间点。",
+          "Follow a candidate edge forward. If the next dot creates an inward dent, tightening the thread bypasses the dot at that bend."
+        ],
+        "from": 4,
+        "to": 8
+      },
+      {
+        "title": ["检验新增的点", "Test each additional dot"],
+        "caption": [
+          "内点保持轮廓，外点替换一段原有边界。",
+          "Interior points leave the outline intact and exterior points replace part of it."
+        ],
+        "speech": [
+          "观察刚变亮的点。落在包围区域里面时，旧边界完全够用；落在外面时，边界必须重新绕过它。",
+          "Find the newest bright dot. An interior arrival already fits inside the old hull, whereas an exterior arrival forces part of the boundary outward."
+        ],
+        "from": 8,
+        "to": 13
+      }
+    ],
+    "article": {
+      "understand": [
+        "凸包是包含所有输入点的最小凸集。这里按横坐标排序再构建两条单调链，依据三个点的叉积符号判断中间点是否需要保留。",
+        "The convex hull is the smallest convex set containing every input point. Two monotone chains use signed turns between sorted triples to retain their extreme vertices."
+      ],
+      "try": [
+        "最后两点依次进入时观察边界。倒数第二点在内部，最终一点伸到原边界以外，两次加入的效果不同。",
+        "Compare the last two arrivals. The penultimate dot lies inside, while the final one extends beyond the earlier hull."
+      ],
+      "deeper": [
+        "画面每次对已纳入的一组点重新计算完整凸包。共线的中间点不作为极点，只有两个点时边界退化为线段。",
+        "The hull is recomputed for the admitted set. Collinear intermediate points are omitted as extreme vertices and a two-point hull degenerates to a segment."
+      ]
+    }
+  },
+  {
+    "slug": "parabola-fold",
+    "title": ["把一个点折到一条线上，折痕围出什么？", "How folds outline a parabola"],
+    "question": [
+      "每次都把焦点折到准线上，直折痕为何会显出曲边？",
+      "Why does folding a focus onto a directrix reveal a curved boundary?"
+    ],
+    "summary": [
+      "每条折痕是点对的垂直平分线；沿法向追到等距切点，折痕包围出抛物线。",
+      "Construct perpendicular bisectors and locate their equal-distance contact points on a parabola."
+    ],
+    "control": ["准线上配对点的位置", "Point along the directrix"],
+    "min": -2,
+    "max": 2,
+    "step": 0.02,
+    "initial": 0.6,
+    "age": 14,
+    "aliases": [
+      ["折纸", "抛物线", "焦点准线"],
+      ["paper folding", "parabola", "focus directrix"]
+    ],
+    "related": ["bezier-construction", "ellipse-string-lab"],
+    "sources": [
+      {
+        "title": "MathWorld · Parabola",
+        "url": "https://mathworld.wolfram.com/Parabola.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["配对焦点和准线点", "Pair the two points"],
+        "caption": [
+          "折痕上每个点到配对的两点距离相同。",
+          "Every point on the crease is equidistant from the paired points."
+        ],
+        "speech": [
+          "固定一个焦点，再在直线上选一个点。把这两个点折到一起，折痕一定垂直平分它们的连线。",
+          "Pick a point on the straight directrix and pair it with the fixed focus. Folding one onto the other creates their perpendicular bisector."
+        ],
+        "from": -2,
+        "to": -0.8
+      },
+      {
+        "title": ["找到相切的一点", "Locate the contact"],
+        "caption": [
+          "从准线点做垂线，与折痕相交处恰好离焦点、准线等远。",
+          "The normal from the directrix meets the crease at equal focus and directrix distances."
+        ],
+        "speech": [
+          "沿所选准线点的垂线找到折痕。这个交点既满足折痕的等距条件，又正好取到了离准线的最短距离。",
+          "Follow the normal up from the selected point to the crease. Here the directrix distance is exactly the distance to the paired point itself."
+        ],
+        "from": -0.8,
+        "to": 0.35
+      },
+      {
+        "title": ["留下一簇切线", "Accumulate tangent creases"],
+        "caption": [
+          "更换配对点，直折痕成为同一抛物线的一簇切线。",
+          "Moving the partner makes a family of tangents to one parabola."
+        ],
+        "speech": [
+          "看亮点沿着弯曲的边界移动。每条直折痕只在自己的配对位置相切，许多条折痕一起显出包络。",
+          "The bright contact travels along the curved boundary. Each straight crease is tangent at its own contact and all the folds together reveal the envelope."
+        ],
+        "from": 0.35,
+        "to": 2
+      }
+    ],
+    "article": {
+      "understand": [
+        "以焦点 (0,1) 和准线 y=−1 为例。从准线点 (u,−1) 竖直向上，与垂直平分线的交点为 (u,u²/4)。",
+        "For focus (0,1) and directrix y=−1, the perpendicular bisector meets the vertical through (u,−1) at (u,u²/4)."
+      ],
+      "try": [
+        "滑到准线中央。折痕成为水平线，切点落在焦点和准线正中。接着滑向一侧，比较亮出的两段距离。",
+        "At the center of the directrix the crease is horizontal and the contact is halfway to the focus. Move aside and compare the two highlighted distances."
+      ],
+      "deeper": [
+        "折痕方程为 y=(u/2)x−u²/4。它与抛物线 y=x²/4 的高度差为 (x−u)²/4，故恰在 x=u 相切。",
+        "A crease has equation y=(u/2)x−u²/4. Subtracting this from x²/4 gives (x−u)²/4, which vanishes exactly at contact."
+      ]
+    }
+  },
+  {
+    "slug": "reuleaux-width",
+    "title": ["不是圆，为什么卡尺读数也不变？", "A constant caliper width without a circle"],
+    "question": [
+      "转动圆弧三角形，平行夹板的间距会忽大忽小吗？",
+      "Do parallel calipers open and close when a curved triangle turns?"
+    ],
+    "summary": [
+      "围绕等边三角形的三个顶点作圆弧，计算两侧支持点并对比周向宽度。",
+      "Build three circular arcs and track the two supporting contacts while the body rotates."
+    ],
+    "control": ["转动角度（度）", "Rotation in degrees"],
+    "min": 0,
+    "max": 180,
+    "step": 1,
+    "initial": 30,
+    "age": 12,
+    "aliases": [
+      ["莱洛三角形", "定宽曲线", "卡尺"],
+      ["Reuleaux triangle", "constant width", "calipers"]
+    ],
+    "related": ["rolling-cycloid", "voronoi"],
+    "sources": [
+      {
+        "title": "MathWorld · Reuleaux Triangle",
+        "url": "https://mathworld.wolfram.com/ReuleauxTriangle.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["三段等半径圆弧", "Three equal-radius arcs"],
+        "caption": [
+          "每个顶点都是对面圆弧的圆心。",
+          "Each vertex is the center of the opposite circular arc."
+        ],
+        "speech": [
+          "观察直线三角形和外侧三段弧。用一个顶点作圆心，以三角形边长为半径，就能画出对面那一段弧。",
+          "Each of the three straight-sided triangle vertices serves as a compass center. The side length gives the radius for the opposite curved edge."
+        ],
+        "from": 0,
+        "to": 30
+      },
+      {
+        "title": ["跟踪两处接触", "Follow the two contacts"],
+        "caption": [
+          "一个顶点与对面圆弧同时支撑两条平行线。",
+          "A vertex and a point on its opposite arc support the two calipers."
+        ],
+        "speech": [
+          "转动形状，找出两条夹板刚好碰到的位置。这两个点之间，沿夹板法向量出的距离恰好是圆弧半径。",
+          "As the shape turns, locate its two contacts. Their separation along the caliper normal equals the radius of the supporting arc."
+        ],
+        "from": 30,
+        "to": 95
+      },
+      {
+        "title": ["接触交接，宽度保留", "Pass the contact to another arc"],
+        "caption": [
+          "转动过程中接触对象互换，夹板间距保持一个边长。",
+          "Contacts change roles while the gap stays equal to one side length."
+        ],
+        "speech": [
+          "看接触位置何时换到另一段弧。夹板本身可以一起平移，但测得的间距保持不变。",
+          "Watch the contacts hand off to another arc. Both calipers may shift together relative to the center, yet the gap between them stays constant."
+        ],
+        "from": 95,
+        "to": 180
+      }
+    ],
+    "article": {
+      "understand": [
+        "由等边三角形三个顶点分别作圆心、以边长作半径，取夹在另两个顶点间的短弧。所得凸形是定宽曲线。",
+        "Use each equilateral vertex as a center and its side as radius. The three minor arcs between the other vertices form a constant-width convex curve."
+      ],
+      "try": [
+        "转动到 0、30、60 度。分别找到一侧的角点和另一侧的光滑弧，比较夹板位置与读数。",
+        "Compare zero, thirty and sixty degrees. Identify the corner and curved contact, then compare the absolute caliper positions with their separation."
+      ],
+      "deeper": [
+        "宽度是平行支持线的垂直间距。画面以细分短弧求极值，位置有微小采样误差。定宽不要求从形心到边界处处等距。",
+        "Width is the perpendicular separation of parallel supporting lines. Fine arc samples approximate the contacts. Constant width allows the radial distance from the centroid to vary."
+      ]
+    }
+  },
+  {
+    "slug": "affine-shear",
+    "title": ["推斜一摞纸，面积去了哪里？", "Why shearing preserves area"],
+    "question": [
+      "矩形变成斜平行四边形，倾斜的边更长，面积会变大吗？",
+      "A rectangle shears and its sides grow longer. Does its area grow too?"
+    ],
+    "summary": [
+      "让每条水平切片平移不同距离，同时比较宽度、高度和斜边。",
+      "Slide horizontal slices by height and compare slice length, total height and changing edge length."
+    ],
+    "control": ["剪切系数", "Shear factor"],
+    "min": -0.8,
+    "max": 0.8,
+    "step": 0.01,
+    "initial": 0.35,
+    "age": 10,
+    "aliases": [
+      ["剪切变换", "平行四边形", "面积守恒"],
+      ["shear", "parallelogram", "area preservation"]
+    ],
+    "related": ["shoelace-area", "principal-components"],
+    "sources": [
+      {
+        "title": "MathWorld · Shear",
+        "url": "https://mathworld.wolfram.com/Shear.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["跟踪一条横带", "Follow one strip"],
+        "caption": [
+          "越高的横带平移越远，每条带的宽度仍相同。",
+          "Higher strips slide farther while retaining their horizontal spans."
+        ],
+        "speech": [
+          "先选中一条横带，跟踪它的两个端点。两端在同一高度，每次都向同一方向走相同距离。",
+          "Choose one strip and track both ends. Being at the same height, the two endpoints get exactly the same shift."
+        ],
+        "from": 0,
+        "to": 0.35
+      },
+      {
+        "title": ["看固定的高度", "Watch the height"],
+        "caption": [
+          "边界变斜，但底边、垂直高度及每一层宽度均不变。",
+          "The sloped edge length changes while base and perpendicular height remain fixed."
+        ],
+        "speech": [
+          "外轮廓明显变斜了。测量高度时仍要从底边垂直量起，不能把变长的斜边当作高度。",
+          "The side visibly leans. Measure height perpendicular to the base: replacing it with the slanted edge would count the wrong distance."
+        ],
+        "from": 0.35,
+        "to": 0.8
+      },
+      {
+        "title": ["反方向推", "Reverse the shear"],
+        "caption": [
+          "向另一侧剪切，同一面积仍由全部等宽切片组成。",
+          "Reversing the shear leaves the same collection of horizontal slice lengths."
+        ],
+        "speech": [
+          "改变剪切方向。横带的偏移反了过来，长度和上下层间距却一直保留，所以总面积不变。",
+          "Reverse the shift. Each strip moves to the other side, with both its length and its vertical spacing intact. The total area is preserved."
+        ],
+        "from": 0.8,
+        "to": -0.8
+      }
+    ],
+    "article": {
+      "understand": [
+        "线性剪切把 (x,y) 映成 (x+ky,y)。固定 y 时，整条水平线都只发生一次平移。",
+        "The map (x,y) to (x+ky,y) translates each horizontal line by a single displacement for that height."
+      ],
+      "try": [
+        "把系数从正数调到零再调到负数。固定观察金色切片，比较其两端、长度及到基线的高度。",
+        "Move from a positive shear through zero to a negative value and compare the gold slice’s ends, length and height above the baseline."
+      ],
+      "deeper": [
+        "剪切矩阵的行列式为 1，所有平面区域的面积均保持。一般的长度和夹角会变化，因此周长无需保持。",
+        "The shear matrix has determinant one, so any planar area is preserved. General lengths and angles change and perimeter can change with them."
+      ]
+    }
+  },
+  {
+    "slug": "ptolemy-chords",
+    "title": ["圆内四边形的六根弦如何相约？", "Six chords and Ptolemy’s theorem"],
+    "question": [
+      "移动圆周上的一个顶点，哪两个长度乘积之和始终等于同一个量？",
+      "Move one vertex around a circle. Which products of lengths stay linked?"
+    ],
+    "summary": [
+      "把弦长两两相乘，比较两条对角线的乘积与两组对边乘积之和。",
+      "Measure six chords and compare the diagonal product with the sum of the two opposite-side products."
+    ],
+    "control": ["活动顶点的圆心角（度）", "Moving vertex angle in degrees"],
+    "min": 205,
+    "max": 315,
+    "step": 1,
+    "initial": 270,
+    "age": 14,
+    "aliases": [
+      ["托勒密定理", "圆内接四边形", "弦长"],
+      ["Ptolemy", "cyclic quadrilateral", "chord lengths"]
+    ],
+    "related": ["euler-line", "circle-inversion"],
+    "sources": [
+      {
+        "title": "MathWorld · Ptolemy’s Theorem",
+        "url": "https://mathworld.wolfram.com/PtolemysTheorem.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先连接四条边", "Connect the sides"],
+        "caption": [
+          "四个有序顶点组成始终内接于同一圆的四边形。",
+          "Four ordered points remain on one circumcircle."
+        ],
+        "speech": [
+          "看活动顶点沿着圆边走。四边形的形状在变，它的四个角却始终落在同一圆上。",
+          "Watch the moving vertex slide along the rim. The changing quadrilateral keeps all four vertices on one circle."
+        ],
+        "from": 205,
+        "to": 235
+      },
+      {
+        "title": ["给对边配对", "Pair the opposite sides"],
+        "caption": [
+          "把两组对边的长度各自相乘，再将两个乘积相加。",
+          "Multiply the lengths in each opposite pair and add the two products."
+        ],
+        "speech": [
+          "两色边分别成对。每对取乘积，得到的两段色条可以首尾相接。注意它们的长度会重新分配。",
+          "The side colors identify the opposite pairs. Each pair produces a product bar. Watch how the two sections trade length as the vertex moves."
+        ],
+        "from": 235,
+        "to": 280
+      },
+      {
+        "title": ["比较交叉弦", "Compare the crossing chords"],
+        "caption": [
+          "对角线乘积等于两组对边乘积之和。",
+          "The diagonal product equals the sum of the two side products."
+        ],
+        "speech": [
+          "比较整条双色带与对角线乘积那条带。单个长度和乘积都在变，两个总量却一直对齐。",
+          "Compare the combined side-product bar with the one computed from the diagonals. The pieces vary but the two totals align throughout."
+        ],
+        "from": 280,
+        "to": 315
+      }
+    ],
+    "article": {
+      "understand": [
+        "依次把圆上四点记作 A、B、C、D。托勒密定理给出 AC×BD=AB×CD+BC×DA，等式各项都是长度乘积。",
+        "For four cyclically ordered points A, B, C, D, Ptolemy gives AC×BD=AB×CD+BC×DA. Every term has units of length squared."
+      ],
+      "try": [
+        "让活动顶点靠近一个邻点。观察较短的那条边如何改变自己的乘积带，并与另一组对边的变化比较。",
+        "Move the adjustable vertex near a neighbor. Compare the shrinking chord’s product with the compensating change in the other bar."
+      ],
+      "deeper": [
+        "等式需要四点共圆并采用相应边界顺序。一般凸四边形满足对应的不等式，任意四根边和两条对角线没有这样的等式保证。",
+        "The equality uses the cyclic ordering on a common circle. A general convex quadrilateral obeys a corresponding inequality and need not realize equality."
+      ]
+    }
+  },
+  {
+    "slug": "spherical-excess",
+    "title": [
+      "地球上的三角形能有三个直角吗？",
+      "Can a triangle on a globe have three right angles?"
+    ],
+    "question": [
+      "从赤道往北走，在极点转向再回赤道，会围出怎样的三角形？",
+      "What triangle forms between two meridians and a stretch of equator?"
+    ],
+    "summary": [
+      "用两条经线与赤道的弧组成球面三角形，跟踪角和超出半周的部分。",
+      "Join two meridians to the equator and relate the extra angle to a spherical wedge of area."
+    ],
+    "control": ["两条经线的夹角（度）", "Meridian separation in degrees"],
+    "min": 10,
+    "max": 120,
+    "step": 1,
+    "initial": 90,
+    "age": 12,
+    "aliases": [
+      ["球面几何", "大圆", "球面角盈"],
+      ["spherical geometry", "great circle", "Girard theorem"]
+    ],
+    "related": ["earth-day", "circle-sector-area"],
+    "sources": [
+      {
+        "title": "MathWorld · Spherical Excess",
+        "url": "https://mathworld.wolfram.com/SphericalExcess.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["两次直角转弯", "Two right angles"],
+        "caption": [
+          "两条经线分别与赤道垂直相交。",
+          "Both meridians cross the equator at right angles."
+        ],
+        "speech": [
+          "沿赤道弧走到一个端点，转身向北。这是直角。另一条经线和赤道的交点处也有同样的直角。",
+          "Take the equatorial arc and turn north at its endpoint. That is a right angle. The other meridian meets the equator at a right angle too."
+        ],
+        "from": 10,
+        "to": 30
+      },
+      {
+        "title": ["在北极相遇", "Meet at the pole"],
+        "caption": [
+          "北极的内角等于经度差，达到九十度时角和为二百七十度。",
+          "The polar angle equals longitude separation; at 90 degrees the sum is 270 degrees."
+        ],
+        "speech": [
+          "让两条经线分开到九十度。北极处也形成直角，三个角加在一起就超过了平面三角形的角和。",
+          "Separate the meridians by a quarter turn. The pole now contributes a third right angle, putting the sum well above that of a flat triangle."
+        ],
+        "from": 30,
+        "to": 90
+      },
+      {
+        "title": ["多出来的角量出面积", "Extra angle measures area"],
+        "caption": [
+          "单位球上超出的弧度数等于三角形面积。",
+          "On a unit sphere, excess angle in radians equals the triangle’s area."
+        ],
+        "speech": [
+          "继续张开北极处的夹角。楔形区域占半球的比例随之增大，面积正比于超出一百八十度的弧度数。",
+          "Open the polar angle farther. A larger fraction of the hemisphere lies between the meridians and the area grows in proportion to the angular excess."
+        ],
+        "from": 90,
+        "to": 120
+      }
+    ],
+    "article": {
+      "understand": [
+        "每条边都是大圆上的短弧。经线与赤道相交的两个内角均为九十度，第三个内角为经度差 Δλ，因此角和为 π+Δλ。",
+        "Each side is a minor great-circle arc. Two angles are right angles and the remaining polar angle is the longitude separation Δλ, giving a sum of π+Δλ."
+      ],
+      "try": [
+        "将夹角置为九十度。三角形占整球的八分之一，单位球面积为 4π，所以此三角形的面积为 π/2。",
+        "Set a ninety-degree separation. The triangle covers one eighth of the globe, giving area π/2 on a sphere of unit radius."
+      ],
+      "deeper": [
+        "半径为 R 的球面三角形面积为 R² 乘以角盈，角须用弧度。屏幕使用正交投影，不能直接从图上的角度量取球面内角。",
+        "Area is R² times spherical excess in radians. The illustration is an orthographic projection, so the apparent angles on the screen cannot replace measurements on the sphere."
+      ]
+    }
+  },
+  {
+    "slug": "uniform-disk-sampling",
+    "title": ["圆盘上怎样均匀撒点？", "Sampling a disk without crowding its center"],
+    "question": [
+      "角度和半径都均匀随机，为什么圆心附近反而挤满点？",
+      "Why do uniformly random radii pile points up near the center?"
+    ],
+    "summary": [
+      "锁定同一批随机数，只改变半径变换，对照半径一半内的点数与面积比例。",
+      "Keep the same random draws and change their radial transform, then count points inside half the disk radius."
+    ],
+    "control": ["半径指数 p", "Radial exponent p"],
+    "min": 0.5,
+    "max": 1,
+    "step": 0.01,
+    "initial": 1,
+    "age": 12,
+    "aliases": [
+      ["随机撒点", "圆盘采样", "平方根"],
+      ["disk point picking", "uniform area", "square root"]
+    ],
+    "related": ["monte-carlo", "circle-sector-area"],
+    "sources": [
+      {
+        "title": "MathWorld · Disk Point Picking",
+        "url": "https://mathworld.wolfram.com/DiskPointPicking.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["先均匀抽半径", "Start with uniform radii"],
+        "caption": [
+          "半径均匀时，半径一半内约集中了半数样本。",
+          "Uniform radii place about half the samples inside half radius."
+        ],
+        "speech": [
+          "先看中央虚线圈。它的半径只有外圈一半，但直接均匀抽半径会把大约一半的随机点塞进这里。",
+          "Look at the inner guide ring. Its radius is half the outer one, yet drawing radius uniformly sends roughly half of all samples inside."
+        ],
+        "from": 1,
+        "to": 1
+      },
+      {
+        "title": ["给外圈更多机会", "Redistribute the same samples"],
+        "caption": [
+          "减小指数沿原有射线把样本推向较远的半径。",
+          "Reducing the exponent moves the same samples outward along their original rays."
+        ],
+        "speech": [
+          "每个点保留原先的方向和随机数。改变的是把这个数翻译成半径的方法，内圈的点逐渐散开。",
+          "Each dot keeps its original angle and random draw. Only the rule converting the draw into radius changes, and the dense core starts to open."
+        ],
+        "from": 1,
+        "to": 0.7
+      },
+      {
+        "title": ["让累积概率等于面积比", "Match probability to area"],
+        "caption": [
+          "半径取均匀数的平方根后，半径一半内期望有四分之一的点。",
+          "Square-root radii put an expected quarter of all dots inside the half-radius ring."
+        ],
+        "speech": [
+          "中央小圆只占总面积的四分之一。给随机数开平方作为半径，样本落入此圈的概率也正好为四分之一。",
+          "The small disk covers one quarter of the area. Taking the square root makes the probability of landing inside it one quarter as well."
+        ],
+        "from": 0.7,
+        "to": 0.5
+      }
+    ],
+    "article": {
+      "understand": [
+        "单位圆盘内半径 r 以内的面积比例为 r²。若 U 在零到一均匀分布，则令 R=√U，使 P(R≤r)=r²；再独立选择均匀方向。",
+        "On a unit disk the area inside radius r occupies fraction r². For uniform U, R=√U gives P(R≤r)=r². Choose the angle independently and uniformly."
+      ],
+      "try": [
+        "在指数 1 与 0.5 之间来回切换，比较中央圈的实际计数。固定随机种子能直接看出每个点如何移动。",
+        "Switch between exponents one and one half. The inner-ring count uses the same draws each time so you can follow how individual samples move."
+      ],
+      "deeper": [
+        "有限样本会有计数波动。四分之一是均匀面积模型的理论概率，每一次有限采样的比例可能略有不同。",
+        "Counts fluctuate for a finite sample. One quarter is the theoretical uniform-area probability, while the observed fraction can differ."
+      ]
+    }
+  },
+  {
+    "slug": "circle-sector-area",
+    "title": ["把圆切开，怎样拼出 πr²？", "Unfolding the area of a circle"],
+    "question": [
+      "同一个圆切成越来越窄的扇形，交错排列后像什么？",
+      "What shape emerges as thinner and thinner circle sectors interlock?"
+    ],
+    "summary": [
+      "扇形交替翻转后，上下弧总长各为半个周长，比较波浪边和极限矩形。",
+      "Alternate sectors, follow half the rim to each side and compare the scalloped strip with its limiting rectangle."
+    ],
+    "control": ["扇形对数", "Number of sector pairs"],
+    "min": 2,
+    "max": 24,
+    "step": 1,
+    "initial": 6,
+    "age": 10,
+    "aliases": [
+      ["圆面积", "割圆", "扇形拼接"],
+      ["circle area", "sector rearrangement", "area limit"]
+    ],
+    "related": ["rolling-cycloid", "spherical-excess"],
+    "sources": [
+      {
+        "title": "MathWorld · Circle",
+        "url": "https://mathworld.wolfram.com/Circle.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["同一批扇形", "Keep the same pieces"],
+        "caption": [
+          "成对扇形翻转交错，弧边轮流朝上和朝下。",
+          "Alternate sectors turn over so their arcs face opposite sides."
+        ],
+        "speech": [
+          "跟踪两种颜色。每种都占半个圆，重新排列只改变位置，每一块都是原来那块完整的扇形。",
+          "Follow the two colors. Each set covers half a disk and every sector keeps its full area as it is rearranged."
+        ],
+        "from": 2,
+        "to": 4
+      },
+      {
+        "title": ["追踪半条圆周", "Follow half the rim"],
+        "caption": [
+          "每一侧的弧长之和固定为 πr，波浪起伏逐渐减小。",
+          "The arcs on each side always total πr while the scallops flatten."
+        ],
+        "speech": [
+          "沿一排弧边走。每排恰好分到半个圆周，但现在仍有波浪，不能直接把弧长当成一条笔直的底边。",
+          "Trace one scalloped edge. It uses exactly half the circumference, though at this finite count it is still curved rather than straight."
+        ],
+        "from": 4,
+        "to": 10
+      },
+      {
+        "title": ["取越来越薄的极限", "Approach the rectangular limit"],
+        "caption": [
+          "极限的底为 πr、高为 r，面积为 πr²。",
+          "The limiting base is πr and height r, giving area πr²."
+        ],
+        "speech": [
+          "让扇形再窄一些。弧和对应的弦越来越接近，左右斜边也趋于竖直。极限图形的面积便是半周长乘半径。",
+          "Thin the pieces further. Each arc approaches its chord and the slanted ends approach vertical. The limiting area is half the circumference times the radius."
+        ],
+        "from": 10,
+        "to": 24
+      }
+    ],
+    "article": {
+      "understand": [
+        "把圆等分为偶数个圆心扇形，各取一半朝上、一半朝下排在相邻缝隙里。每个扇形只被平移和转动，面积总和不变。",
+        "Divide the disk into an even number of equal sectors. Interleave one set pointing up with another pointing down. Rigid motions preserve the pieces’ combined area."
+      ],
+      "try": [
+        "从两对扇形开始，再逐渐增加对数。观察波浪弧与各自弦的距离如何缩小，检查两种颜色在圆和拼图中是否对应。",
+        "Start with two pairs and increase the number. Watch each scallop approach its chord and compare corresponding colors in the disk and the strip."
+      ],
+      "deeper": [
+        "每个有限片数的拼图都有弯曲的边。只有取片数趋于无穷的极限，拼图的外形才趋于底 πr、高 r 的矩形。",
+        "Every finite dissection retains curved edges. The rectangle of base πr and height r is attained as a limit when the number of sectors tends to infinity."
+      ]
+    }
+  },
+  {
+    "slug": "polyline-simplification",
+    "title": ["地图缩小时，哪些折点可以省略？", "Which bends can a map afford to lose?"],
+    "question": [
+      "把海岸线的许多小折点删去，怎样给偏差定一条界线？",
+      "How can a coastline lose vertices while keeping a bound on local deviation?"
+    ],
+    "summary": [
+      "按最大点到线段距离递归切分原折线，比较原始轮廓、保留顶点及偏差。",
+      "Split recursively at the largest vertex-to-segment error and compare the retained route with its original outline."
+    ],
+    "control": ["允许偏差", "Distance tolerance"],
+    "min": 0,
+    "max": 1.4,
+    "step": 0.02,
+    "initial": 0.5,
+    "age": 12,
+    "aliases": [
+      ["地图简化", "道格拉斯普克", "折线抽稀"],
+      ["Douglas Peucker", "Ramer", "map simplification"]
+    ],
+    "related": ["convex-hull-scan", "voronoi"],
+    "sources": [
+      {
+        "title": "psimpl · Douglas-Peucker algorithm",
+        "url": "https://psimpl.sourceforge.net/douglas-peucker.html"
+      }
+    ],
+    "chapters": [
+      {
+        "title": ["试用一根直线", "Try a straight shortcut"],
+        "caption": [
+          "候选线连接一段原折线的两个端点。",
+          "A candidate shortcut connects the endpoints of an original subchain."
+        ],
+        "speech": [
+          "先想象用一根直线跨过一段海岸。逐个量原来的折点距候选线段有多远，最远点决定这条捷径能否接受。",
+          "Imagine replacing a coastal subchain with one shortcut. Measure each original vertex against that segment. The farthest one decides whether the shortcut survives."
+        ],
+        "from": 1.4,
+        "to": 0.9
+      },
+      {
+        "title": ["在最远处拆开", "Split at the farthest vertex"],
+        "caption": [
+          "超过容差时保留最远点，两边分别继续比较。",
+          "An excessive deviation preserves the farthest vertex and splits the remaining work."
+        ],
+        "speech": [
+          "降低能接受的偏差。原先能跨过的一处弯现在太远了，就保留它并分别检查两侧的子段。",
+          "Lower the tolerance. A bend that a previous shortcut skipped may now be too far away. Keep that vertex and test the two smaller subchains."
+        ],
+        "from": 0.9,
+        "to": 0.35
+      },
+      {
+        "title": ["把容差降到零", "Drive the tolerance to zero"],
+        "caption": [
+          "容差收紧，更多原折点恢复，偏差随之消失。",
+          "Tightening tolerance restores the original bends and drives deviation to zero."
+        ],
+        "speech": [
+          "看原线和简化线逐渐贴合。容差为零时，这个样例的每处非共线转弯都必须恢复。",
+          "Watch the simplified trace converge to the reference. At zero tolerance every noncollinear bend in this example must return."
+        ],
+        "from": 0.35,
+        "to": 0
+      }
+    ],
+    "article": {
+      "understand": [
+        "Douglas–Peucker 算法用首尾线段试着替代一串点。若最大点到该线段的距离超出阈值，就在对应顶点处分成两串并递归处理。",
+        "Douglas–Peucker first replaces a subchain tentatively by its endpoint segment. When the largest vertex-to-segment distance exceeds tolerance, it splits there and recurses."
+      ],
+      "try": [
+        "从较大容差慢慢调小。保持注意同一处海岸转弯，观察保留点出现的容差，并比较线段数与实际偏差。",
+        "Lower the tolerance slowly. Track one particular bend and observe when the algorithm retains it. Compare segment count with measured error."
+      ],
+      "deeper": [
+        "距离采用二维欧氏单位，端点投影限制在线段内。每个子串都满足各自的误差阈值；该模型没有提供对整个地图拓扑的保护。",
+        "Distances use planar Euclidean units and clamp projections to segments. Each accepted subchain meets its local error bound; this method does not guarantee map topology."
+      ]
+    }
+  }
+]

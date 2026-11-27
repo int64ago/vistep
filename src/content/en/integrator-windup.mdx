@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Both PI controllers use the same gains and command limits of ±1. The amber loop integrates continuously. The teal loop freezes its integrator only while a saturated command would be pushed farther into saturation.
+
+<h2 id="try">Make a prediction</h2>
+
+Scrub across the 3-second transition. Compare both stored integrals around the step, then follow the divergence of their outputs.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The plant is ẋ=u−x and starts at zero. The target is 3 for three seconds, then 0.35. Integration uses a 0.01 s step. Conditional integration is one anti-windup strategy.

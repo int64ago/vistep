@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+The interval includes its left index and excludes its right. Prefix r contains exactly the elements before index r.
+
+<h2 id="try">Make a prediction</h2>
+
+Begin at boundary 2 and advance one cell at a time. Compare the difference with a direct sum of the highlighted cells.
+
+<h2 id="deeper">Where the model applies</h2>
+
+After one pass, a static array answers each range sum in constant time. Updating an early value changes every later prefix.

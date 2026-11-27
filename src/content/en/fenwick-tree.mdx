@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+With one-based endpoint i, the stored block covers the last lowbit(i) elements ending there.
+
+<h2 id="try">Make a prediction</h2>
+
+Try endpoints 5, 6, 7 and 8. Write each in binary before counting the selected blocks.
+
+<h2 id="deeper">Where the model applies</h2>
+
+This view follows a query over stored sums. A full Fenwick tree also propagates a point update to every containing ancestor block.

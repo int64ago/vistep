@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Each pass stably groups by one digit. After k passes the sequence is sorted by its lowest k digits.
+
+<h2 id="try">Make a prediction</h2>
+
+Try keys 0, 4 and 8. Write each in two ternary places and predict both bucket choices.
+
+<h2 id="deeper">Where the model applies</h2>
+
+The examples are fixed-width nonnegative keys. Stability within each bucket is essential for least-significant-digit sorting.

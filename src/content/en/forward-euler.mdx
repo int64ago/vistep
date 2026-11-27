@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+Time and temperature difference are normalized. The law is dy/dt = −y with y(0) = 1. Each step multiplies the previous value by one minus the step size.
+
+<h2 id="try">Make a prediction</h2>
+
+Try one, two and eight steps. Predict which run touches zero before checking the endpoint.
+
+<h2 id="deeper">Model assumptions</h2>
+
+The exact solution is e⁻ᵗ. A numerical step larger than one flips the sign and introduces an overshoot absent from this cooling model.

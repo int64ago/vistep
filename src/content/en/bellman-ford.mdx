@@ -1,0 +1,11 @@
+<h2 id="understand">How it works</h2>
+
+This synchronized relaxation uses only previous-pass estimates. Pass k gives the best fare with at most k edges. Each update compares the old estimate with the cost of reaching an edge’s tail and then traversing that edge.
+
+<h2 id="try">Make a prediction</h2>
+
+Compare budgets of three edges and four. Add the label at D to the fare from D to E, then check what happens to E.
+
+<h2 id="deeper">Model assumptions</h2>
+
+Without a reachable negative cycle, a cheapest simple route uses at most V−1 edges. Another pass detects a reachable negative cycle if any estimate can still improve. The acyclic example does not trigger that check.
