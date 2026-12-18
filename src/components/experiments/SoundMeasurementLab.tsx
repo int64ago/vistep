@@ -68,7 +68,7 @@ export default function SoundMeasurementLab() {
       setBusy(false);
     };
     const observer = new IntersectionObserver((entries) => {
-      if (!entries[0]?.isIntersecting) halt();
+      if (entries.at(-1)?.isIntersecting === false) halt();
     });
     if (root.current) observer.observe(root.current);
     const visibility = () => {

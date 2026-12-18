@@ -28,7 +28,7 @@ export function Word({
   y,
   children,
   fill = ink,
-  size = 18,
+  size = 19,
   align = 'middle',
   weight = 630,
 }: {

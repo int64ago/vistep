@@ -20,13 +20,13 @@ const divider: Drawing = (f) => {
   const { w } = size(f);
   const x = f.narrow ? 78 : 122;
   const load = x + (f.narrow ? 95 : 125);
-  const y = 30;
-  const outputY = f.narrow ? 98 : 126;
+  const y = f.narrow ? 21 : 30;
+  const outputY = f.narrow ? 104 : 126;
   const bottom = f.narrow ? 176 : 236;
   const s = M.divider(f.value);
   const open = f.chapter === 0;
   const v = open ? 5 : s.output;
-  const current = (open ? 0.5 : s.totalMa) / 1;
+  const currentScale = f.narrow ? 26 : 40;
   return (
     <>
       <path
@@ -66,8 +66,16 @@ const divider: Drawing = (f) => {
           {resistor(load, outputY + 18, 25, true, gold)}
         </>
       )}
-      {arrow(x, y + 47, x, Math.min(outputY - 9, y + 47 + 42 * current), teal, 3)}
-      {!open && arrow(load, outputY + 45, load, outputY + 45 + 28 * s.loadMa, gold, 3)}
+      {arrow(x, y + 47, x, y + 47 + currentScale * (open ? 0.5 : s.totalMa), teal, 3)}
+      {arrow(
+        x,
+        outputY + 45,
+        x,
+        outputY + 45 + currentScale * (open ? 0.5 : s.referenceMa),
+        teal,
+        3,
+      )}
+      {!open && arrow(load, outputY + 45, load, outputY + 45 + currentScale * s.loadMa, gold, 3)}
       {probe(x, outputY, teal, 6)}
       {label(f, x + 11, outputY - 12, '输出', 'Output', teal)}
       {label(f, load + 11, outputY + 39, '负载', 'Load', gold)}
@@ -149,8 +157,8 @@ const power: Drawing = (f) => {
 
 const dac: Drawing = (f) => {
   const { w, h } = size(f);
-  const step = f.narrow ? 57 : 104,
-    start = (w - 4 * step) / 2 + 12;
+  const step = f.narrow ? 75 : 104,
+    start = (w - 3 * step - 25) / 2;
   const y = f.narrow ? 93 : 104;
   const { bits, volts, output } = M.ladder(f.value);
   return (
@@ -207,6 +215,8 @@ const dac: Drawing = (f) => {
       {line(start + 3 * step + 23, y + 43, start + 3 * step + 41, y + 43, ink, 2)}
       {line(start + 3 * step + 27, y + 48, start + 3 * step + 37, y + 48, ink, 2)}
       {label(f, 31, 44, '输出 ' + voltage(output), 'Output ' + voltage(output), teal)}
+      {label(f, start + 0.5 * step, y - 14, 'R', 'R', ink, 'middle')}
+      {label(f, start + 11, y + 36, '2R', '2R')}
       {bars(f, 35, h - 39, w - 70, [
         { zh: '各位贡献相加', en: 'Binary contributions added', value: output / 4, color: teal },
       ])}
@@ -218,25 +228,25 @@ const rlc: Drawing = (f) => {
   const { w, h } = size(f),
     s = M.seriesRlc(f.value);
   const gX = f.narrow ? 41 : 307,
-    gY = f.narrow ? 149 : 70,
+    gY = f.narrow ? 162 : 70,
     gW = w - gX - 35,
     gH = h - gY - 56;
   const x = (ratio: number) => gX + (gW * (ratio - 0.35)) / 2.45;
   const y = (value: number) => gY + gH * (1 - value);
-  const freq = samples(101, (t) => 0.35 + 2.45 * t);
+  const freq = samples(197, (t) => 0.35 + 2.45 * t);
   const ox = f.narrow ? 91 : 90,
     oy = f.narrow ? 77 : 168,
     scale = f.narrow ? 7.1 : 14;
   return (
     <>
-      {line(ox - 34, oy, ox + 97, oy, rule, 1.5, '3 5')}
+      {line(ox - 34, oy, ox + 145, oy, rule, 1.5, '3 5')}
       {line(ox, oy - 65, ox, oy + 64, rule, 1.5, '3 5')}
       {arrow(ox - 11, oy, ox - 11, oy - scale * s.inductive, teal, 3)}
       {arrow(ox + 11, oy, ox + 11, oy + scale * s.capacitive, rust, 3)}
       {label(f, ox - 22, oy - 14, '线圈', 'Coil', teal, 'end', 18)}
       {label(f, ox + 22, oy + 22, '电容', 'Capacitor', rust, 'start', 18)}
-      {arrow(ox + 66, oy, ox + 66, oy - scale * s.net, gold, 3)}
-      {label(f, ox + 77, oy - 6, '净电抗', 'Net', gold, 'start', 18)}
+      {arrow(ox + 130, oy, ox + 130, oy - scale * s.net, gold, 3)}
+      {label(f, ox + 141, oy - 6, '净电抗', 'Net', gold, 'start', 18)}
       <rect x={gX} y={gY} width={gW} height={gH} fill={soft} rx="11" />
       {line(x(1), gY, x(1), gY + gH, rule, 1.5, '3 5')}
       {curve(
@@ -299,12 +309,12 @@ const limiter: Drawing = (f) => {
             {line(x, guides, x + bw, guides, gold, 1.5, '3 5')}
             {label(
               f,
-              x + bw,
-              guides + (sign > 0 ? -8 : f.narrow ? (f.value < 0.27 ? 16 : -7) : 24),
+              sign > 0 ? x + bw - 16 : x + 16,
+              guides + (sign < 0 && f.value < 0.5 ? 24 : -8),
               v,
               v,
               gold,
-              'end',
+              sign > 0 ? 'end' : 'start',
               18,
             )}
           </g>
@@ -362,9 +372,11 @@ const reflection: Drawing = (f) => {
     x = 38,
     y = h / 2,
     bw = w - x * 2;
-  const gamma = M.lineReflection(f.value);
+  const resistance = Math.round(f.value);
+  const gamma = M.lineReflection(resistance);
+  const amplitude = f.narrow ? 55 : 75;
   const time =
-    f.chapter === 0 ? 0.12 + 0.82 * f.progress : f.chapter === 1 ? 0.94 + 0.86 * f.progress : 1.45;
+    f.chapter === 0 ? 0.12 + 0.65 * f.progress : f.chapter === 1 ? 0.77 + 0.68 * f.progress : 1.45;
   const xs = samples(121, (t) => t);
   const states = xs.map((s) => M.travelingPulse(s, time, gamma.voltage));
   return (
@@ -377,26 +389,26 @@ const reflection: Drawing = (f) => {
       {line(w - x, y - 54, w - x, y + 54, ink, 3)}
       {curve(
         xs.map((t) => x + t * bw),
-        states.map((s) => y - 75 * s.incident),
+        states.map((s) => y - amplitude * s.incident),
         blue,
         2.3,
         '5 6',
       )}
       {curve(
         xs.map((t) => x + t * bw),
-        states.map((s) => y - 75 * s.reflected),
+        states.map((s) => y - amplitude * s.reflected),
         rust,
         2.3,
         '5 6',
       )}
       {curve(
         xs.map((t) => x + t * bw),
-        states.map((s) => y - 75 * (s.incident + s.reflected)),
-        teal,
+        states.map((s) => y - amplitude * (s.incident + s.reflected)),
+        f.chapter === 0 ? blue : teal,
         3.2,
       )}
       {label(f, x, 40, '电压脉冲', 'Voltage pulse', teal)}
-      {label(f, w - x, 40, Math.round(f.value) + ' Ω', Math.round(f.value) + ' Ω', ink, 'end')}
+      {label(f, w - x, 40, resistance + ' Ω', resistance + ' Ω', ink, 'end')}
       {bars(f, x, h - 46, bw, [
         {
           zh: '负载吸收的能量比例',
@@ -471,13 +483,17 @@ const skin: Drawing = (f) => {
 
 const common: Drawing = (f) => {
   const { w, h } = size(f);
+  const showMean = f.chapter === 0;
   const x = 29,
     bw = w - 58,
     high = h * 0.29,
-    low = h * 0.72;
+    low = h * 0.685;
   const phases = samples(145, (q) => q * 2 * Math.PI);
   const states = phases.map((phase) => M.differentialInput(phase, f.value));
   const xs = phases.map((phase) => x + (bw * phase) / (2 * Math.PI));
+  const cursor = 0.08 + 0.82 * f.progress;
+  const cx = x + bw * cursor;
+  const sample = M.differentialInput(cursor * 2 * Math.PI, f.value);
   return (
     <>
       {line(x, high, w - x, high, rule)}
@@ -495,32 +511,52 @@ const common: Drawing = (f) => {
         2.4,
         '4 5',
       )}
-      {curve(
-        xs,
-        states.map((s) => low - 112 * s.difference),
-        rule,
-        2.6,
-        '4 5',
-      )}
-      {curve(
-        xs,
-        states.map((s) => low - 112 * s.output),
-        teal,
-        3,
+      {showMean ? (
+        <>
+          {curve(
+            xs,
+            states.map((s) => low - 68 * s.common),
+            teal,
+            3,
+          )}
+          {line(cx, high - 68 * sample.common, cx, low - 68 * sample.common, teal, 1.5, '3 5')}
+          {probe(cx, high - 68 * sample.positive, blue, 4)}
+          {probe(cx, high - 68 * sample.negative, gold, 4)}
+          {probe(cx, low - 68 * sample.common)}
+        </>
+      ) : (
+        <>
+          {curve(
+            xs,
+            states.map((s) => low - 112 * s.difference),
+            rule,
+            2.6,
+            '4 5',
+          )}
+          {curve(
+            xs,
+            states.map((s) => low - 112 * s.output),
+            teal,
+            3,
+          )}
+        </>
       )}
       {label(f, x, 30, '两路输入', 'The two inputs')}
       {label(f, w - x, 30, '接近的共模摆动', 'Shared motion', blue, 'end', 18)}
-      {label(f, x, h - 25, '折算到输入端的输出', 'Input-referred output', teal, 'start', 18)}
-      {label(
-        f,
-        w - x,
-        h - 25,
-        f.value.toFixed(0) + ' dB',
-        f.value.toFixed(0) + ' dB',
-        gold,
-        'end',
-        18,
-      )}
+      {showMean
+        ? label(f, w / 2, h - 25, '两路平均值 · 共模', 'Input mean · common mode', teal, 'middle')
+        : label(f, x, h - 25, '折算到输入端的输出', 'Input-referred output', teal, 'start', 18)}
+      {!showMean &&
+        label(
+          f,
+          w - x,
+          h - 25,
+          f.value.toFixed(0) + ' dB',
+          f.value.toFixed(0) + ' dB',
+          gold,
+          'end',
+          18,
+        )}
     </>
   );
 };
@@ -529,15 +565,15 @@ const coax: Drawing = (f) => {
   const { w, h } = size(f);
   const cx = f.narrow ? 115 : 177,
     cy = f.narrow ? 102 : 168,
-    u = f.narrow ? 13 : 20;
+    u = f.narrow ? 12 : 17;
   const radius = f.value;
   const gx = f.narrow ? 38 : 351,
     gy = f.narrow ? 228 : 104,
     gW = w - gx - 35,
     gH = f.narrow ? 39 : 165;
-  const xr = (r: number) => gx + (gW * r) / 7.1;
+  const xr = (r: number) => gx + (gW * r) / 8;
   const yr = (v: number) => gy + gH * (1 - v / 8.1);
-  const rr = [0, 0.999, ...samples(85, (t) => 1 + t * (radius - 1)), radius + 0.001, 7.1];
+  const rr = [0, 0.999, ...samples(85, (t) => 1 + t * (radius - 1)), radius + 0.001, 8];
   return (
     <>
       <circle cx={cx} cy={cy} r={u * radius + 6} fill={ink} />
@@ -546,13 +582,13 @@ const coax: Drawing = (f) => {
         const angle = (i * Math.PI) / 4;
         const dx = Math.cos(angle),
           dy = Math.sin(angle);
-        const rings = [0.15, 0.42, 0.7].map((q) => 1 + q * (radius - 1));
+        const rings = [0.07, 0.42, 0.74].map((q) => 1 + q * (radius - 1));
+        const fieldScale = ((radius - 1) * u * 0.3) / M.coaxialField(rings[0], radius).field;
         return (
           <g key={i}>
             {rings.map((r) => {
               const start = r * u;
-              const remaining = (radius - 1) * u * 0.24;
-              const length = Math.min(remaining, (M.coaxialField(r, radius).field * u) / 3.1);
+              const length = M.coaxialField(r, radius).field * fieldScale;
               return (
                 <g key={r}>
                   {arrow(
@@ -619,7 +655,14 @@ const guide: Drawing = (f) => {
       )}
       {line(x, y, x + bw, y, mint, 2)}
       {line(x, y + bh, x + bw, y + bh, mint, 2)}
-      {label(f, x, y - 28, f.value.toFixed(2) + ' × f₍c₎', f.value.toFixed(2) + ' × f₍c₎', teal)}
+      {label(
+        f,
+        x,
+        y - 28,
+        '频率 ÷ 截止频率 = ' + f.value.toFixed(2),
+        'Frequency / cutoff = ' + f.value.toFixed(2),
+        teal,
+      )}
       {label(
         f,
         x,

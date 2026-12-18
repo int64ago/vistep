@@ -102,7 +102,7 @@ export function label(
       fill={color}
       textAnchor={anchor}
       fontFamily="system-ui, sans-serif"
-      fontSize={18}
+      fontSize={19}
       fontWeight={weight}
       style={{ fontVariantNumeric: 'tabular-nums' }}
     >

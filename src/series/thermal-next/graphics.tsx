@@ -31,7 +31,7 @@ export function Label({
   children,
   color = ink,
   anchor = 'start',
-  size = 18,
+  size = 19,
 }: {
   x: number;
   y: number;

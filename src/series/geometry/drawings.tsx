@@ -79,7 +79,7 @@ const tag = (p: Point, text: string, color = ink, anchor: 'start' | 'middle' | '
     y={p[1]}
     textAnchor={anchor}
     fill={color}
-    fontSize="15"
+    fontSize="20"
     fontWeight="550"
     stroke={paper}
     strokeWidth="3"
@@ -110,7 +110,7 @@ function plate(f: Frame, figure: ReactNode, readout: string) {
           y={h - (f.narrow ? 17 : 12)}
           textAnchor="middle"
           fill={ink}
-          fontSize={f.narrow ? 18 : 22}
+          fontSize={f.narrow ? 19 : 22}
           fontWeight="570"
           style={{ fontVariantNumeric: 'tabular-nums' }}
         >
@@ -166,7 +166,7 @@ const inversion: Drawing = (f) => {
       {dot(m(P), blue, 5)}
       {dot(m(q), gold, 5)}
       {tag([z[0] - 9, z[1] + 18], 'O')}
-      {tag([m(P)[0] - 9, m(P)[1] - 7], 'P', blue, 'end')}
+      {tag([m(P)[0] - 9, Math.max(20, m(P)[1] - 7)], 'P', blue, 'end')}
       {tag([m(q)[0] + 9, m(q)[1] - 6], 'P′', gold)}
     </>,
     `OP × OP′ = ${(Math.hypot(...P) * Math.hypot(...q)).toFixed(2)}`,
@@ -237,22 +237,40 @@ const euler: Drawing = (f) => {
     <>
       {ring(m(o), distance(a, o) * 41, faint)}
       {path([a, b, c].map(m), ink, 2, '#e4eee3', true)}
-      {f.chapter < 2 && path([a, b, c, a].map(m), ink, 2)}
-      {f.chapter > 0 && (
+      {f.chapter === 0 && (
+        <>
+          {points([a, b, c], (p, i) => (
+            <>
+              {line(m(o), m(p), blue, 1.4, '4 3')}
+              {line(m(o), m(mix(p, [b, c, a][i], 0.5)), gold, 1.2)}
+              {dot(m(p), ink, 3)}
+            </>
+          ))}
+          {tag([m(a)[0] - 8, m(a)[1] + 13], 'A', ink, 'end')}
+          {tag([m(b)[0] + 8, m(b)[1] + 13], 'B')}
+          {tag([m(c)[0], m(c)[1] - 10], 'C', ink, 'middle')}
+        </>
+      )}
+      {f.chapter === 1 && (
         <>
           {line(m(c), m(mix(a, b, 0.5)), teal, 1.4, '4 3')}
+          {line(m(a), m(mix(c, b, 0.5)), teal, 1.4, '4 3')}
           {line(m(c), m(foot(c, a, b)), gold, 1.4, '4 3')}
+          {line(m(a), m(foot(a, c, b)), gold, 1.4, '4 3')}
         </>
       )}
       {f.chapter > 1 && line(m(mix(o, h, -0.25)), m(mix(o, h, 1.25)), blue, 2)}
+      {line([78, m(o)[1] - 12], m(o), blue, 1.1)}
+      {tag([74, m(o)[1] - 6], 'O', blue, 'end')}
       {dot(m(o), blue)}
-      {tag([m(o)[0] - 8, m(o)[1] + 17], 'O', blue, 'end')}
       {f.chapter > 0 && (
         <>
+          {line([m(g)[0] + 24, 160], m(g), teal, 1.1)}
+          {line([m(h)[0] + 12, 72], m(h), gold, 1.1)}
           {dot(m(g), teal)}
-          {tag([m(g)[0] - 8, m(g)[1] - 7], 'G', teal, 'end')}
+          {tag([m(g)[0] + 27, 178], 'G', teal, 'middle')}
           {dot(m(h), gold)}
-          {tag([m(h)[0] + 8, m(h)[1] - 3], 'H', gold)}
+          {tag([m(h)[0] + 12, 67], 'H', gold, 'middle')}
         </>
       )}
     </>,
@@ -260,7 +278,7 @@ const euler: Drawing = (f) => {
       ? `OA = OB = OC = ${distance(a, o).toFixed(2)}`
       : f.chapter === 1
         ? 'G · H'
-        : 'OG : GH = 1 : 2',
+        : `OG : GH = 1 : ${signed(distance(g, h) / distance(o, g))}`,
   );
 };
 const rolling: Drawing = (f) => {
@@ -297,7 +315,7 @@ const pythagoras: Drawing = (f) => {
   const a = f.value,
     b = 3,
     { size, triangles, vertices } = dissection(a, b);
-  const m = (p: Point): Point => [94 + (p[0] * 164) / size, 24 + (p[1] * 164) / size];
+  const m = (p: Point): Point => [94 + (p[0] * 164) / size, 32 + (p[1] * 164) / size];
   return plate(
     f,
     <>
@@ -307,9 +325,9 @@ const pythagoras: Drawing = (f) => {
         </g>
       ))}
       {path(vertices.map(m), gold, 2.4, '#f2dbb3', true)}
-      {tag([176, 114], 'c²', ink, 'middle')}
-      {tag([94 + (82 * a) / size, 17], 'a', teal, 'middle')}
-      {tag([94 + (164 * (a + b / 2)) / size, 17], 'b', ink, 'middle')}
+      {tag([176, 122], 'c²', ink, 'middle')}
+      {tag([94 + (82 * a) / size, 24], 'a', teal, 'middle')}
+      {tag([94 + (164 * (a + b / 2)) / size, 24], 'b', ink, 'middle')}
     </>,
     `${signed(a * a)} + 9 = ${signed(a * a + 9)}`,
   );
@@ -330,7 +348,7 @@ const sieve: Drawing = (f) => {
         <g key={i}>{path(t, 'none', 0, i === 0 ? gold : teal, true)}</g>
       ))}
     </>,
-    `${3 ** n} ${f.en ? 'pieces' : '块'}  ·  ${(100 * 0.75 ** n).toFixed(1)}%`,
+    `${3 ** n} ${f.en ? (n === 0 ? 'piece' : 'pieces') : '块'}  ·  ${(100 * 0.75 ** n).toFixed(1)}%`,
   );
 };
 const convex: Drawing = (f) => {
@@ -390,7 +408,7 @@ const parabola: Drawing = (f) => {
       {dot(m(dst), blue, 4.6)}
       {tag([m(src)[0] + 8, m(src)[1] - 6], 'F', teal)}
     </>,
-    `${f.en ? 'Focus and line distances' : '焦距与准线距离'}  ${distance(src, p).toFixed(2)} = ${distance(p, dst).toFixed(2)}`,
+    `${f.en ? 'Focus / directrix' : '焦距与准线距离'}  ${distance(src, p).toFixed(2)} = ${distance(p, dst).toFixed(2)}`,
   );
 };
 const reuleauxWidth: Drawing = (f) => {
@@ -528,7 +546,9 @@ const sphere: Drawing = (f) => {
       {dot(p(0, Math.PI / 2), ink, 4)}
       {tag([p(0, Math.PI / 2)[0] + 9, p(0, Math.PI / 2)[1] + 4], 'N', ink)}
     </>,
-    `90° + 90° + ${Math.round(f.value)}° = ${Math.round(180 + f.value)}°`,
+    f.chapter === 2
+      ? `A = (${signed(f.value)}° × π/180°) ≈ ${d.toFixed(2)}`
+      : `90° + 90° + ${Math.round(f.value)}° = ${Math.round(180 + f.value)}°`,
   );
 };
 const draws = seededDisk(512);
@@ -611,13 +631,27 @@ const sectors: Drawing = (f) => {
   );
 };
 const coastDrawing: Drawing = (f) => {
-  const data = simplifyReport(coast, f.value),
-    m = coord([20, 184], 39),
+  // Inspect the unsplit chord first, then measure each surviving subchain.
+  const scale = 39,
+    candidate = f.chapter === 0,
+    data = simplifyReport(coast, candidate ? Infinity : f.value),
+    m = coord([20, 184], scale),
     shore = coast.map(m);
   return plate(
     f,
     <>
       {path([...shore, [332, 192], [20, 192]], 'none', 0, '#dbe9e3', true)}
+      {candidate && (
+        <line
+          x1={shore[0][0]}
+          y1={shore[0][1]}
+          x2={shore.at(-1)![0]}
+          y2={shore.at(-1)![1]}
+          stroke={blue}
+          strokeWidth={2 * scale * f.value}
+          opacity="0.15"
+        />
+      )}
       {path(shore, '#93aaa0', 2)}
       {points(shore, (p) => dot(p, light, 2.3))}
       {path(data.kept.map(m), blue, 2.3)}
@@ -630,7 +664,9 @@ const coastDrawing: Drawing = (f) => {
         </>
       )}
     </>,
-    `${data.kept.length}/${coast.length} ${f.en ? 'vertices' : '个顶点'}  ·  ε ≤ ${f.value.toFixed(2)}`,
+    candidate
+      ? `d = ${data.worst.toFixed(2)} > ε = ${f.value.toFixed(2)}`
+      : `${data.kept.length}/${coast.length}  ·  d = ${data.worst.toFixed(2)} ≤ ε = ${f.value.toFixed(2)}`,
   );
 };
 export const drawings: Record<string, Drawing> = {

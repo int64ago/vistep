@@ -99,7 +99,7 @@ export function timeLaws(t: number) {
 export function travelProfile(d: number, cap = 1.2, a = 1) {
   const peak = Math.min(cap, Math.sqrt(a * d)),
     ramp = peak / a,
-    cruise = Math.max(0, (d - (peak * peak) / a) / peak);
+    cruise = peak === 0 ? 0 : Math.max(0, (d - (peak * peak) / a) / peak);
   const duration = 2 * ramp + cruise;
   const velocity = (t: number) => Math.max(0, Math.min(peak, a * t, a * (duration - t)));
   const distance = (t: number) =>

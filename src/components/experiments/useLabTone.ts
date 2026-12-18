@@ -63,7 +63,7 @@ export function useLabTone(
   }, [allowed, stop]);
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
-      if (!entries[0]?.isIntersecting) stop();
+      if (entries.at(-1)?.isIntersecting === false) stop();
     });
     if (root.current) observer.observe(root.current);
     const visibility = () => {

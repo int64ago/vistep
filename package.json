@@ -20,6 +20,7 @@
     "build:preview": "node scripts/build-preview.mjs && node scripts/audit-build.mjs dist-preview --preview",
     "verify": "pnpm format:check && pnpm audit:docs && pnpm check && pnpm test && pnpm build && pnpm audit:build",
     "audit:docs": "node scripts/audit-docs.mjs",
+    "browser:studies": "node scripts/review-studies.mjs",
     "browser:review": "node scripts/browser-review-cli.mjs",
     "scene:captions": "node scripts/sync-captions.mjs"
   },

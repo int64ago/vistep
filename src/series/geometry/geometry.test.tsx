@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { drawings } from './drawings';
-import studies from './studies.json';
+import instruments from './instruments.json';
 import {
   bezierControls,
   casteljau,
@@ -72,14 +72,22 @@ describe('geometric constructions', () => {
     const a: Point = [-1.9, -0.9],
       b: Point = [1.9, -0.9];
     expect(triangleCenters(a, b, [0, -0.9])).toBeUndefined();
-    for (const x of [-1.2, 0, 0.7, 1.7]) {
+    const { min, max, step } = instruments['euler-line'];
+    for (let i = 0; i <= Math.round((max - min) / step); i++) {
+      const x = min + step * i;
       const c: Point = [x, 1.65],
         { o, h, g } = triangleCenters(a, b, c)!;
       expect(distance(o, a)).toBeCloseTo(distance(o, c), 10);
       expect(h[0]).toBeCloseTo(c[0], 10);
       expect((h[0] - a[0]) * (c[0] - b[0]) + (h[1] - a[1]) * (c[1] - b[1])).toBeCloseTo(0, 10);
+      expect(turn(o, g, h)).toBeCloseTo(0, 10);
       expect(distance(g, h) / distance(o, g)).toBeCloseTo(2, 10);
     }
+    // A vertical base and an obtuse corner put the altitude intersection
+    // outside the triangle, beyond the finite edges.
+    const { h } = triangleCenters([0, 0], [0, 2], [1, -1])!;
+    expect(h[0]).toBeCloseTo(-3, 10);
+    expect(h[1]).toBeCloseTo(-1, 10);
   });
   it('returns to ground after one circumference and rises two radii at the crest', () => {
     expect(cycloid(2, 0)).toEqual([0, 0]);
@@ -171,8 +179,12 @@ describe('geometric constructions', () => {
     }
   });
   it('bounds the distance from every source vertex to the shortcut for its subchain', () => {
-    for (let i = 0; i <= 70; i++) {
-      const t = i / 50;
+    const { max, step } = instruments['polyline-simplification'];
+    const candidate = simplifyReport(coast, Infinity);
+    expect(candidate.kept).toHaveLength(2);
+    expect(candidate.worst).toBeGreaterThan(max);
+    for (let i = 0; i <= Math.round(max / step); i++) {
+      const t = i * step;
       const { worst, kept } = simplifyReport(coast, t);
       expect(worst).toBeLessThanOrEqual(t + 1e-10);
       expect(kept[0]).toBe(coast[0]);
@@ -183,15 +195,13 @@ describe('geometric constructions', () => {
 
 describe('geometry scene coverage', () => {
   it('has a finite figure at every chapter boundary on both compositions', () => {
-    expect(Object.keys(drawings).sort()).toEqual(studies.map((study) => study.slug).sort());
-    for (const study of studies)
-      for (const [chapter, entry] of study.chapters.entries())
-        for (const value of [entry.from, entry.to])
+    expect(Object.keys(drawings).sort()).toEqual(Object.keys(instruments).sort());
+    for (const [slug, study] of Object.entries(instruments))
+      for (const [chapter, endpoints] of study.stops.entries())
+        for (const value of endpoints)
           for (const narrow of [true, false]) {
             const svg = renderToStaticMarkup(
-              <svg>
-                {drawings[study.slug]({ chapter, value, narrow, en: narrow, progress: 1 })}
-              </svg>,
+              <svg>{drawings[slug]({ chapter, value, narrow, en: narrow, progress: 1 })}</svg>,
             );
             expect(svg).not.toMatch(/NaN|Infinity|undefined/);
             expect(svg).toMatch(/<(path|circle|line)/);

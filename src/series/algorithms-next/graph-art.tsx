@@ -56,12 +56,18 @@ function Lines({
   graph: Edge[];
   points: Point[];
   directed?: boolean;
-  resolve: (i: number) => { color?: string; width?: number; dash?: string; weight?: boolean };
+  resolve: (i: number) => {
+    color?: string;
+    width?: number;
+    dash?: string;
+    weight?: boolean;
+    labelAt?: number;
+  };
 }) {
   return (
     <>
       {graph.map(({ a, b, weight }, i) => {
-        const { color = smoke, width = 2, dash, weight: showWeight } = resolve(i);
+        const { color = smoke, width = 2, dash, weight: showWeight, labelAt = 0.5 } = resolve(i);
         const from = points[a],
           to = points[b];
         return (
@@ -82,8 +88,8 @@ function Lines({
             )}
             {showWeight && (
               <Tag
-                x={(from[0] + to[0]) / 2}
-                y={(from[1] + to[1]) / 2}
+                x={from[0] + labelAt * (to[0] - from[0])}
+                y={from[1] + labelAt * (to[1] - from[1])}
                 w={31}
                 h={23}
                 fill={paper}
@@ -393,6 +399,8 @@ export const floyd: Drawing = (frame) => {
             resolve={(i) => ({
               color: [connections[i].a, connections[i].b].includes(pivot) ? teal : smoke,
               weight: !frame.cover,
+              // Keep both diagonal weights clear of their crossing.
+              labelAt: Math.abs(connections[i].a - connections[i].b) === 2 ? 0.3 : 0.5,
             })}
           />
           <Vertices
@@ -585,7 +593,7 @@ export const euler: Drawing = (frame) => {
       [1, 0.68],
       [0.84, 1],
     ],
-    frame.narrow ? 198 : 244,
+    frame.narrow ? 185 : 228,
     37,
   );
   return (

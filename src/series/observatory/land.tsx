@@ -132,8 +132,9 @@ export function glacierScene(f: Frame) {
   const { w, h } = size(f),
     left = 27,
     right = w - 27,
-    zero = h * 0.57,
-    s = f.narrow ? 14 : 17;
+    // Keep both ±5.2 m extremes between the title and the elevation labels.
+    zero = (h - 20) / 2,
+    s = (zero - 56) / 5.2;
   const { bands, mean } = m.glacier(f.value),
     bw = (right - left) / bands.length;
   return (

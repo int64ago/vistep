@@ -27,29 +27,41 @@ import {
 
 const drain: Drawing = (f) => {
   const { height, middle, left } = dimensions(f);
-  const bottom = height - 70;
+  const bottom = height - 76;
   const rim = 56;
   const model = drainingTank(f.value);
   const tankX = left + 20;
   const outlet = middle + 4;
-  const surfaceY = bottom - (bottom - rim - 13) * model.head;
-  const horizontal = Math.min(f.narrow ? 76 : 140, model.velocity * 30);
-  const jet = samples(21).map((t) => [outlet + t * horizontal, bottom - 5 + t * t * 38]);
+  const scale = bottom - rim - 13;
+  const surfaceY = bottom - scale * model.head;
+  const drop = 0.155;
+  const jet = (range: number) =>
+    path(samples(21).map((t) => [outlet + scale * t * range, bottom + scale * t * t * drop]));
+  const initial = drainingTank(0);
   const showHead = f.chapter !== 2;
   return (
     <>
       <rect x={tankX} y={surfaceY} width={outlet - tankX} height={bottom - surfaceY} fill={water} />
       <path
-        d={`M${tankX},${rim}V${bottom}H${outlet}M${outlet},${bottom - 11}V${rim}`}
+        d={`M${tankX},${rim}V${bottom}H${outlet}M${outlet},${bottom - 8}V${rim}`}
         stroke={ink}
         strokeWidth="4"
         strokeLinejoin="round"
         fill="none"
       />
       <path d={`M${tankX},${surfaceY}H${outlet}`} stroke={aqua} strokeWidth="2" />
+      {f.chapter < 2 && !f.cover && (
+        <path
+          d={jet(initial.rangeAtDrop(drop))}
+          stroke={muted}
+          strokeDasharray="4 5"
+          strokeWidth="1.5"
+          fill="none"
+        />
+      )}
       {model.velocity > 0 && (
         <path
-          d={path(jet)}
+          d={jet(model.rangeAtDrop(drop))}
           stroke={aqua}
           strokeWidth={Math.max(1.5, model.velocity * 1.15)}
           fill="none"
@@ -62,16 +74,21 @@ const drain: Drawing = (f) => {
             x1={tankX + 22}
             y1={surfaceY}
             x2={tankX + 22}
-            y2={bottom - 5}
+            y2={bottom}
             stroke={aqua}
             strokeDasharray="4 5"
           />
           <circle cx={tankX + 22} cy={surfaceY} r={4} fill={aqua} />
         </>
       )}
-      {f.chapter > 0 && (
-        <Arrow x={outlet + 7} y={bottom - 18} dx={Math.min(66, model.velocity * 16)} color={hot} />
+      {f.chapter === 1 && (
+        <path
+          d={`M${outlet + 7},${bottom - 18}h${initial.velocity * 16}`}
+          stroke={muted}
+          strokeDasharray="3 4"
+        />
       )}
+      <Arrow x={outlet + 7} y={bottom - 18} dx={model.velocity * 16} color={hot} />
       {!f.cover && (
         <>
           <Label x={tankX} y={34}>
@@ -82,7 +99,7 @@ const drain: Drawing = (f) => {
           </Label>
           {f.chapter === 2 && (
             <Label x={tankX} y={height - 18} color={muted}>
-              {f.value.toFixed(1)} s
+              {f.value.toFixed(2)} s
             </Label>
           )}
         </>
@@ -92,16 +109,17 @@ const drain: Drawing = (f) => {
 };
 
 const poiseuille: Drawing = (f) => {
-  const { width, height, middle, left, right } = dimensions(f);
+  const { height, middle, left, right } = dimensions(f);
   const ref = pipePoiseuille(2);
   const estimate = pipePoiseuille(f.value);
   const y = height * 0.47;
   const radius = f.value * (f.narrow ? 16 : 22);
   const end = right - 19;
+  const speedScale = (end - left - 32) / pipePoiseuille(5).centerVelocity;
   const curve = samples(25).map((t) => {
     const fraction = 2 * t - 1;
     return [
-      left + 20 + (pipePoiseuille(f.value, fraction).velocity * (width - 80)) / 0.28,
+      left + 20 + pipePoiseuille(f.value, fraction).velocity * speedScale,
       y + fraction * radius,
     ];
   });
@@ -131,7 +149,7 @@ const poiseuille: Drawing = (f) => {
               key={i}
               x={left + 20}
               y={y + offset * radius}
-              dx={(pipePoiseuille(f.value, offset).velocity * (width - 80)) / 0.28}
+              dx={pipePoiseuille(f.value, offset).velocity * speedScale}
             />
           );
         })}
@@ -356,6 +374,7 @@ const pump: Drawing = (f) => {
 const jetVane: Drawing = (f) => {
   const { height, middle, left } = dimensions(f);
   const m = vaneMomentum(f.value);
+  const forceY = Math.abs(m.forceY) < 0.005 ? 0 : m.forceY;
   const cy = height * 0.56;
   const bend = 25;
   const first = middle + bend * Math.sin(m.angle);
@@ -376,14 +395,21 @@ const jetVane: Drawing = (f) => {
         strokeLinecap="round"
       />
       <path d={jet} stroke={water} strokeWidth="10" fill="none" strokeLinecap="round" />
-      <path d={jet} stroke={aqua} strokeWidth="2" fill="none" strokeDasharray="5 7" />
+      <path
+        d={jet}
+        stroke={aqua}
+        strokeWidth="2"
+        fill="none"
+        strokeDasharray="5 7"
+        strokeDashoffset={-12 * 12 * m.speed * f.progress}
+      />
       <path d={guide} stroke={ink} strokeWidth="4" fill="none" strokeLinecap="round" />
       {f.chapter > 0 && (
         <Arrow
           x={middle}
           y={cy + 27}
           dx={m.forceX * 31}
-          dy={-m.forceY * 27}
+          dy={-m.forceY * 31}
           color={hot}
           weight={3.8}
         />
@@ -394,7 +420,7 @@ const jetVane: Drawing = (f) => {
             {title(f, '转向角', 'Turn')} · {Math.round(f.value)}°
           </Label>
           <Label x={middle} y={height - 20} anchor="middle" color={hot}>
-            Fₓ {m.forceX.toFixed(2)} N · Fᵧ {m.forceY.toFixed(2)} N
+            Fₓ {m.forceX.toFixed(2)} N · Fᵧ {forceY.toFixed(2)} N
           </Label>
         </>
       )}

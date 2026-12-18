@@ -80,7 +80,7 @@ const oscillation: Drawing = (f) => {
   const bottom = height - 60,
     top = 52,
     scale = (right - left) * 0.41;
-  const phase = (f.chapter === 0 ? f.progress * 0.5 : f.progress) * 2 * Math.PI;
+  const phase = (f.chapter === 0 ? f.progress * 0.5 : f.progress + 0.5) * 2 * Math.PI;
   const maxHeight = 0.065;
   const y = (p: number) => bottom - p * (bottom - top);
   const row = (r: number) => oscillatoryPlate(f.value, phase, r * maxHeight);
@@ -176,8 +176,14 @@ const vortex: Drawing = (f) => {
           <Arrow
             key={p}
             x={middle + p * half}
-            y={bottom - 23}
-            dx={-Math.sign(p) * rotatingWater(f.value, Math.abs(p * 0.16)).inwardAcceleration * 4.5}
+            y={bottom - 12}
+            dx={
+              (-Math.sign(p) *
+                half *
+                0.29 *
+                rotatingWater(f.value, Math.abs(p * 0.16)).inwardAcceleration) /
+              rotatingWater(125, 0.16).inwardAcceleration
+            }
             color={hot}
           />
         ))}
@@ -202,10 +208,11 @@ const breakup: Drawing = (f) => {
   const { growth, frequency } = jetMode(wave);
   const radius = f.narrow ? 27 : 35;
   const time = f.chapter === 0 ? 0 : f.chapter === 1 ? f.progress * 5 : 1 + f.progress * 3;
-  const amplitude = 0.036 * (growth > 0 ? Math.exp(growth * time) : Math.cos(frequency * time));
+  const amplitude = 0.08 * (growth > 0 ? Math.exp(growth * time) : Math.cos(frequency * time));
   const length = right - left;
   const cy = height * 0.45;
-  const r = (p: number) => radius * (1 + amplitude * Math.sin((p - 0.5) * 6.8 * wave * Math.PI));
+  const r = (p: number) =>
+    radius * (1 + amplitude * Math.sin(((p - 0.5) * length * wave) / radius));
   const points = samples(99);
   const x = (p: number) => left + p * length;
   const edges = points
@@ -486,7 +493,7 @@ const settling: Drawing = (f) => {
   const base = 0.01;
   const speeds = [base, hinderedSettling(f.value)];
   const pos = [left + (right - left) * 0.22, left + (right - left) * 0.73];
-  const count = f.value === 0 ? 1 : 6 + Math.round(f.value * 1.15);
+  const count = Math.round((f.value / 35) * 40);
   const top = 72,
     bottom = height - 63;
   return (
@@ -506,13 +513,16 @@ const settling: Drawing = (f) => {
               strokeWidth="2"
             />
             {i > 0 &&
-              Array.from({ length: count - 1 }, (_, j) => {
-                const available = Math.max(10, bottom - top - 53 - rise);
-                const y = top + 37 + (available * ((j * 29) % 59)) / 59 + rise;
+              Array.from({ length: count }, (_, j) => {
+                // A stable permutation keeps dots separated and the marker lane clear.
+                const slot = (j * 17) % 40;
+                const column = slot % 8;
+                const row = Math.floor(slot / 8);
+                const y = top + 14 + row * 13 + rise;
                 return (
                   <circle
                     key={j}
-                    cx={x - 36 + ((j * 37) % 73)}
+                    cx={x - 39 + 9 * column + (column >= 4 ? 15 : 0) + (row % 2) * 2}
                     cy={Math.min(bottom - 7, y)}
                     r="3.4"
                     fill={aqua}
@@ -522,7 +532,7 @@ const settling: Drawing = (f) => {
               })}
             <circle cx={x} cy={top + 15 + rise} r={6} fill={hot} stroke="white" strokeWidth="1.4" />
             {f.chapter > 0 && (
-              <Arrow x={x} y={top + 25 + rise} dx={0} dy={speeds[i] * 3400} color={hot} />
+              <Arrow x={x} y={top + 25 + rise} dx={0} dy={speeds[i] * 2600} color={hot} />
             )}
             {!f.cover && (
               <Label x={x} y={height - 25} anchor="middle">

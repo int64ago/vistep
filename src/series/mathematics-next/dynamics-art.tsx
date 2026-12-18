@@ -52,12 +52,12 @@ const logistic: Drawing = (f) => {
   const rate = f.value;
   const stable = logisticOrbit(rate, 0.31, 600).slice(-22);
   if (f.chapter < 2) {
-    const { pt, axes } = plane(f, -0.5, stable.length - 0.25, 0.43, 0.96);
+    // Exploration spans the full range of r, including the chaotic regime.
+    const { pt, axes } = plane(f, -0.5, stable.length - 0.25, 0, 1);
     const visible = stable.slice(0, Math.max(1, Math.ceil(f.progress * stable.length)));
     return (
       <>
         {axes}
-        {stroke(pt(0, 0.43), pt(stable.length - 1, 0.43), faint)}
         {path(
           visible.map((v, i) => pt(i, v)),
           teal,
@@ -210,8 +210,8 @@ const bistability: Drawing = (f) => {
       {stroke(pt(seed, 0), pt(seed, bistableRate(seed)), gold, 1.9, '4 5')}
       {bead(pt(seed, bistableRate(seed)), gold, 5.4)}
       {stroke(row(-1.33), row(1.33), faint, 2)}
-      {[-1.14, -0.55, 0.49, 1.14].map((x) => (
-        <g key={x}>{arrow(row(x), row(x + Math.sign(bistableRate(x)) * 0.14), teal, 1.6)}</g>
+      {[-1.31, -0.47, 0.47, 1.31].map((x) => (
+        <g key={x}>{arrow(row(x), row(x + Math.sign(bistableRate(x)) * 0.19), teal, 1.8)}</g>
       ))}
       {positions.map((x) => (
         <g key={x}>
@@ -341,16 +341,16 @@ const convergents: Drawing = (f) => {
   const count = Math.round(f.value);
   const approximations = sqrtTwoConvergents(count);
   const visible = f.narrow ? approximations.slice(-6) : approximations;
-  const left = f.narrow ? 25 : 56;
-  const width = w - left * 2;
-  const baseline = h * 0.47;
+  const left = f.narrow ? 55 : 66;
+  const width = w - left - 30;
+  const baseline = h * 0.43;
   const spacing = width / (f.narrow ? 6 : 8);
   const ordinate = (error: number) =>
     baseline - Math.sign(error) * (Math.abs(error) / 0.415) ** 0.27 * (h * 0.32);
   return (
     <>
-      {stroke([left, baseline], [w - left, baseline], faint, 1.8)}
-      {!f.cover && label([w - left, baseline - 9], '√2', 'end', ink, f.narrow ? 21 : 17)}
+      {stroke([left, baseline], [w - 22, baseline], faint, 1.8)}
+      {!f.cover && label([left - 8, baseline + 6], '√2', 'end', ink, f.narrow ? 21 : 17)}
       {visible.map(({ numerator, denominator, error }, i) => {
         const x = left + spacing * (i + 0.5);
         const y = ordinate(error);

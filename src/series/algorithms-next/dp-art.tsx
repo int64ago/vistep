@@ -449,18 +449,27 @@ export const stairs: Drawing = (frame) => {
       </g>
     );
   }
-  const byDepth = Array.from({ length: steps + 1 }, (_, depth) =>
-    result.calls.filter((call) => call.depth === depth),
-  );
+  // Preserve the left and right subtrees of every call. Centring each depth
+  // separately can route an edge directly through an unrelated sibling.
+  const children = result.calls.map(() => [] as number[]);
+  for (const { parent, index } of result.calls) {
+    if (parent !== undefined) children[parent].push(index);
+  }
   const space = frame.narrow ? 298 : 485;
   const gap = Math.min(frame.narrow ? 39 : 47, (frame.narrow ? 186 : 231) / Math.max(1, steps - 1));
+  const leaves = children.filter((row) => !row.length).length;
+  const stride = Math.min(74, space / Math.max(1, leaves - 1));
+  const offsets: number[] = [];
+  let nextLeaf = -(leaves - 1) / 2;
+  function place(index: number): number {
+    const [left, right] = children[index];
+    const offset = left === undefined ? nextLeaf++ : (place(left) + place(right)) / 2;
+    offsets[index] = offset;
+    return offset;
+  }
+  place(0);
   const points = result.calls.map((call) => {
-    const row = byDepth[call.depth];
-    const count = row.length;
-    return [
-      x + (row.indexOf(call) - (count - 1) / 2) * Math.min(74, space / count),
-      47 + call.depth * gap,
-    ] as const;
+    return [x + offsets[call.index] * stride, 47 + call.depth * gap] as const;
   });
   return (
     <g>
@@ -474,21 +483,21 @@ export const stairs: Drawing = (frame) => {
           />
         ),
       )}
-      {result.calls.map(({ index, value, cached, depth }) => {
+      {result.calls.map(({ index, value, cached }) => {
         const [px, py] = points[index];
-        const small = byDepth[depth].length > 8;
+        const small = stride < 30;
         return (
           <g key={index}>
             <circle
               cx={px}
               cy={py}
-              r={small ? 6 : Math.min(17, (gap - 3) / 2)}
+              r={Math.min(17, (gap - 3) / 2, stride * 0.43)}
               fill={cached ? jade : value === 2 ? amber : pearl}
               stroke={cached ? teal : smoke}
               strokeWidth={cached ? 3 : 1.5}
             />
             {!small && (
-              <Word x={px} y={py} size={16} fill={cached ? teal : ink}>
+              <Word x={px} y={py} size={19} fill={cached ? teal : ink}>
                 {value}
               </Word>
             )}

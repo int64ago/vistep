@@ -87,11 +87,11 @@ export function arrow(a: Point, b: Point, color = ink, width = 2) {
   );
 }
 export const dimensions = (f: Frame) => ({ w: f.narrow ? 360 : 600, h: f.narrow ? 300 : 360 });
-export const plane = (f: Frame, x0: number, x1: number, y0: number, y1: number) => {
+export const plane = (f: Frame, x0: number, x1: number, y0: number, y1: number, header = 0) => {
   const { w, h } = dimensions(f);
   const left = f.narrow ? 29 : 70;
   const right = w - left;
-  const top = f.narrow ? 23 : 29;
+  const top = (f.narrow ? 23 : 29) + header;
   const bottom = h - 56;
   const pt = (x: number, y: number): Point => [
     left + ((x - x0) / (x1 - x0)) * (right - left),

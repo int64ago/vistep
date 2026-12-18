@@ -24,8 +24,10 @@ export const stage = (f: Frame, firstEnd = 0.33) =>
     : f.chapter === 1
       ? firstEnd + f.progress * (1 - firstEnd)
       : 1;
+// The director switches chapters before progress reaches 1. Reserve a real
+// interval for the result, including the collected radix pass and final move.
 export const index = (n: number, ratio: number) =>
-  Math.max(0, Math.min(n - 1, Math.floor((n - 1) * Math.min(1, Math.max(0, ratio)) + 0.00001)));
+  Math.max(0, Math.min(n - 1, Math.floor(n * ratio)));
 export function type(
   x: number,
   y: number,

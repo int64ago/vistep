@@ -40,6 +40,7 @@ const secant: Drawing = (f) => {
   const h = f.value;
   const second = pt(1 + h, secantCurve(1 + h));
   const elbow: Point = [second[0], first[1]];
+  const start = Math.min(0.65, 1 + h - 0.1);
   return (
     <>
       {axes}
@@ -50,14 +51,14 @@ const secant: Drawing = (f) => {
       )}
       {f.chapter >= 1 && stroke(pt(-0.05, -0.55), pt(2.37, 1.87), faint, 2, '5 5')}
       {stroke(
-        pt(0.65, 0.5 - 0.35 * secantSlope(h)),
+        pt(start, 0.5 + (start - 1) * secantSlope(h)),
         pt(2.26, 0.5 + 1.26 * secantSlope(h)),
         gold,
         2,
       )}
       {path([first, elbow, second], teal, 1.5)}
       {h > 0.36 && label([(first[0] + elbow[0]) / 2, elbow[1] + 24], 'Δx', 'middle', teal)}
-      {Math.abs(h) > 0.09 && bead(second, gold, 6)}
+      {h !== 0 && bead(second, gold, 6)}
       {bead(first, blue, 6)}
       {readout(
         f,
@@ -102,7 +103,7 @@ const accumulation: Drawing = (f) => {
       {stroke([x(end), rateY - 35], [x(end), areaY + 12], gold, 1.3, '4 4')}
       {bead(total(end), gold, 6)}
       {bead(rate(end), end <= 1 ? teal : gold)}
-      {readout(f, `t = ${number(end)}   ·   A = ${number(accumulated(end), 3)}`)}
+      {readout(f, `t = ${number(end, 3)}   ·   A = ${number(accumulated(end), 3)}`)}
     </>
   );
 };
@@ -153,14 +154,15 @@ const quadrature: Drawing = (f) => {
         f,
         f.chapter < 2
           ? `n = ${n}   ·   A ≈ ${number(sum, 5)}`
-          : words(f, `少算 ${number(error, 5)}`, `Under by ${number(error, 5)}`),
+          : `n = ${n}   ·   ` +
+              words(f, `少算 ${number(error, 5)}`, `Under by ${number(error, 5)}`),
       )}
     </>
   );
 };
 
 const taylor: Drawing = (f) => {
-  const { pt, axes } = plane(f, -3.2, 3.2, -1.72, 1.72);
+  const { pt, axes } = plane(f, -3.2, 3.2, -1.72, 1.72, f.cover ? 0 : 26);
   const degree = Math.round((f.value - 1) / 2) * 2 + 1;
   const polynomial = (x: number) => sinePolynomial(x, degree);
   const maxVisible =
@@ -185,15 +187,18 @@ const taylor: Drawing = (f) => {
       {bead(pt(x, polynomial(x)), teal)}
       {bead(pt(x, Math.sin(x)), gold)}
       {bead(pt(0, 0), blue, 4)}
-      {!f.cover && label([pt(-3.2, 1.6)[0], pt(-3.2, 1.6)[1]], 'sin x', 'start', ink)}
+      {!f.cover && label([pt(-3.2, 1.6)[0], 29], 'sin x', 'start', ink)}
       {!f.cover &&
         label(
-          [pt(3.2, 1.6)[0], pt(3.2, 1.6)[1]],
+          [pt(3.2, 1.6)[0], 29],
           `P${['', '₁', '₂', '₃', '₄', '₅', '₆', '₇', '₈', '₉'][degree]}`,
           'end',
           teal,
         )}
-      {readout(f, `|Δ| = ${number(Math.abs(polynomial(x) - Math.sin(x)), 5)}`)}
+      {readout(
+        f,
+        `x = ${number(x)}   ·   |Δ| = ${number(Math.abs(polynomial(x) - Math.sin(x)), 5)}`,
+      )}
     </>
   );
 };
@@ -271,7 +276,10 @@ const euler: Drawing = (f) => {
         </g>
       ))}
       {f.chapter > 0 && stroke(pt(2, history[n][1]), pt(2, coolingExact(2)), gold, 2.4, '4 4')}
-      {readout(f, `Δt = ${number(2 / n, 3)}   ·   y(2) ≈ ${number(history[n][1], 4)}`)}
+      {readout(
+        f,
+        `Δt = ${number(2 / n, 3)}   ·   y(${number(history[show][0])}) ≈ ${number(history[show][1], 4)}`,
+      )}
     </>
   );
 };
@@ -315,7 +323,7 @@ const tail: Drawing = (f) => {
   const end = f.chapter < 2 ? 2 ** (1 + 7 * f.progress) : 256;
   const slot = (w - (f.narrow ? 46 : 115)) / 8;
   const start = (w - slot * 8) / 2;
-  const bottom = h - 61;
+  const bottom = h - 74;
   const reference = Math.max(
     1,
     ...Array.from({ length: 8 }, (_, i) => powerTail(p, 2 ** (i + 1)) - powerTail(p, 2 ** i)),

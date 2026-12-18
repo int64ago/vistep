@@ -2,9 +2,12 @@ export const gravity = 9.81;
 
 export function drainingTank(time: number, initialHead = 1, areaRatio = 0.025) {
   const rootHead = Math.max(0, Math.sqrt(initialHead) - areaRatio * Math.sqrt(gravity / 2) * time);
+  const velocity = Math.sqrt(2 * gravity) * rootHead;
   return {
     head: rootHead ** 2,
-    velocity: Math.sqrt(2 * gravity) * rootHead,
+    velocity,
+    // A horizontal jet falls through the same distance in the same flight time.
+    rangeAtDrop: (drop: number) => velocity * Math.sqrt((2 * drop) / gravity),
     emptyAt: Math.sqrt((2 * initialHead) / gravity) / areaRatio,
   };
 }

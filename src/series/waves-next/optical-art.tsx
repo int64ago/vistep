@@ -8,7 +8,7 @@ const percent = (rate: number) => Math.round(rate * 100) + '%';
 const tunneling: Drawing = (f) => {
   const { w, h } = size(f);
   const mid = w / 2;
-  const gap = 12 + f.value * (f.narrow ? 93 : 141);
+  const gap = f.value * (f.narrow ? 93 : 141);
   const left = mid - gap / 2;
   const right = mid + gap / 2;
   const onY = f.narrow ? 111 : 121;
@@ -135,7 +135,8 @@ const etalon: Drawing = (f) => {
     bh = h - 155;
   const xAt = (v: number) => x + (bw * (v + 0.55)) / 2.1,
     yAt = (v: number) => y + bh * (1 - v);
-  const grid = samples(221, (q) => q * 2.1 - 0.55);
+  // Both integer resonances must land exactly on a sample, even for sharp peaks.
+  const grid = samples(421, (_, i) => (i - 110) / 200);
   return (
     <>
       <rect x={x} y={y} width={bw} height={bh} rx="12" fill={soft} />
@@ -152,7 +153,7 @@ const etalon: Drawing = (f) => {
         3.3,
       )}
       {f.chapter === 0 &&
-        label(f, x + 8, y + bh - 20, '较宽的透射峰', 'Broad transmission bands', teal, 'start', 18)}
+        label(f, x + 8, y + bh + 31, '较宽的透射峰', 'Broad transmission bands', teal, 'start', 18)}
       {f.chapter > 0 && (
         <>
           {line(xAt(0), y + bh + 10, xAt(1), y + bh + 10, gold, 1.7)}
@@ -219,7 +220,7 @@ const mach: Drawing = (f) => {
         phaseX,
         upper - 19,
         '相移 ' + Math.round(f.value) + '°',
-        'Phase shift ' + Math.round(f.value) + '°',
+        (f.narrow ? 'Phase ' : 'Phase shift ') + Math.round(f.value) + '°',
         gold,
         'middle',
         18,
@@ -484,7 +485,7 @@ const fourier: Drawing = (f) => {
     y1 = f.narrow ? 222 : 255;
   const hStrip = f.narrow ? 40 : 48;
   const intensityStrip = (y: number, cutoff: number) => (
-    <g>
+    <g shapeRendering="crispEdges">
       {samples(120, (q) => q).map((q, i) => {
         const gray = Math.round(28 + 215 * M.coherentImage(q, cutoff));
         return (

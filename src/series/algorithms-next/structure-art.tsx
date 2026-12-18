@@ -98,6 +98,8 @@ export const avl: Drawing = (frame) => {
           },
         ]) => {
           const unstable = Math.abs(factor) > 1;
+          const parent = positions.get(key)?.parent;
+          const placeLeft = parent !== undefined && parent > key;
           return (
             <g key={key}>
               <circle
@@ -113,10 +115,10 @@ export const avl: Drawing = (frame) => {
               </Word>
               {!frame.cover && (
                 <Word
-                  x={px + 29}
-                  y={py - 20}
-                  size={17}
-                  align="start"
+                  x={px + (placeLeft ? -25 : 25)}
+                  y={py - 23}
+                  size={18}
+                  align={placeLeft ? 'end' : 'start'}
                   fill={unstable ? rust : secondary}
                 >
                   {signed(factor)}
@@ -130,7 +132,7 @@ export const avl: Drawing = (frame) => {
         <g>
           <Word x={x} y={frame.narrow ? 245 : 294} fill={secondary}>
             {next.kind === 'insert'
-              ? local(frame, '角标为左右子树的高度差', 'Labels show left height minus right height')
+              ? local(frame, '角标为左右子树的高度差', 'Balance = left height − right height')
               : next.kind === 'left'
                 ? local(frame, `在 ${next.pivot} 处左旋`, `Left rotation at ${next.pivot}`)
                 : local(frame, `在 ${next.pivot} 处右旋`, `Right rotation at ${next.pivot}`)}
@@ -188,7 +190,7 @@ export const linearProbe: Drawing = (frame) => {
       ))}
       {event.path.some((slot, i) => slot === 0 && event.path[i - 1] === 6) && (
         <path
-          d={`M ${px(6)} ${row + 47} Q ${x} ${row + 112} ${px(0)} ${row + 47}`}
+          d={`M ${px(6)} ${row + 62} Q ${x} ${row + 106} ${px(0)} ${row + 62}`}
           stroke={teal}
           strokeWidth="2"
           strokeDasharray="4 5"
@@ -359,7 +361,12 @@ export const ring: Drawing = (frame) => {
               {event.slots[i] ?? '·'}
             </Word>
             {!frame.cover && (
-              <Word x={x + (px - x) * 1.38} y={y + (py - y) * 1.38} size={17} fill={secondary}>
+              <Word
+                x={i === 0 || i === 3 ? px + 42 : x + (px - x) * 1.51}
+                y={i === 0 || i === 3 ? py : y + (py - y) * 1.51}
+                size={19}
+                fill={secondary}
+              >
                 {i}
               </Word>
             )}
@@ -368,12 +375,18 @@ export const ring: Drawing = (frame) => {
       })}
       {(['head', 'tail'] as const).map((pointer, i) => {
         const to = points[event[pointer]];
-        const from: Point = [x + 0.25 * (to[0] - x), y + 0.25 * (to[1] - y)];
+        const dx = (to[0] - x) / radius;
+        const dy = (to[1] - y) / radius;
+        const offset = event.head === event.tail ? (i ? 5 : -5) : 0;
+        const along = (distance: number): Point => [
+          x + distance * dx - offset * dy,
+          y + distance * dy + offset * dx,
+        ];
         return (
           <Arrow
             key={pointer}
-            from={from}
-            to={[x + (0.64 - i * 0.13) * (to[0] - x), y + (0.64 - i * 0.13) * (to[1] - y)]}
+            from={along(29)}
+            to={along(radius - 30)}
             color={i ? rust : teal}
             width={3}
           />

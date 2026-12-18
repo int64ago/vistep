@@ -2,6 +2,8 @@ import { act } from 'react';
 import { create, type ReactTestRenderer } from 'react-test-renderer';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Showcase, { useShowcase } from './Showcase';
+import { useVisibility } from './useVisibility';
+import { useLabTone } from '../experiments/useLabTone';
 
 function environment() {
   const doc = Object.assign(new EventTarget(), { hidden: false, documentElement: { lang: 'en' } });
@@ -51,7 +53,17 @@ function environment() {
 }
 function Probe() {
   const state = useShowcase();
-  return <output data-probe data-time={state.time} data-playing={state.playing} />;
+  const { host, visible } = useVisibility();
+  return (
+    <div ref={host}>
+      <output
+        data-visible={visible}
+        data-probe
+        data-time={state.time}
+        data-playing={state.playing}
+      />
+    </div>
+  );
 }
 let tree: ReactTestRenderer | undefined;
 async function mount() {
@@ -87,10 +99,50 @@ afterEach(async () => {
 });
 
 describe('actual Showcase latest queued host visibility', () => {
+  it('stops a requested lab tone only when the last observation is offscreen', async () => {
+    const env = environment();
+    const stop = vi.fn();
+    const close = vi.fn(async () => {});
+    vi.stubGlobal(
+      'AudioContext',
+      class {
+        close = close;
+        async resume() {}
+        createOscillator() {
+          return { frequency: {}, connect() {}, start() {}, stop };
+        }
+        createGain() {
+          return { gain: { setTargetAtTime() {} }, connect() {} };
+        }
+      },
+    );
+    function SoundProbe() {
+      const { host } = useVisibility();
+      const tone = useLabTone(host, 440, 0.05, true);
+      return (
+        <div ref={host}>
+          <button onClick={tone.toggle} aria-pressed={tone.on} />
+        </div>
+      );
+    }
+    await act(() => {
+      tree = create(<SoundProbe />, { createNodeMock: () => ({}) });
+    });
+    const button = () => tree!.root.findByType('button').props;
+    await act(async () => button().onClick());
+    await act(() => env.queued([false, true]));
+    expect(button()['aria-pressed']).toBe(true);
+    expect(close).not.toHaveBeenCalled();
+    await act(() => env.queued([true, false]));
+    expect(button()['aria-pressed']).toBe(false);
+    expect(stop).toHaveBeenCalledOnce();
+    expect(close).toHaveBeenCalledOnce();
+  });
   it('keeps the latest visible entry instead of a stale offscreen record', async () => {
     const env = environment();
     await mount();
     await act(() => env.queued([false, true]));
+    expect(probe()['data-visible']).toBe(true);
     expect(probe()['data-playing']).toBe(true);
     await act(() => {
       env.tick(1000);
@@ -107,10 +159,12 @@ describe('actual Showcase latest queued host visibility', () => {
     });
     const before = probe()['data-time'];
     await act(() => env.queued([true, false]));
+    expect(probe()['data-visible']).toBe(false);
     expect(probe()['data-playing']).toBe(false);
     await act(() => env.tick(20000));
     expect(probe()['data-time']).toBe(before);
     await act(() => env.queued([false, true]));
+    expect(probe()['data-visible']).toBe(true);
     await act(() => env.tick(30000));
     expect(probe()['data-time']).toBe(before);
     await act(() => env.tick(30040));

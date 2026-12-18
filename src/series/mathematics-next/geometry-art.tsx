@@ -94,8 +94,8 @@ const determinant: Drawing = (f) => {
           color,
           2,
         )}
-      {!f.cover && label([pt(a)[0] + 11, pt(a)[1] + 21], 'A', 'start', blue)}
-      {!f.cover && label([pt(b)[0] + 9, pt(b)[1] + 11], 'B', 'start', color)}
+      {!f.cover && label([pt(a)[0] + 11, pt(a)[1] + (signed >= 0 ? 21 : -10)], 'A', 'start', blue)}
+      {!f.cover && label([pt(b)[0] - 9, pt(b)[1] + (signed >= 0 ? -10 : 21)], 'B', 'end', color)}
       {readout(
         f,
         `det = ${number(signed, 3)}   ·   ${words(f, '面积', 'Area')} ${number(Math.abs(signed), 3)}`,
@@ -164,7 +164,7 @@ const barycentricArt: Drawing = (f) => {
           {bead(v, colors[i])}
           {!f.cover &&
             label(
-              [v[0], v[1] + (i === 2 ? 27 : 24)],
+              [v[0] - (i === 2 ? 22 : 0), v[1] + (i === 2 ? 6 : 24)],
               'ABC'[i],
               'middle',
               colors[i],
@@ -307,12 +307,18 @@ const cone: Drawing = (f) => {
     } else current.push(pt(hit));
   }
   if (current.length) parts.push(current);
-  const patch: Vec[] = [
-    [-1.45, -1.35, 1 - 1.45 * tilt],
-    [1, -1.35, 1 + tilt],
-    [1, 1.35, 1 + tilt],
-    [-1.45, 1.35, 1 - 1.45 * tilt],
-    [-1.45, -1.35, 1 - 1.45 * tilt],
+  // The displayed plane covers the complete portion of the intersection
+  // inside the finite cone, including its lower half at high inclinations.
+  const span = cutoff + 0.07;
+  const xMin = Math.max(-span, (-span - 1) / tilt);
+  const xMax = Math.min(span, (span - 1) / tilt);
+  const corner = (x: number, y: number): Vec => [x, y, 1 + tilt * x];
+  const patch = [
+    corner(xMin, -span),
+    corner(xMax, -span),
+    corner(xMax, span),
+    corner(xMin, span),
+    corner(xMin, -span),
   ];
   return (
     <>
@@ -349,9 +355,10 @@ const cone: Drawing = (f) => {
 
 const projective: Drawing = (f) => {
   const { w, h } = dimensions(f);
-  const s = f.narrow ? 46 : 65;
+  // Frame both limiting tilts with one symmetric projection.
+  const s = f.narrow ? 43 : 65;
   const base = h - 70;
-  const pt = ([x, y]: Point): Point => [w * 0.42 + s * x, base - s * y];
+  const pt = ([x, y]: Point): Point => [w / 2 + s * x, base - s * y];
   const tilt = f.value;
   const targets = projectiveMarks.map((x) => projectiveRuler(x, tilt));
   const points = [projectiveRuler(-1.34, tilt), projectiveRuler(1.34, tilt)];

@@ -106,7 +106,9 @@ export default function SpatialCanvas({
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(el);
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
+      const e = entries.at(-1);
+      if (!e) return;
       visible = e.isIntersecting;
       last = 0;
       if (visible) schedule();

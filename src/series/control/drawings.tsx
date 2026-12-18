@@ -137,7 +137,12 @@ const ik: Drawing = (f) => {
       {crosshair(p(target))}
       {keys(f, [
         [lang(f, '目标 ', 'Reach ') + show(f.value) + ' m', ink],
-        [solutions.length + ' ' + lang(f, '个解', 'solutions'), rust],
+        [
+          solutions.length +
+            ' ' +
+            lang(f, '个解', solutions.length === 1 ? 'solution' : 'solutions'),
+          rust,
+        ],
       ])}
     </>
   );
@@ -307,10 +312,9 @@ const scaling: Drawing = (f) => {
           </>
         );
       })}
-      {keys(f, [
-        [lang(f, '红箭头 · 加速度', 'Red arrow · acceleration'), rust],
-        ['t = ' + show(f.value), ink],
-      ])}
+      {arrow([l - 18, h - 21], [l + 10, h - 21], rust, 2.5, 7)}
+      {label([l + 20, h - 14], lang(f, '加速度', 'Acceleration'), rust, 'start', 650)}
+      {label([r + 18, h - 14], 't = ' + show(f.value), ink, 'end', 650)}
     </>
   );
 };

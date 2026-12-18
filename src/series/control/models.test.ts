@@ -77,7 +77,7 @@ describe('trajectories and closed-loop behavior', () => {
     expect(m.timeLaws(0.5).quintic.v).toBeGreaterThan(m.timeLaws(0.5).cubic.v);
   });
   it('recovers distance from trapezoid area across the triangular boundary', () => {
-    for (const d of [0.25, 1.44, 3.5]) {
+    for (const d of [0, 0.25, 1.44, 3.5]) {
       const s = m.travelProfile(d);
       expect(s.peak * (s.ramp + s.cruise)).toBeCloseTo(d, 12);
       expect(s.distance(s.duration)).toBeCloseTo(d, 12);

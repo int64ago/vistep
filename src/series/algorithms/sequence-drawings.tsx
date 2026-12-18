@@ -244,7 +244,7 @@ export const fenwick: Drawing = (f) => {
         );
       })}
       {numbers.map((_, i) => (
-        <g key={i}>{type(margin + (i + 0.5) * cw, base + 20, i + 1, { size: 18, color: muted })}</g>
+        <g key={i}>{type(margin + (i + 0.5) * cw, base + 20, i + 1, { size: 19, color: muted })}</g>
       ))}
       {equation(
         f,
@@ -342,13 +342,16 @@ export const trie: Drawing = (f) => {
           <g key={p}>
             {circle(x, y, end ? 18 : 15, on ? leaf : paper, on ? green : pale)}
             {end && circle(x, y, 14, 'none', on ? green : muted, 1)}
-            {type(x, y + 1, p.slice(-1) || '·', { size: 18 })}
+            {type(x, y + 1, p.slice(-1) || '·', { size: 19 })}
           </g>
         );
       })}
       {equation(
         f,
-        (query || '∅') + '  →  ' + s.completions.length + (f.en ? ' words' : ' 个词'),
+        (query || '∅') +
+          '  →  ' +
+          s.completions.length +
+          (f.en ? (s.completions.length === 1 ? ' word' : ' words') : ' 个词'),
         s.found ? green : red,
       )}
     </>

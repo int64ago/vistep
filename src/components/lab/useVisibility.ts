@@ -20,7 +20,9 @@ export function useVisibility() {
   useEffect(() => {
     let inView = false;
     const update = () => setVisible(inView && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries.at(-1);
+      if (!entry) return;
       inView = entry.isIntersecting;
       update();
     });

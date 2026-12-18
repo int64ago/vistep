@@ -127,7 +127,9 @@ export default function Noise() {
       else void a.context.suspend();
     };
     document.addEventListener('visibilitychange', update);
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entries) => {
+      const e = entries.at(-1);
+      if (!e) return;
       inView = e.isIntersecting;
       update();
     });

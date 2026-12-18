@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join, basename } from 'node:path';
 
 const directory = resolve(process.argv[2] || 'dist');
@@ -39,6 +39,33 @@ assert.equal(pages.length, urls.length, 'Sitemap omits or invents pages');
 function attr(tag, name) {
   return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 }
+// Check the emitted HTML, since a dynamic scene import alone does not guarantee
+// that Astro kept its CSS out of every other page. Count uncompressed bytes.
+const stylesheetSizes = new Map();
+let maxLinks = 0,
+  maxInline = 0,
+  maxTotal = 0;
+function checkStyles(html, links, entry) {
+  const sheets = links.filter((tag) => attr(tag, 'rel') === 'stylesheet');
+  let inline = 0;
+  for (const [, content] of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g))
+    inline += Buffer.byteLength(content);
+  let total = inline;
+  for (const tag of sheets) {
+    const href = attr(tag, 'href');
+    assert(href?.startsWith('/'), `Expected a local stylesheet: ${entry} ${href}`);
+    if (!stylesheetSizes.has(href))
+      stylesheetSizes.set(href, statSync(join(directory, new URL(href, origin).pathname)).size);
+    total += stylesheetSizes.get(href);
+  }
+  // Allow headroom above the shared base, page and teaching stylesheets.
+  assert(sheets.length <= 6, `Too many stylesheets (${sheets.length}): ${entry}`);
+  assert(inline <= 16 * 1024, `Too much inline CSS (${inline} bytes): ${entry}`);
+  assert(total <= 300 * 1024, `Too much eager CSS (${total} bytes): ${entry}`);
+  maxLinks = Math.max(maxLinks, sheets.length);
+  maxInline = Math.max(maxInline, inline);
+  maxTotal = Math.max(maxTotal, total);
+}
 function checkInternalLinks(html, entry) {
   for (const match of html.matchAll(/(?:href|src)="(\/[^"?#]*)(?:[?#][^"]*)?"/g)) {
     const path = decodeURI(match[1]);
@@ -55,6 +82,7 @@ for (const entry of urls) {
   assert(!url.pathname.includes('404'));
   const html = readFileSync(join(directory, url.pathname, 'index.html'), 'utf8');
   const links = html.match(/<link\b[^>]*>/g) || [];
+  checkStyles(html, links, entry);
   assert.equal(
     attr(links.find((tag) => attr(tag, 'rel') === 'canonical') || '', 'href'),
     entry,
@@ -127,6 +155,9 @@ for (const entry of urls) {
 }
 assert(existsSync(join(directory, '404.html')), 'Missing static 404');
 checkInternalLinks(readFileSync(join(directory, '404.html'), 'utf8'), '404.html');
+console.log(
+  `Page CSS maxima: ${maxLinks} linked sheets, ${maxInline} inline bytes, ${maxTotal} eager bytes.`,
+);
 console.log(
   `Build audit passed: ${urls.length} canonical bilingual pages, internal links/assets, sitemap, 404 and ${preview ? 'preview noindex' : 'production indexing'} policy.`,
 );

@@ -13,6 +13,8 @@ export interface Instrument {
   initial: number;
   unit?: string;
   stops: [number, number][];
+  /** Chapter-relative comparison frames. Omit repeated examples with null. */
+  samples?: (number | null)[];
 }
 
 export function studyFrame(
@@ -29,6 +31,15 @@ export function studyFrame(
   return { chapter: index, progress, value: from + (to - from) * ratio, en, narrow };
 }
 
+/** Replay a representative chapter state on the instrument's actual input grid. */
+export function exampleFrame(scene: Instrument, chapter: number, en: boolean, narrow: boolean) {
+  const progress = scene.samples?.[chapter] ?? 1;
+  const frame = studyFrame(scene, chapter, progress, en, narrow);
+  const tick = Math.round((frame.value - scene.min) / scene.step);
+  frame.value = Number((scene.min + tick * scene.step).toPrecision(12));
+  return frame;
+}
+
 export function createStudy(scene: Instrument, draw: Drawing) {
   function StudyPlayer() {
     const director = useShowcase();
@@ -36,8 +47,9 @@ export function createStudy(scene: Instrument, draw: Drawing) {
     const [narrow, setNarrow] = useState(
       () => typeof window !== 'undefined' && window.innerWidth <= 600,
     );
-    const [value, setValue] = useState(scene.initial);
-    const [chapter, setChapter] = useState<number | null>(null);
+    const [input, setInput] = useState<{ value: number } | { example: number }>({
+      value: scene.initial,
+    });
     const id = useId();
     const en = browserLocale() === 'en';
     useEffect(() => {
@@ -46,12 +58,13 @@ export function createStudy(scene: Instrument, draw: Drawing) {
       resize.observe(figure.current);
       return () => resize.disconnect();
     }, []);
-    const frame = studyFrame(scene, director.chapter, director.chapterProgress, en, narrow);
-    if (!director.watch) {
-      frame.value = value;
-      frame.chapter = chapter ?? scene.stops.length - 1;
-      frame.progress = 1;
-    }
+    // Manual changes use the complete model. Some early shots deliberately
+    // omit the variable being adjusted (e.g. a disconnected electrical load).
+    const frame = director.watch
+      ? studyFrame(scene, director.chapter, director.chapterProgress, en, narrow)
+      : 'example' in input
+        ? exampleFrame(scene, input.example, en, narrow)
+        : { chapter: scene.stops.length - 1, progress: 1, value: input.value, en, narrow };
     return (
       <div ref={figure} className="principle-study">
         <svg
@@ -64,33 +77,40 @@ export function createStudy(scene: Instrument, draw: Drawing) {
         </svg>
         {!director.watch && (
           <div className="principle-settings">
-            <label htmlFor={id}>
-              {scene.control[en ? 1 : 0]}{' '}
-              <output>
-                {value}
+            <div className="principle-input">
+              <label htmlFor={id}>{scene.control[en ? 1 : 0]}</label>
+              <output htmlFor={id}>
+                {frame.value}
                 {scene.unit ? ' ' + scene.unit : ''}
               </output>
-            </label>
-            <input
-              id={id}
-              type="range"
-              min={scene.min}
-              max={scene.max}
-              step={scene.step}
-              value={value}
-              onChange={(event) => setValue(event.currentTarget.valueAsNumber)}
-            />
-            <select
-              aria-label={en ? 'View' : '观察视角'}
-              value={frame.chapter}
-              onChange={(event) => setChapter(Number(event.currentTarget.value))}
-            >
-              {director.chapters.map((item, i) => (
-                <option key={item.id} value={i}>
-                  {en ? item.titleEn : item.title}
+              <input
+                id={id}
+                type="range"
+                min={scene.min}
+                max={scene.max}
+                step={scene.step}
+                value={frame.value}
+                onChange={(event) => setInput({ value: event.currentTarget.valueAsNumber })}
+              />
+            </div>
+            <label className="principle-examples">
+              <span>{en ? 'Chapter examples' : '章节示例'}</span>
+              <select
+                value={'example' in input ? input.example : ''}
+                onChange={(event) => setInput({ example: Number(event.currentTarget.value) })}
+              >
+                <option value="" disabled>
+                  {en ? 'Choose an example' : '选取示例进行对照'}
                 </option>
-              ))}
-            </select>
+                {director.chapters.map((item, i) =>
+                  scene.samples?.[i] === null ? null : (
+                    <option key={item.id} value={i}>
+                      {String(i + 1).padStart(2, '0')} · {en ? item.titleEn : item.title}
+                    </option>
+                  ),
+                )}
+              </select>
+            </label>
           </div>
         )}
       </div>

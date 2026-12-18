@@ -74,8 +74,28 @@ describe('ideal circuits', () => {
   it('keeps wanted differential amplitude fixed while CMRR attenuates a common signal', () => {
     const weak = E.differentialInput(0.24, 10);
     const strong = E.differentialInput(0.24, 30);
+    expect((weak.positive + weak.negative) / 2).toBeCloseTo(weak.common, 12);
     expect(weak.positive - weak.negative).toBeCloseTo(strong.difference, 12);
     expect(weak.leakage / strong.leakage).toBeCloseTo(10, 12);
+  });
+
+  it('shows the common input before comparing the two differential outputs', () => {
+    const at = (chapter: number, value: number) =>
+      renderToStaticMarkup(
+        <svg>
+          {drawings['common-mode-rejection']({
+            chapter,
+            value,
+            progress: 1,
+            en: true,
+            narrow: true,
+          })}
+        </svg>,
+      );
+    expect(at(0, 70)).toContain('Input mean');
+    expect(at(0, 70)).toBe(at(0, 14));
+    expect(at(1, 14)).toContain('Input-referred output');
+    expect(at(2, 72)).toContain('Input-referred output');
   });
 
   it('matches coax boundary potentials and obtains constant rE across the dielectric', () => {

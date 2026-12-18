@@ -28,7 +28,7 @@ vistep.ai explains everyday mechanisms, science and computation through short vi
 - **Find your next question.** Search in either language; narrow by interest, running time and suggested starting age.
 - **English and Chinese.** Authored narration, captions and transcripts. Experiments run in your browser without an account, API key or live AI service.
 
-**Collection:** **301 registered scenes**. The teaching area now follows all six PEP high-school physics books, with 271 ordered learning positions linked to 109 scene groups. The [curriculum review record](docs/qa-pep-curriculum.md) distinguishes implementation, model checks, browser observations, speech transcription and remaining listening/device evidence. Production publishes verified `main` builds through [GitHub Actions](https://github.com/int64ago/vistep/actions/workflows/ci.yml?query=branch%3Amain).
+**Collection:** **635 scenes in this source tree**. The teaching area follows the PEP high-school textbooks, with 626 entries across physics (271), chemistry (183) and biology (172). The [curriculum review record](docs/qa-pep-curriculum.md) distinguishes implementation, model checks, browser observations, speech transcription and remaining listening/device evidence. Production publishes verified `main` builds through [GitHub Actions](https://github.com/int64ago/vistep/actions/workflows/ci.yml?query=branch%3Amain).
 
 ## Start exploring
 

@@ -15,6 +15,8 @@ pnpm browser:review --all --all-chapters --no-faults
 pnpm browser:review --faults-only
 ```
 
+CI 还会执行 `pnpm browser:studies`，从 `src/series/` 自动收集专题，在 Chromium 中打开每个中英文预览页面。三种宽度下逐章定位，检查图中文字边界、播放栏是否在首屏、操作目标大小和横向溢出。随后在 320 px 宽度逐项选择章节示例，用键盘调到滑杆两端并核对读数。选择示例会恢复该章的模型状态，手动调节会回到完整模型。报告和失败截图位于 `artifacts/browser-review/latest/studies/`。执行 `pnpm browser:studies --capture` 还会保存中文 320 px 与英文 1440 px 的逐章停帧。该巡检使用减少动态效果与静音设置。
+
 `--all` 覆盖全部时间线，每篇仍抽三个章节；`--all-chapters` 展开到所选专题的全部章节，会产生较多截图并花费更多时间。`--browser firefox` 或 `--browser webkit` 可选择已安装的浏览器；CI 只运行锁定版本的 Chromium。当前版本通过不能推导历史最低版本也通过。本机受信预览的 Chromium 显式使用 [SwiftShader 软件 WebGL](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/gpu/swiftshader.md)，报告记录该渲染条件，不能视为真机 GPU 性能证据；外部预览网址使用浏览器默认设置。
 
 默认结果在 `artifacts/browser-review/latest/report.json` 及同目录的视口 PNG，可用 `--out-dir` 改路径。记录包含 Git 提交、当前已跟踪和未忽略新文件的内容树哈希、Git diff 哈希、浏览器及版本、视口、专题/章节/时间、DOM 边界、标明精确矩阵或 viewBox 估算方法的 SVG 字号、HTML 标签字号、播放控件尺寸、控制台与截图。构建输出及审查产物不进入源码哈希。每项标记 `passed`、`failed` 或 `not-run`；自动巡检通过后，仍需审看所列小字、长播放器等观察项及实际截图。

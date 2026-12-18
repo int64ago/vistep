@@ -192,8 +192,8 @@ function spectrogram(f: Frame) {
           strokeWidth="2"
         />
       )}
-      {label(lx - 6, top + 16, '25', 'end', ink, 16)}
-      {label(lx - 6, top + ph, '0', 'end', ink, 16)}
+      {label(lx - 6, top + 16, '25', 'end', ink, 19)}
+      {label(lx - 6, top + ph, '0', 'end', ink, 19)}
       {labeled(f, lx, h - 16, '时间 →', 'Time →')}
       {labeled(f, w - p, h - 16, '亮：能量高', 'Bright = more power', 'end')}
     </>
@@ -647,11 +647,11 @@ function bilinear(f: Frame) {
             name,
             'middle',
             ink,
-            17,
+            19,
           )}
         </g>
       ))}
-      {label(rx, top + size, Math.round(m.value * 255) + ' / 255', 'start', rust, 17)}
+      {label(rx, top + size, Math.round(m.value * 255) + ' / 255', 'start', rust, 19)}
     </>
   );
 }
@@ -693,7 +693,7 @@ function sobel(f: Frame) {
           </g>
         );
       })}
-      {label(w - p, h - 9, Math.round(f.value) + '°', 'end', teal, 17)}
+      {label(w - p, h - 9, Math.round(f.value) + '°', 'end', teal, 19)}
     </>
   );
 }
@@ -792,8 +792,8 @@ function compression(f: Frame) {
       {[-36, -18, 0].map((db) => (
         <g key={db}>
           {segment(left, y(db), left + size, y(db), line, 1, '3 4')}
-          {label(left - 9, y(db) + 5, String(db), 'end', ink, 16)}
-          {label(x(db), top + size + 22, String(db), 'middle', ink, 16)}
+          {label(left - 9, y(db) + 5, String(db), 'end', ink, 19)}
+          {label(x(db), top + size + 22, String(db), 'middle', ink, 19)}
         </g>
       ))}
       <path d={'M' + left + ' ' + top + 'v' + size + 'h' + size} fill="none" stroke={ink} />
@@ -811,7 +811,7 @@ function compression(f: Frame) {
       )}
       {segment(x(val), top + size, x(val), y(out), rust, 1.5, '4 3')}
       {follow(x(val), y(out), rust, 7)}
-      {label(left + size + 8, y(out) + 5, out.toFixed(1), 'start', rust, 17)}
+      {label(left + size + 8, y(out) + 5, out.toFixed(1), 'start', rust, 19)}
       {labeled(f, left + size, h - 14, '输入 dBFS', 'Input dBFS', 'end')}
     </>
   );

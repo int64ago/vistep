@@ -166,7 +166,9 @@ export default function LunarPortrait({
       schedule();
     });
     resize.observe(element);
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries.at(-1);
+      if (!entry) return;
       visible = entry.isIntersecting;
       if (visible) schedule();
     });

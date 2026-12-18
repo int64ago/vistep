@@ -40,6 +40,10 @@ describe('water flow', () => {
     const halfway = drainingTank(start.emptyAt / 2);
     expect(halfway.head).toBeCloseTo(0.25);
     expect(halfway.velocity).toBeCloseTo(start.velocity / 2);
+    expect(start.rangeAtDrop(0.25)).toBeCloseTo(1);
+    expect(halfway.rangeAtDrop(0.25)).toBeCloseTo(0.5);
+    expect(drainingTank(4).rangeAtDrop(0.25)).toBeLessThan(start.rangeAtDrop(0.25));
+    expect(drainingTank(start.emptyAt + 1).rangeAtDrop(0.25)).toBe(0);
     expect(drainingTank(2 * start.emptyAt).head).toBe(0);
   });
 

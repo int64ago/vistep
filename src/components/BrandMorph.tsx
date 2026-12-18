@@ -42,8 +42,8 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
     const escape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') finish();
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) finish();
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.at(-1)?.isIntersecting === false) finish();
     });
     const preference = () => {
       if (media.matches) finish();

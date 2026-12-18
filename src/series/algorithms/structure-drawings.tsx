@@ -87,7 +87,7 @@ export const mst: Drawing = (f) => {
               active && !s.accepted ? '5 4' : undefined,
             )}
             {circle(mx, my, 11, paper)}
-            {type(mx, my + 1, e[2], { size: 17, color: active ? ochre : ink })}
+            {type(mx, my + 1, e[2], { size: 19, color: active ? ochre : ink })}
           </g>
         );
       })}
@@ -149,7 +149,7 @@ export const breadth: Drawing = (f) => {
               dist >= 0 ? green : pale,
             )}
             {type(x, y, station(i), { size: 20 })}
-            {dist >= 0 && type(x, y + 32, String(dist), { size: 16, color: green })}
+            {dist >= 0 && type(x, y + 32, String(dist), { size: 19, color: green })}
           </g>
         );
       })}
@@ -221,7 +221,7 @@ export const cycle: Drawing = (f) => {
           {circle(x(i), y, 15, paper, pale)}
           {s.slow === i && circle(x(i), y, 20, 'none', green, 4)}
           {s.fast === i && circle(x(i), y, 8, gold, ochre, 2)}
-          {type(x(i), y + 37, i, { size: 18, color: muted })}
+          {type(x(i), y + 37, i, { size: 19, color: muted })}
         </g>
       ))}
       {circle(w / 2 - 102, 40, 9, 'none', green, 3)}
@@ -274,7 +274,7 @@ export const primes: Drawing = (f) => {
               ch - 4,
               n === fr.mark && f.chapter < 2 ? gold : marked ? light : paper,
             )}
-            {type(x, y, n, { color: marked ? muted : ink, size: f.narrow ? 18 : 21 })}
+            {type(x, y, n, { color: marked ? muted : ink, size: f.narrow ? 19 : 21 })}
             {marked && line(x - 11, y + 8, x + 11, y - 8, muted, 2)}
           </g>
         );
@@ -371,7 +371,7 @@ export const intervals: Drawing = (f) => {
       {[0, 2, 4, 6, 8, 10].map((t) => (
         <g key={t}>
           {line(x(t), top - 4, x(t), top + dy * 6 - 3, pale, 1, '3 5')}
-          {type(x(t), top - 21, t, { size: 17, color: muted })}
+          {type(x(t), top - 21, t, { size: 19, color: muted })}
         </g>
       ))}
       {data.map((a, i) => {
@@ -380,7 +380,7 @@ export const intervals: Drawing = (f) => {
           passed = s.considered.includes(a);
         return (
           <g key={a.id}>
-            {type(margin + 6, yy + 12, a.id, { size: 18 })}
+            {type(margin + 6, yy + 12, a.id, { size: 19 })}
             {pill(
               x(a.start),
               yy,
@@ -413,9 +413,9 @@ export const towers: Drawing = (f) => {
     middle = 2 ** (n - 1),
     i =
       f.chapter === 0
-        ? Math.floor((middle - 1) * f.progress)
+        ? index(middle, f.progress)
         : f.chapter === 1
-          ? middle + Math.floor((all.length - 1 - middle) * f.progress)
+          ? middle + index(all.length - middle, f.progress)
           : all.length - 1;
   const s = all[i],
     col = (w - 2 * margin) / 3,
@@ -448,7 +448,10 @@ export const towers: Drawing = (f) => {
           {type(x(p), base + 23, station(p), { color: muted })}
         </g>
       ))}
-      {equation(f, i + ' / ' + (all.length - 1) + (f.en ? ' moves' : ' 步'))}
+      {equation(
+        f,
+        i + ' / ' + (all.length - 1) + (f.en ? (all.length === 2 ? ' move' : ' moves') : ' 步'),
+      )}
     </>
   );
 };

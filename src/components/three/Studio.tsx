@@ -172,7 +172,9 @@ export default function Studio({
       previous = 0,
       elapsed = 0,
       animation = 0;
-    const intersection = new IntersectionObserver(([entry]) => {
+    const intersection = new IntersectionObserver((entries) => {
+      const entry = entries.at(-1);
+      if (!entry) return;
       visible = entry.isIntersecting;
       previous = 0;
       updateVisibility();

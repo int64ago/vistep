@@ -11,12 +11,36 @@ import {
   trieQuery,
 } from './sequences';
 import { bfs, euclid, floydTrace, hanoi, kruskal, schedule, sieve, type Edge } from './structures';
-import studies from './studies.json';
+import instruments from './instruments.json';
 import { drawings } from './drawings';
+import { index } from './graphics';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 describe('algorithm instruments', () => {
+  it('shows discrete results before the chapter changes, including each half of Hanoi', () => {
+    for (const n of [1, 7, 8, 16, 32]) {
+      expect(index(n, 0)).toBe(0);
+      expect(index(n, 1 - 0.5 / n)).toBe(n - 1);
+      expect(index(n, 1)).toBe(n - 1);
+    }
+    for (const [chapter, moves] of [7, 15].entries()) {
+      const svg = renderToStaticMarkup(
+        createElement(
+          'svg',
+          null,
+          drawings['hanoi-recursion']({
+            narrow: true,
+            en: false,
+            chapter,
+            progress: 0.96,
+            value: 4,
+          }),
+        ),
+      );
+      expect(svg).toContain(moves + ' / 15 步');
+    }
+  });
   it('adjacent insertion swaps remove exactly the inversions, retaining stable ties', () => {
     for (const a of [[], [1], [3, 2, 3, 1, 2], [6, 5, 4, 3, 2, 1]]) {
       const s = insertionTrace(a).at(-1)!;
@@ -246,22 +270,22 @@ describe('algorithm instruments', () => {
     }
   });
   it('draws every chapter boundary and midpoint, both sizes, languages and input extremes', () => {
-    expect(Object.keys(drawings).sort()).toEqual(studies.map((s) => s.slug).sort());
-    for (const s of studies)
+    expect(Object.keys(drawings).sort()).toEqual(Object.keys(instruments).sort());
+    for (const [slug, s] of Object.entries(instruments))
       for (const narrow of [true, false])
         for (const en of [true, false])
-          for (const chapter of [0, 1, 2])
+          for (const chapter of s.stops.keys())
             for (const progress of [0, 0.5, 1])
               for (const value of [s.min, s.max]) {
                 const svg = renderToStaticMarkup(
                   createElement(
                     'svg',
                     null,
-                    drawings[s.slug]({ narrow, en, chapter, progress, value }),
+                    drawings[slug]({ narrow, en, chapter, progress, value }),
                   ),
                 );
-                expect(svg, s.slug).not.toMatch(/NaN|Infinity|undefined/);
-                expect(svg, s.slug).toContain('<text');
+                expect(svg, slug).not.toMatch(/NaN|Infinity|undefined/);
+                expect(svg, slug).toContain('<text');
               }
   });
 });

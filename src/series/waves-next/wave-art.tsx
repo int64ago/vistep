@@ -85,7 +85,7 @@ const packet: Drawing = (f) => {
 
 const chain: Drawing = (f) => {
   const { w, h } = size(f);
-  const span = f.narrow ? 193 : 278,
+  const span = f.narrow ? 155 : 278,
     x = 34,
     y1 = f.narrow ? 53 : 98,
     y2 = f.narrow ? 109 : 194;
@@ -97,7 +97,7 @@ const chain: Drawing = (f) => {
   const xAt = (q: number) => graphX + q * graphW,
     yAt = (omega: number) => graphY + graphH * (1 - omega / 1.85);
   const q = samples(91, (p) => p);
-  const count = f.narrow ? 7 : 8,
+  const count = f.narrow ? 6 : 8,
     gap = span / (count - 1);
   const springs = (y: number, mode: number) => {
     const phase = f.progress * tau * 2 * (mode === 0 ? s.low : s.high);
@@ -107,7 +107,7 @@ const chain: Drawing = (f) => {
     );
     return (
       <g>
-        {line(x, y, w - 35, y, rule, 1.2, '2 6')}
+        {line(x, y, x + span, y, rule, 1.2, '2 6')}
         {pos.slice(0, -1).map((p, i) => {
           const xs = samples(8, (t) => p + t * (pos[i + 1] - p));
           return (

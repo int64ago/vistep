@@ -138,7 +138,7 @@ const fin: Drawing = (f) => {
   const eta = finTemperature(length, 0).fractionOfInfinite;
   return (
     <>
-      <rect x={left} y={shapeY - 65} height={130} width={27} rx="6" fill={hot} />
+      <rect x={left} y={shapeY - 65} height={130} width={shapeX - left} rx="6" fill={hot} />
       {samples(41)
         .slice(0, -1)
         .map((t, i) => {
@@ -160,7 +160,7 @@ const fin: Drawing = (f) => {
         stroke={ink}
         strokeWidth="2"
       />
-      {samples(8)
+      {samples(Math.max(3, Math.min(8, Math.floor(finLength / 13) + 1)))
         .slice(1, -1)
         .map((t) => {
           const dy = (temp(length * t) - 20) * 0.78;
@@ -345,7 +345,7 @@ const wall: Drawing = (f) => {
   const { left, right, middle, height } = dimensions(f);
   const thickness = f.value / 1000;
   const m = twoLayerWall(f.value);
-  const start = left + 10,
+  const start = left,
     joint = middle,
     end = joint + ((right - joint) * thickness) / 0.12;
   const top = 61,
@@ -390,7 +390,7 @@ const wall: Drawing = (f) => {
           <Label x={start} y={36}>
             50 °C
           </Label>
-          <Label x={right} y={36} anchor="end">
+          <Label x={end} y={36} anchor="end">
             10 °C
           </Label>
           <Label x={middle} y={height - 18} anchor="middle" color={hot}>
@@ -484,12 +484,12 @@ const slab: Drawing = (f) => {
         fill="none"
       />
       {f.chapter > 0 &&
-        [-0.8, -0.6, -0.35, 0, 0.35, 0.6, 0.8].map((x) => (
+        [-0.8, -0.53, -0.26, 0.26, 0.53, 0.8].map((x) => (
           <Arrow
             key={x}
             x={xx(x)}
             y={shapeY + 82}
-            dx={heatedSlab(f.value, x).flux * (f.narrow ? 0.012 : 0.019)}
+            dx={(heatedSlab(f.value, x).flux / heatedSlab(220, 1).flux) * (right - left) * 0.11}
             color={hot}
           />
         ))}

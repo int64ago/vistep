@@ -2,6 +2,7 @@
   width: 100%;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   color: #273f43;
   background: #f7f6ef;
@@ -9,48 +10,124 @@
 .principle-drawing {
   display: block;
   width: 100%;
-  height: clamp(230px, 43svh, 420px);
+  height: clamp(300px, 43svh, 420px);
   font-family: inherit;
 }
 .principle-settings {
-  width: min(90%, 44rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1.25rem;
-  margin: 0 auto 1rem;
+  width: min(calc(100% - 48px), 48rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 0.5rem 2.5rem;
+  margin: 0.75rem auto 1.5rem;
   font-size: 1rem;
+  line-height: 1.45;
 }
-.principle-settings label {
-  display: flex;
+.principle-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 0.65rem;
+  gap: 0.3rem 0.6rem;
 }
-.principle-settings output {
+.principle-input output {
+  color: #236b64;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
-.principle-settings input {
-  flex: 1 1 7rem;
+.principle-input input {
+  grid-column: 1/-1;
+  width: 100%;
   min-width: 0;
+  margin: 0;
   height: 44px;
   accent-color: #376e6b;
+  cursor: pointer;
 }
-.principle-settings select {
+.principle-examples {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.principle-examples select {
   min-height: 44px;
-  max-width: 100%;
+  width: 100%;
+  min-width: 0;
   font: inherit;
   background: #fffdf7;
   color: inherit;
   border: 1px solid #c8cec4;
-  border-radius: 0.6rem;
-  padding: 0 0.6rem;
+  border-radius: 0.85rem;
+  padding: 0 0.65rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 180ms;
 }
-@media (max-width: 600px) {
+.principle-examples select:hover {
+  background: #fff;
+  border-color: #809e94;
+}
+.principle-settings :focus-visible {
+  outline: 2px solid #376e6b;
+  outline-offset: 3px;
+}
+/* The timeline stays at the paused film time. Its chapter indicator does not
+   describe the independent input or comparison frame. */
+.showcase[data-mode='explore']:has(.principle-study) .film-caption {
+  display: none;
+}
+.showcase[data-mode='explore']:has(.principle-study) .film-transport {
+  padding-top: 0.75rem;
+}
+@media (max-width: 760px) {
   .principle-drawing {
     height: auto;
     max-height: 40svh;
   }
   .principle-settings {
-    gap: 0 0.75rem;
+    width: calc(100% - 32px);
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 0.25rem 1rem;
+  }
+}
+@media (max-width: 430px) {
+  .lesson-wrap:has(.principle-study) .experiment {
+    margin-inline: calc((100% - 100vw) / 2 + 6px);
+    border-radius: 1.1rem;
+  }
+}
+@media (max-width: 600px) {
+  .lesson-wrap:has(.principle-study) .breadcrumbs {
+    padding-top: 12px;
+    margin-bottom: 8px;
+  }
+  .lesson-wrap:has(.principle-study) .lesson-kicker {
+    display: none;
+  }
+  .lesson-wrap:has(.principle-study) .lesson-heading {
+    padding-bottom: 6px;
+  }
+  .lesson-wrap:has(.principle-study) .lesson-heading h1 {
+    font-size: clamp(22px, 6vw, 26px);
+    line-height: 1.3;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .lesson-wrap:has(.principle-study) .title-phrase {
+    display: inline;
+  }
+  .lesson-wrap:has(.principle-study) .lesson-viewing .lesson-time {
+    padding: 0;
+    font-size: 14px;
+    color: #5e7059;
+  }
+  .showcase:has(.principle-study) .film-caption {
+    min-height: 0;
+    gap: 9px;
+    padding: 14px 14px 4px;
+  }
+  .showcase:has(.principle-study) .film-caption p {
+    line-height: 1.5;
   }
 }

@@ -50,7 +50,12 @@ export function triangleCenters(a: Point, b: Point, c: Point) {
     (aa * (c[0] - b[0]) + bb * (a[0] - c[0]) + cc * (b[0] - a[0])) / d,
   ];
   const g: Point = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3];
-  const h: Point = [3 * g[0] - 2 * o[0], 3 * g[1] - 2 * o[1]];
+  // Intersect the altitude through C with the altitude through A. Keeping
+  // this construction independent of O and G lets the diagram measure OG:GH.
+  const ab: Point = [b[0] - a[0], b[1] - a[1]],
+    bc: Point = [c[0] - b[0], c[1] - b[1]];
+  const t = ((a[0] - c[0]) * bc[0] + (a[1] - c[1]) * bc[1]) / (d / 2);
+  const h: Point = [c[0] - t * ab[1], c[1] + t * ab[0]];
   return { o, g, h };
 }
 export function cycloid(r: number, theta: number): Point {

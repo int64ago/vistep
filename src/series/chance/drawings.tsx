@@ -105,13 +105,14 @@ const birthday: Drawing = (f) => {
       {seats.map(([px, py], i) => (
         <g key={i}>{dot(px, py, i === a.count - 1 ? 6 : 3.7, i === a.count - 1 ? gold : ink)}</g>
       ))}
+      {dot(cx, cy, 26, '#e8ede2')}
       {txt(cx, cy + 9, a.count, { size: 31, weight: 700 })}
       {rect(barX, by, bw, 12, soft, 6)}
       {rect(barX, by, bw * a.match, 12, teal, 6)}
       {line(cx, by - 4, cx, by + 15, gold, 2)}
-      {txt(barX, by - 9, l(f, '至少一对', 'Any match'), { anchor: 'start', size: 18 })}
+      {txt(barX, by - 9, l(f, '至少一对', 'Any match'), { anchor: 'start', size: 19 })}
       {txt(barX + bw, by - 9, pc(a.match), { anchor: 'end', size: 19, weight: 700 })}
-      {footer(f, l(f, a.pairs + ' 对', a.pairs + ' pairs'))}
+      {footer(f, l(f, a.pairs + ' 对', a.pairs === 1 ? '1 pair' : a.pairs + ' pairs'))}
     </>
   );
 };
@@ -170,14 +171,23 @@ const coupons: Drawing = (f) => {
             sx + i * (slot + gap) + slot / 2,
             base - (maxH * a.stages[i]) / 6 - 7,
             fmt(a.stages[i]),
-            { size: f.narrow ? 17 : 20 },
+            { size: f.narrow ? 19 : 20 },
           )}
         </g>
       ))}
       {txt(left, by - 22, l(f, '集卡册', 'Album'), { anchor: 'start', size: 19 })}
       {txt(w - left, by - 22, a.collected + ' / 6', { anchor: 'end', size: 19 })}
       {line(sx, base, sx + ww, base)}
-      {footer(f, l(f, '下一包中新款 ' + pc(a.fresh), 'Next pack is new · ' + pc(a.fresh)))}
+      {footer(
+        f,
+        a.collected === a.types
+          ? l(
+              f,
+              '集齐平均需要 ' + fmt(a.total) + ' 包',
+              'Mean to complete · ' + fmt(a.total) + ' packs',
+            )
+          : l(f, '下一包中新款 ' + pc(a.fresh), 'Next pack is new · ' + pc(a.fresh)),
+      )}
     </>
   );
 };
@@ -195,7 +205,7 @@ const doors: Drawing = (f) => {
       {m.sequence(n).map((i) => (
         <g key={i}>
           {txt(x0 + cw * (i + 0.5), 30, (i === 0 ? '• ' : '') + (i + 1), {
-            size: 17,
+            size: 19,
             fill: i === 0 ? teal : ink,
           })}
         </g>
@@ -295,9 +305,9 @@ const hats: Drawing = (f) => {
         <g key={i}>
           {rect(p(i) - 13, top - 14, 26, 17, ink, 5)}
           {rect(p(i) - 18, top + 1, 36, 5, ink, 2)}
-          {txt(p(i), top - 21, i + 1, { size: 18 })}
+          {txt(p(i), top - 21, i + 1, { size: 19 })}
           {dot(p(i), bottom, 14, paper, teal)}
-          {txt(p(i), bottom + 6, i + 1, { size: 17, weight: 700 })}
+          {txt(p(i), bottom + 6, i + 1, { size: 19, weight: 700 })}
         </g>
       ))}
       {footer(
@@ -318,8 +328,8 @@ const dice: Drawing = (f) => {
     <>
       {m.sequence(6).map((i) => (
         <g key={i}>
-          {txt(x0 + (i + 0.5) * size, y0 - 7, i + 1, { size: 18 })}
-          {txt(x0 - 11, y0 + (i + 0.68) * size, i + 1, { size: 18 })}
+          {txt(x0 + (i + 0.5) * size, y0 - 7, i + 1, { size: 19 })}
+          {txt(x0 - 11, y0 + (i + 0.68) * size, i + 1, { size: 19 })}
         </g>
       ))}
       {a.cells.map((q, i) => (
@@ -370,7 +380,7 @@ const urn: Drawing = (f) => {
         </g>
       ))}
       {txt(w / 2, 106, l(f, '抽四颗，记录标记球数', 'Draw four · count marked balls'), {
-        size: f.narrow ? 18 : 21,
+        size: f.narrow ? 19 : 21,
       })}
       {a.pmf.map((v, i) => {
         const cx = left + ((i + 0.5) * bw) / 5;
@@ -380,9 +390,9 @@ const urn: Drawing = (f) => {
             {v === 0
               ? line(cx - 4, base, cx + 4, base, gray, 2)
               : dot(cx, base - v * maxH, 3, gold)}
-            {txt(cx, base + 21, i, { size: 18 })}
+            {txt(cx, base + 21, i, { size: 19 })}
             {v > 0.001 &&
-              txt(cx, base - v * maxH - 8, Math.round(v * 100) + '%', { size: f.narrow ? 17 : 20 })}
+              txt(cx, base - v * maxH - 8, Math.round(v * 100) + '%', { size: f.narrow ? 19 : 20 })}
           </g>
         );
       })}
@@ -415,7 +425,7 @@ const inspection: Drawing = (f) => {
           />
           {line(x(s), y(g), x(s + g), bottom, c, 3.2)}
           {line(x(s), bottom, x(s), y(g), c, 2)}
-          {txt((x(s) + x(s + g)) / 2, bottom + 24, g + ' min', { size: 17 })}
+          {txt((x(s) + x(s + g)) / 2, bottom + 24, g + ' min', { size: 19 })}
         </g>
       ))}
       {line(left, bottom, right, bottom, ink)}
@@ -460,9 +470,9 @@ const absorbed: Drawing = (f) => {
               4,
             )}
             {rect(cx - cw * 0.45, base + 4, cw * 0.9, 27, i === a.position ? mint : soft, 4)}
-            {txt(cx, base + 24, i, { size: 18 })}
+            {txt(cx, base + 24, i, { size: 19 })}
             {(i === 0 || i === 8) &&
-              txt(cx, base - maxH * v - 8, Math.round(v * 100) + '%', { size: 18, fill: ink })}
+              txt(cx, base - maxH * v - 8, Math.round(v * 100) + '%', { size: 19, fill: ink })}
           </g>
         );
       })}
@@ -502,7 +512,7 @@ const leading: Drawing = (f) => {
         );
       })}
       <path d={'M ' + loc + ' ' + (top - 2) + ' l -5 -9 h 10 Z'} fill={ink} />
-      {txt(w / 2, top - 18, l(f, '当前首位  ', 'Current digit  ') + a.digit, { size: 18 })}
+      {txt(w / 2, top - 18, l(f, '当前首位  ', 'Current digit  ') + a.digit, { size: 19 })}
       {a.bins.map((v, i) => {
         const col = bw / 9,
           x = left + (i + 0.5) * col,
@@ -512,7 +522,7 @@ const leading: Drawing = (f) => {
           <g key={i}>
             {rect(x - col * 0.32, base - hh, col * 0.64, hh, i === a.digit - 1 ? gold : teal, 3)}
             {line(x - col * 0.39, base - eh, x + col * 0.39, base - eh, ink, 2)}
-            {txt(x, base + 21, i + 1, { size: 18 })}
+            {txt(x, base + 21, i + 1, { size: 19 })}
           </g>
         );
       })}
@@ -527,7 +537,7 @@ const simpson: Drawing = (f) => {
     x0 = f.narrow ? 39 : 66,
     bw = w - x0 - (f.narrow ? 34 : 64),
     height = f.narrow ? 53 : 68,
-    ys = f.narrow ? [76, 178] : [87, 207];
+    ys = f.narrow ? [76, 198] : [87, 222];
   return (
     <>
       {txt(w / 2, 33, l(f, '容易件  /  难件', 'Easy work  /  hard work'), { size: 20 })}
@@ -547,13 +557,12 @@ const simpson: Drawing = (f) => {
                 <g key={j}>
                   {rect(xpos, ys[i], wid, height, j ? pale : mint)}
                   {rect(xpos, ys[i] + height * (1 - rate), wid, height * rate, j ? gold : teal)}
-                  {wid > 37 &&
-                    txt(xpos + wid / 2, ys[i] - 6, Math.round(rate * 100) + '%', { size: 17 })}
+                  {txt(xpos + wid / 2, ys[i] - 6, Math.round(rate * 100) + '%', { size: 19 })}
                 </g>
               );
             })}
             {txt(w / 2, ys[i] + height + 22, l(f, '合并 ', 'Pooled ') + pc(a.pooled[i]), {
-              size: 18,
+              size: 19,
               weight: 650,
             })}
           </g>
@@ -577,7 +586,7 @@ const centers: Drawing = (f) => {
       {m.sequence(7).map((i) => (
         <g key={i}>
           {line(x(i * 4), axisY, x(i * 4), axisY + 6)}
-          {txt(x(i * 4), axisY + 25, i * 4, { size: 17 })}
+          {txt(x(i * 4), axisY + 25, i * 4, { size: 19 })}
         </g>
       ))}
       {a.values.map((v, i) => {
@@ -696,17 +705,17 @@ const lorenz: Drawing = (f) => {
       {a.cumulative.map((v, i) => (
         <g key={i}>{dot(x(i / 5), y(v), i === 4 ? 5 : 3, i === 4 ? gold : teal)}</g>
       ))}
-      {txt(x(0), base + 23, '0', { size: 18 })}
-      {txt(x(1), base + 23, '100%', { size: 18 })}
-      {txt(x(0), y(1) - 9, '100%', { size: 17 })}
-      {txt(barLeft + ww / 2, y(1) - 9, l(f, '持有量', 'Holdings'), { size: 18 })}
+      {txt(x(0), base + 23, '0', { size: 19 })}
+      {txt(x(1), base + 23, '100%', { size: 19 })}
+      {txt(x(0), y(1) - 9, '100%', { size: 19 })}
+      {txt(barLeft + ww / 2, y(1) - 9, l(f, '持有量', 'Holdings'), { size: 19 })}
       {a.amounts.map((v, i) => {
         const yy = y(1) + (i * side) / 5 + 6;
         return (
           <g key={i}>
             {rect(barLeft, yy, ww, side / 6, soft, 4)}
             {rect(barLeft, yy, (ww * v) / 50, side / 6, i === 4 ? gold : teal, 4)}
-            {txt(barLeft + ww - 4, yy + side / 9 + 2, fmt(v), { anchor: 'end', size: 16 })}
+            {txt(barLeft + ww - 4, yy + side / 9 + 2, fmt(v), { anchor: 'end', size: 19 })}
           </g>
         );
       })}
@@ -737,8 +746,8 @@ const empirical: Drawing = (f) => {
         stacks.set(v, level + 1);
         return <g key={i}>{dot(x(v), base + 12 + level * 12, 4.5, v <= a.at ? teal : gray)}</g>;
       })}
-      {txt(x(0), y(1) - 9, '1', { size: 17 })}
-      {txt(x(0), base - 8, '0', { size: 17 })}
+      {txt(x(0), y(1) - 9, '1', { size: 19 })}
+      {txt(x(0), base - 8, '0', { size: 19 })}
       {footer(f, '≤ ' + fmt(a.at) + '     ·     ' + a.pass + ' / 10')}
     </>
   );
@@ -791,12 +800,12 @@ const bootstrap: Drawing = (f) => {
       {a.sample.map((v, i) => (
         <g key={i}>
           {dot(x(i), row1, 14, paper, palette[i])}
-          {txt(x(i), row1 + 6, v, { size: 17 })}
+          {txt(x(i), row1 + 6, v, { size: 19 })}
           {rect(x(i) - 15, row2 - 14, 30, 28, pale, 6)}
-          {txt(x(i), row2 + 6, a.sample[a.last.indices[i]], { size: 17 })}
+          {txt(x(i), row2 + 6, a.sample[a.last.indices[i]], { size: 19 })}
         </g>
       ))}
-      {txt(w / 2, row2 + 39, l(f, '本轮均值  ', 'Latest mean  ') + fmt(a.last.avg), { size: 18 })}
+      {txt(w / 2, row2 + 39, l(f, '本轮均值  ', 'Latest mean  ') + fmt(a.last.avg), { size: 19 })}
       {a.bins.map((v, i) => (
         <g key={i}>
           {rect(
@@ -810,8 +819,8 @@ const bootstrap: Drawing = (f) => {
         </g>
       ))}
       {line(chartX, base, chartX + chartW, base)}
-      {txt(chartX, base + 18, '2', { anchor: 'start', size: 17 })}
-      {txt(chartX + chartW, base + 18, '10', { anchor: 'end', size: 17 })}
+      {txt(chartX, base + 18, '2', { anchor: 'start', size: 19 })}
+      {txt(chartX + chartW, base + 18, '10', { anchor: 'end', size: 19 })}
       {footer(f, l(f, '样本组数  ', 'Resamples  ') + a.count)}
     </>
   );
