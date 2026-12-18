@@ -198,10 +198,27 @@ const torque: Drawing = (f) => {
       {joint(p(O), amber)}
       {joint(p(a.elbow), teal)}
       {arrow(p(a.tip), p(m.plus(a.tip, m.times(a.force, 0.62))), rust, 4, 10)}
-      {keys(f, [
-        [lang(f, '肩 ', 'Shoulder ') + show(a.moments[0]) + ' N·m', amber],
-        [lang(f, '肘 ', 'Elbow ') + show(a.moments[1]) + ' N·m', teal],
-      ])}
+      {f.narrow && f.en ? (
+        <>
+          {keys(
+            f,
+            [
+              ['Shoulder', amber],
+              ['Elbow', teal],
+            ],
+            h - 39,
+          )}
+          {keys(f, [
+            [show(a.moments[0]) + ' N·m', amber],
+            [show(a.moments[1]) + ' N·m', teal],
+          ])}
+        </>
+      ) : (
+        keys(f, [
+          [lang(f, '肩 ', 'Shoulder ') + show(a.moments[0]) + ' N·m', amber],
+          [lang(f, '肘 ', 'Elbow ') + show(a.moments[1]) + ' N·m', teal],
+        ])
+      )}
     </>
   );
 };
@@ -456,9 +473,11 @@ const odometry: Drawing = (f) => {
       {line(p([end, 0]), p(actual.center), rust, 1.6, '3 4')}
       {bot(p(actual.center), actual.heading, k, 0.56)}
       {keys(f, [
-        [lang(f, '编码器估计', 'Encoder estimate'), amber],
+        [lang(f, '编码器估计', f.narrow ? 'Encoder path' : 'Encoder estimate'), amber],
         [
-          lang(f, '真实航向 ', 'Ground yaw ') + ((actual.heading * 180) / Math.PI).toFixed(1) + '°',
+          lang(f, '真实航向 ', f.narrow ? 'Yaw ' : 'Ground yaw ') +
+            ((actual.heading * 180) / Math.PI).toFixed(1) +
+            '°',
           teal,
         ],
       ])}

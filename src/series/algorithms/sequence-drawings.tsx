@@ -295,7 +295,7 @@ export const segment: Drawing = (f) => {
               selected.map((n) => n.min).join(', ') +
               ') = ' +
               Math.min(...selected.map((n) => n.min))
-          : label(f, '每块保存最小值', 'Each block stores its minimum'),
+          : label(f, '每块保存最小值', 'Minimum per block'),
       )}
     </>
   );
