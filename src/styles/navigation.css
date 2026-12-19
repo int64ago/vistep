@@ -1,81 +1,193 @@
-.site-header .primary-navigation {
+.site-header,
+.site-footer {
   display: flex;
   align-items: center;
-  gap: 26px;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  width: 100%;
 }
-.site-header .primary-navigation a {
+.site-header {
+  justify-content: space-between;
   position: relative;
+  min-height: 76px;
+}
+.site-header::after,
+.site-footer::before {
+  position: absolute;
+  content: '';
+  inset: auto var(--gutter) 0;
+  height: 1px;
+  background: var(--line);
+}
+.site-header a,
+.site-footer a {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  justify-content: center;
+}
+.wordmark {
+  gap: 10px;
+  font:
+    680 27px/1 'Manrope Variable',
+    sans-serif;
+  letter-spacing: -0.058em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand-symbol {
+  width: 26px;
+  color: var(--accent);
+}
+.site-header nav,
+.primary-navigation {
+  display: flex;
+  align-items: center;
+}
+.site-header nav {
+  gap: 16px;
+}
+.site-header .primary-navigation {
+  gap: 34px;
+  margin-inline-end: 18px;
+}
+.site-header .primary-navigation a,
+.site-header .name-link {
+  position: relative;
+  color: var(--muted);
+  font-weight: 500;
   font-size: 16px;
   white-space: nowrap;
-  color: #737a71;
-  transition: color 180ms ease;
 }
-.site-header .primary-navigation a:hover,
 .site-header .primary-navigation a[aria-current] {
-  color: #405d4b;
+  color: var(--accent);
+  font-weight: 640;
 }
 .site-header .primary-navigation a[aria-current]::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: #78917c;
   content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 2px;
+  border-radius: 3px;
+  background: currentColor;
 }
-@media (max-width: 1000px) {
-  .site-header nav {
-    gap: 20px;
-  }
+.site-header nav a:hover,
+.site-footer a:hover {
+  color: var(--accent);
+}
+.site-header .name-link {
+  margin-right: 10px;
+}
+.site-header nav .language-switch,
+.site-header nav .github-link {
+  min-width: 44px;
+  color: var(--ink);
+  font:
+    600 14px/1 'Manrope Variable',
+    'Noto Sans SC Variable',
+    sans-serif;
+  background: transparent;
+  border-radius: 50%;
+  padding: 0;
+  transition: background 0.25s;
+}
+.site-header nav .language-switch {
+  border: 1px solid var(--line);
+}
+.site-header nav .language-switch:hover,
+.site-header nav .github-link:hover {
+  background: var(--accent-soft);
+}
+.site-header .github-link svg {
+  width: 20px;
+  height: 20px;
+}
+.site-footer {
+  position: relative;
+  color: var(--muted);
+  gap: 26px;
+  flex-wrap: wrap;
+  padding-block: 34px 44px;
+  font-size: 16px;
+}
+.site-footer::before {
+  inset: 0 var(--gutter) auto;
+}
+.site-footer a {
+  gap: 6px;
+}
+.site-footer .wordmark {
+  font-size: 23px;
+}
+.site-footer p {
+  margin: 0 auto 0 0;
+  font-size: 15px;
+}
+@media (max-width: 900px) {
   .site-header .name-link {
     display: none;
   }
+  .site-header .primary-navigation {
+    margin-right: 0;
+  }
 }
 @media (max-width: 760px) {
-  .site-header.site-header,
-  body:has(.lesson-wrap) .site-header.site-header {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 0 10px;
-    height: auto;
-    min-height: 116px;
-    padding: 10px 20px 0;
+  .site-header,
+  body:has(.lesson-wrap) .site-header {
+    height: 66px;
+    min-height: 66px;
   }
-  .site-header nav {
-    display: contents;
-  }
-  .site-header .wordmark {
-    align-self: center;
-  }
-  .site-header .language-switch {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .site-header .github-link {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .site-header .primary-navigation {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    justify-content: center;
-    gap: 0;
-    align-self: end;
-  }
-  .site-header .primary-navigation a {
-    justify-content: center;
-    width: 50%;
-    min-height: 46px;
-  }
-  .site-header .primary-navigation a[aria-current]::after {
-    right: 30%;
-    left: 30%;
-  }
-  .site-header .primary-navigation .nav-count {
+  .site-header nav .github-link,
+  .site-header .nav-long {
     display: none;
   }
+  .site-header .wordmark {
+    font-size: clamp(21px, 5.8vw, 25px);
+    gap: 6px;
+  }
+  .brand-symbol {
+    width: 21px;
+  }
+  .site-header nav {
+    gap: clamp(6px, 3.4vw, 20px);
+  }
+  .site-header .primary-navigation {
+    gap: clamp(6px, 2.4vw, 20px);
+  }
+  .site-header .primary-navigation a {
+    min-width: 44px;
+  }
+  .site-footer {
+    padding-block: 22px 34px;
+    gap: 8px 18px;
+    justify-content: space-between;
+  }
+  .site-footer p {
+    order: 4;
+    width: 100%;
+  }
+}
+@media (max-width: 359px) {
+  .site-header {
+    padding-inline: 12px;
+  }
+  .site-header .wordmark {
+    font-size: 20px;
+  }
+  .site-header nav,
+  .site-header .primary-navigation {
+    gap: 6px;
+  }
+  .site-header .brand-symbol {
+    width: 18px;
+  }
+}
+.error-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }

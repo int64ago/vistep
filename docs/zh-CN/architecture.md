@@ -15,39 +15,54 @@ src/data/films.ts ──→ Showcase 时间线 ───────────
 音轨清单 + 静态 MP3 ──→ useNarration 音频时钟 ────────↑
 ```
 
-没有访客端服务器计算、账号或在线 AI 推理。首页只加载品牌与首页器物；实验引擎按需进入专题。`drafts/` 是 `pnpm scene:new` 创建的可选工作目录，不是制作场景的前置要求，也不会自动生成公开页面；仍需完成登记与内容集成。
+没有访客端服务器计算、账号或在线 AI 推理。正文、分段讲解和目录无需 JavaScript 即可阅读。实验引擎按专题加载。`drafts/` 是 `pnpm scene:new` 创建的可选工作目录，不会自动生成公开页面。场景仍需完成登记与内容集成。
 
 ## 关键文件
 
 | 区域                                                                      | 职责                                                              |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `src/components/pages/`、`src/layouts/Base.astro`                         | 中英文共用页面结构、规范网址、导航与基础样式                      |
+| `src/layouts/Base.astro`、`src/components/SiteHeader.astro`               | 共用页面结构、元数据、导航与语言切换                              |
 | `src/data/topics.ts`                                                      | 专题目录；元数据与来源的统一入口                                  |
 | `src/data/discovery-metadata.ts`                                          | 唯一的双语兴趣分类、编辑建议起看年龄及双语关键词                  |
-| `src/components/DiscoveryCatalog.astro`、`src/lib/discovery.ts`           | 静态完整目录、渐进增强搜索筛选、URL 条件与返回位置恢复            |
-| `src/data/experiments.ts`                                                 | 只登记动态加载器，不执行场景引擎                                  |
-| `src/i18n/english.ts`、`src/components/english/`                          | 登记英文词典；只有英文页面的岛屿与服务端引入，中文页面不下载      |
-| `src/components/covers/`、`TopicCover.astro`、`ObjectCover.astro`         | 目录、首页后备视图和分享图复用的场景封面；各入口选择适合的构图    |
-| `src/components/CoverArt.astro`、`src/lib/svg-cover.ts`                   | 封面几何输出前按亚像素精度取整；栅格封面由 `src/lib/png.ts` 编码  |
-| `src/data/raster-covers.ts`、`src/pages/covers/[slug].png.ts`             | 选定的精细实体封面由同一 SVG 几何生成 800×460 PNG，供目录按需加载 |
+| `src/components/DiscoveryCatalog.astro`、`discovery-controller.ts`        | 静态专题索引、分批展示图卡、筛选网址与历史状态恢复                |
+| `src/lib/discovery.ts`、`src/pages/catalog.json.ts`                       | 本地检索与按需加载的双语扩展索引                                  |
+| `src/components/HomeObject.tsx`、`src/lib/print-preview.ts`               | 首页打印机立体视图与剖面共用的六步演示                            |
+| `src/components/pages/LessonPage.astro`、`src/components/lesson/`         | 专题标题、实验、分段讲解、正文、来源和相关专题                    |
+| `src/data/curricula.ts`、`src/components/teaching/`                       | 教材顺序、册次与章节导航、课时上下文和播放范围                    |
+| `src/data/experiments.ts`、`src/components/Experiment.tsx`                | 显式动态导入，只为当前场景创建懒加载组件                          |
+| `src/i18n/server/island-dictionary.ts`、`src/components/english/`         | 构建时为各英文交互组件选取所需译文                                |
+| `src/components/covers/`、`TopicCover.astro`、`ObjectCover.astro`         | 专题图册与分享图共用的场景封面                                    |
+| `src/lib/svg-cover.ts`、`src/lib/png.ts`                                  | 曲线采样简化、坐标取整与内嵌栅格图层                              |
+| `src/data/raster-covers.ts`、`src/pages/covers/[slug].png.ts`             | 将各专题的 SVG 封面分别渲染为 800×460 PNG，供首页专题图册按需加载 |
 | `src/components/experiments/`                                             | 各篇独立构图、自动演示状态映射与操作                              |
 | `src/components/three/`                                                   | 程序化部件、灯光、镜头、2D 降级与生命周期                         |
 | `src/models/`、`src/workers/`                                             | 可测试的数值计算、确定性模拟与重计算任务                          |
-| `src/components/lab/Showcase.tsx`                                         | 播放状态、章节、重播、探索模式与可见性                            |
-| `src/components/lab/useNarration.ts`                                      | 声音选择、缓冲、失败恢复、音频时间与资源释放                      |
+| `src/components/lab/Showcase.tsx`、`FilmControls.tsx`                     | 播放时钟、探索模式、章节说明、键盘定位和章节导航                  |
+| `src/components/lab/useNarration.ts`、`useFilmLinks.ts`                   | 语音播放与恢复、时间链接及跨语言播放状态                          |
+| `src/data/seo.ts`                                                         | 页面结构化数据、面包屑与课时章节链接                              |
 | `films.ts`、`film-timeline.json`、`narration.json`、`audio-manifest.json` | 镜头、分别编写的口语稿、录音与时序证据                            |
-| `src/styles/`                                                             | 基础排版、编辑式布局、柔和交互、演示与双语控件                    |
+| `src/styles/`                                                             | 基础排版、页面布局、播放器与场景样式                              |
 | `scripts/`                                                                | 草稿生成、配音制作、预览构建与静态产物审计                        |
 
-场景样式按篇渐进拆分。打印机、网页加载和钟摆通过各自组件导入 `printer.css`、`network.css`、`pendulum.css`，承接专属构图、探索和演示规则，并保留原 editorial → interaction → showcase → longform 次序；表面、旅程和轨迹的细部样式随后加载。公共控件与混合选择器仍留在全局样式，其他旧场景尚未全部拆出。后续逐篇迁移，分别检查级联、演示与探索模式及手机构图。
+`src/styles/` 中的 `foundations.css` 定义通用字体与色彩。`navigation.css`、`home.css` 和 `discovery.css` 分别负责导航、首页开场和专题图册。`lesson.css` 负责阅读版式，`player.css` 负责播放器控件。教材目录与课时上下文分别使用 `teaching.css` 和 `teaching-lesson.css`。场景构图仍结合 `editorial.css`、`showcase.css` 的共享规则与 `printer.css`、`network.css`、`pendulum.css` 等专属样式。
+
+## 目录与课时范围
+
+首页静态输出首批 12 张图卡及按主题分组的全部链接。`discovery-controller.ts` 根据链接索引筛选专题、检索中英文名称，输入查询词后再从 `/catalog.json` 加载扩展关键词和简介。请求失败时仍可本地搜索和筛选。开场占位图与首批打印机图卡复用 `/covers/printer.png`。打印机进入视口才加载三维视图，加载期间或失败时显示二维剖面。
+
+教材目录的 HTML 保留全部册次与课时链接。`src/components/teaching/guide.ts` 标出当前小节，支持跨册搜索关键词或精确匹配教材页码。网址用 `?q=` 保留查询词，用锚点标记位置。浏览器本地按学科记住上次打开的课时。
+
+教材页的播放器、分段讲解与 JSON-LD 共用 `filmWindow` 选出的课时范围。进度从课时起点计时，讲稿链接与 `hasPart` 网址中的 `#t=` 仍使用原片绝对时间。点击讲稿时间即可暂停在对应画面。`LearningResource` 只列出选中章节，`timeRequired` 为课时总长。`AudioObject` 保留完整 MP3 的时长与讲稿。
 
 ## 时间与资源
 
-主线推荐 2–3 分钟，以五分钟为上限；完整的短片不必凑时长。按章节相对时间安排观察、局部镜头和对照实验。跳转时以固定步长重建有历史的模拟；Transformer Worker 重建指定训练进度，生成阶段冻结权重。完整录音清单留在制作侧，Astro 只向客户端传入当前影片与所选语言的音轨信息。共享导演契约移到不依赖播放器和整库元数据的 `FilmContext.ts`，场景直接导入该轻量模块；首页不再导入整库时间线。SpatialCanvas 只在模型、镜头、尺寸或可见性改变时重绘，镜头缓动也只在可见时调度。语言选择与搜索元数据见[语言与 SEO](localization-and-seo.md)。
+主线推荐 2–3 分钟，以五分钟为上限。完整的短片不必凑时长。按章节相对时间安排观察、局部镜头和对照实验。跳转时以固定步长重建有历史的模拟。Transformer Worker 重建指定训练进度，生成阶段冻结权重。
 
-讲解默认开启，有声播放时读取音频时间。用户手动开关保存在 localStorage，并兼容旧会话的明确选择；存储不可用时仍默认请求讲解。暂停、缓冲、离屏、后台和探索模式同步处理。浏览器拒绝自动播放时，舞台上会出现一条醒目的提示，点一下即从当前位置开始讲解；静音演示继续推进，关掉提示后保留一行状态说明。声音加载失败时静音演示继续并提供重试入口。可见播放期间等待超过 12 秒会临时切回静音时钟，不改写用户保存的声音选择；Blob 回退请求也有 12 秒上限，失败或离开页面时中止，重试从最新静音演示时刻恢复。语言路径互相对应，切换保留锚点。
+场景通过 `FilmContext.ts` 读取共享时钟，无需引入播放器和整库元数据。Astro 只向交互组件传入当前影片与所选语言的音轨信息。从自由探索返回时恢复先前的播放状态。离屏或切入后台时暂停，偏好减少动态效果时不自动播放。播放器就绪后，标题栏中的片长可用于播放、暂停和重播。它与底部播放键共用状态，始终为图示和字幕留出空间。
 
-Three.js 生命周期负责释放几何、材质、纹理、渲染器与控制器；切换二维或离页不得遗留上下文。Worker 与音频随专题销毁。桌面约 60fps、移动端 30fps 是调度上限，实际性能需要注明硬件实测。
+讲解默认开启，画面跟随音频时钟，缓冲或系统暂停声音时画面也会暂停。浏览器用 localStorage 记住手动开关选择，兼容旧会话偏好。浏览器拦截有声自动播放时，演示静音继续，点控制栏的「听讲解」即可从当前位置开始听。收起提示后仍可使用声音按钮。录音加载失败或播放等待超过 12 秒时切回静音时钟，可从当前进度重试。Blob 回退请求也有 12 秒上限，离页时中止。语言选择与搜索元数据见[语言与 SEO](localization-and-seo.md)。
+
+`SpatialCanvas` 在模型、镜头、可见性或尺寸变化时重绘。Three.js 的 `Studio.tsx` 在演示暂停后停止连续请求动画帧，跳转、参数更新、尺寸变化或重新进入视口时按需重绘。播放和自由探索期间只在可见时持续渲染。卸载时释放三维资源、Worker 与音频。桌面约 60fps、移动端 30fps 是调度上限，实际性能需要注明硬件实测。
 
 ## 浏览器支持
 

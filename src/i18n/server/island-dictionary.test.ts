@@ -177,8 +177,8 @@ describe('scene-scoped English dictionaries', () => {
     const subset = islandDictionary('home');
     for (const key of [
       '首页演示需要受支持的浏览器。',
-      '熟悉的外表，',
-      '意想不到的内部。',
+      '播放首页演示',
+      '暂停首页演示',
       '打印机二维剖面，橙色像素沿鼓面转移到纸上',
     ])
       expectCopy(subset, key);

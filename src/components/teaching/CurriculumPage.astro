@@ -1,344 +1,237 @@
 ---
 import Base from '../../layouts/Base.astro';
-import {
-  type Curriculum,
-  curriculumLessonPath,
-  curriculumSectionId,
-  curriculumSectionNumber,
-  getCurriculumLessons,
-} from '../../data/curricula';
+import { curricula, curriculumPath, type Curriculum } from '../../data/curricula';
 import { localPath, type Locale } from '../../i18n';
+import { groupCurriculum } from './directory';
+import TeachingBookMark from './TeachingBookMark.astro';
+import TeachingSection from './TeachingSection.astro';
 import '../../styles/teaching.css';
+
 interface Props {
   curriculum: Curriculum;
   locale?: Locale;
 }
 const { curriculum, locale = 'zh' } = Astro.props;
-const lessons = getCurriculumLessons(curriculum);
-const books = [...curriculum.books].sort((a, b) => a.order - b.order);
-const copy = {
-  zh: {
-    teaching: '教学专区',
-    intro: '顺着教材的章节，从一个现象追问它背后的原理。',
-    guide: '教材目录',
-    guideHint: '按教材学习顺序',
-    available: `${books.length} 册 · ${lessons.length} 个学习位置`,
-    published: '当前收录',
-    chapter: (order: number) =>
-      `第${['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'][order] ?? order}章`,
-    section: (order: number) => `第 ${order} 节`,
-    page: (page: number) => `教材第 ${page} 页`,
-    textbook: '教材原名',
-    watch: '跟着问题看下去',
-    note: '目录按教材正文的学习顺序排列，保留教材原名、页码和研究类型。从现象找到证据，再用原理解释新的情境。',
-    target: '这一节，要理解',
-  },
-  en: {
-    teaching: 'Learn',
-    intro: 'Follow the chapters, then ask what explains each observation.',
-    guide: 'Chapter guide',
-    guideHint: 'In textbook order',
-    available: `${books.length} books · ${lessons.length} learning entries`,
-    published: 'Available now',
-    chapter: (order: number) => `Chapter ${order}`,
-    section: (order: number) => `Section ${order}`,
-    page: (page: number) => `Textbook page ${page}`,
-    textbook: 'Textbook title',
-    watch: 'Follow the question',
-    note: 'Entries keep their textbook order, original titles, page references and research types. Follow observations to evidence, then use a principle to explain a new situation.',
-    target: 'In this section, understand',
-  },
-}[locale];
+const { books, count } = groupCurriculum(curriculum);
+const zh = locale === 'zh';
+const teaching = zh ? '教学专区' : 'Learn';
+const guide = zh ? '章节目录' : 'Sections';
+const chooseBook = zh ? '选择册次' : 'Choose a book';
+const chapterNumber = (order: number) => {
+  if (order <= 0 || order >= 99) return '';
+  if (!zh) return `Chapter ${order}`;
+  const digits = '〇一二三四五六七八九';
+  const n =
+    order < 10
+      ? digits[order]
+      : (order < 20 ? '' : digits[Math.floor(order / 10)]) +
+        '十' +
+        (order % 10 ? digits[order % 10] : '');
+  return `第${n}章`;
+};
 ---
 
 <Base
   locale={locale}
-  title={`${curriculum.title[locale]} — ${copy.teaching} | vistep.ai`}
+  title={`${curriculum.title[locale]} — ${teaching} | vistep.ai`}
   description={curriculum.description[locale]}
-  languageSwitchPath={`/teaching/${curriculum.id}/`}
+  languageSwitchPath={curriculumPath(curriculum.id, 'zh')}
 >
-  <main id="main" class="teaching-wrap teaching-curriculum">
-    <nav class="teaching-breadcrumbs" aria-label={locale === 'zh' ? '当前位置' : 'Breadcrumb'}>
-      <a href={localPath('/teaching/', locale)}>{copy.teaching}</a><span aria-hidden="true">/</span
-      ><span>{curriculum.title[locale]}</span>
-    </nav>
-    <header class="teaching-curriculum-heading">
-      <div>
-        <p class="teaching-eyebrow">
-          <span></span>{curriculum.stage[locale]} · {curriculum.subject[locale]}
-        </p>
-        <h1>{curriculum.title[locale]}</h1>
-        <p>{copy.intro}</p>
-      </div>
-      <span class="teaching-available"
-        ><span class="teaching-status-dot"></span>{copy.available}</span
-      >
-    </header>
-
-    <nav class="teaching-book-switch" aria-label={locale === 'zh' ? '选择册次' : 'Choose a book'}>
+  <main
+    id="main"
+    class="teaching-wrap teaching-curriculum"
+    data-curriculum={curriculum.id}
+    data-locale={locale}
+  >
+    <nav class="teaching-breadcrumbs" aria-label={zh ? '教学学科' : 'Subjects'}>
+      <a href={localPath('/teaching/', locale)}><span aria-hidden="true">←</span>{teaching}</a>
       {
-        books.map((book) => (
-          <a href={`#book-${book.id}`} data-book-choice={book.id}>
-            {book.title[locale]}
+        curricula.map((subject) => (
+          <a
+            href={curriculumPath(subject.id, locale)}
+            aria-current={subject === curriculum ? 'page' : undefined}
+          >
+            {subject.subject[locale]}
           </a>
         ))
       }
     </nav>
-    <div class="teaching-search">
-      <label for="teaching-search">{locale === 'zh' ? '查找内容' : 'Find an entry'}</label>
-      <input
-        id="teaching-search"
-        type="search"
-        placeholder={locale === 'zh'
-          ? '想理解的问题、原理或教材名称'
-          : 'Question, principle or textbook title'}
-        autocomplete="off"
-      />
-      <span class="teaching-search-result" aria-live="polite" data-locale={locale}></span>
-    </div>
-    <div class="teaching-curriculum-layout">
-      <aside class="teaching-directory" aria-label={copy.guide}>
-        <details open>
-          <summary
-            ><span>{copy.guide}</span><span class="teaching-directory-toggle" aria-hidden="true"
-              >⌄</span
-            ></summary
+    <header class="teaching-curriculum-heading">
+      <TeachingBookMark subject={curriculum.subjectKey} />
+      <h1>{curriculum.title[locale]}</h1>
+      <span
+        >{
+          zh
+            ? `${books.length} 册教材 · ${count} 个学习位置`
+            : `${books.length} books · ${count} entries`
+        }</span
+      >
+    </header>
+
+    <div class="teaching-tools" id="teaching-tools">
+      <details class="teaching-book-switch">
+        <summary>
+          <span class="sr-only">{chooseBook}</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-          <div class="teaching-directory-content">
-            <p class="teaching-directory-hint">{copy.guideHint}</p>
+            <path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"></path>
+          </svg>
+          <span data-volume>{chooseBook}</span>
+          <span class="teaching-chevron" aria-hidden="true"></span>
+        </summary>
+        <nav aria-label={chooseBook}>
+          {
+            books.map(({ book, count: size }) => (
+              <a href={`#book-${book.id}`} data-book-choice={book.id}>
+                <span>{book.title[locale]}</span>
+                <span>{zh ? `${size} 项` : `${size} entries`}</span>
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+      <div class="teaching-search" role="search" hidden>
+        <label class="sr-only" for="teaching-search"
+          >{zh ? '检索所有册次' : 'Search all books'}</label
+        >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="7"></circle><path d="m15.5 15.5 6 6" stroke-linecap="round"
+          ></path>
+        </svg>
+        <input
+          id="teaching-search"
+          type="search"
+          placeholder={zh ? '搜索全套教材，输入关键词或页码' : 'All books · keyword or page'}
+          autocomplete="off"
+          enterkeyhint="search"
+          aria-controls="teaching-chapters"
+        />
+        <button type="button" aria-label={zh ? '清除搜索' : 'Clear search'} hidden>×</button>
+      </div>
+      <output class="teaching-search-result" for="teaching-search" aria-live="polite"></output>
+    </div>
+    <a class="teaching-resume" hidden>
+      <span>{zh ? '上次打开' : 'Last opened'}</span>
+      <strong></strong><span aria-hidden="true">↓</span>
+    </a>
+    <div class="teaching-curriculum-layout">
+      <aside class="teaching-directory" aria-label={guide}>
+        <details>
+          <summary>
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"></path>
+            </svg>
+            <span class="teaching-directory-title">{guide}</span>
+            <span data-progress></span>
+            <span class="teaching-chevron" aria-hidden="true"></span>
+          </summary>
+          <nav class="teaching-directory-content" aria-label={guide}>
             {
-              books.map((book) => (
-                <div class="teaching-directory-book" data-directory-book={book.id}>
+              books.map(({ book, chapters }) => (
+                <div data-directory-book={book.id}>
                   <h2>{book.title[locale]}</h2>
-                  <ul>
-                    {[...book.chapters]
-                      .sort((a, b) => a.order - b.order)
-                      .map((chapter) => (
-                        <li>
-                          <span class="teaching-directory-chapter">
-                            {chapter.order > 0 && chapter.order < 99
-                              ? copy.chapter(chapter.order)
-                              : ''}
-                            <strong>{chapter.title[locale]}</strong>
-                          </span>
-                          <ul>
-                            {[...chapter.sections]
-                              .sort((a, b) => a.order - b.order)
-                              .map((section) => {
-                                const context = lessons.find(
-                                  (item) =>
-                                    item.book.id === book.id &&
-                                    item.chapter.id === chapter.id &&
-                                    item.section.id === section.id,
-                                )!;
-                                return (
-                                  <li>
-                                    <a href={`#${curriculumSectionId(context)}`}>
-                                      <span>{curriculumSectionNumber({ chapter, section })}</span>
-                                      {section.title[locale]}
-                                      <span class="teaching-directory-count">
-                                        {section.lessons.length}
-                                      </span>
-                                    </a>
-                                  </li>
-                                );
-                              })}
-                          </ul>
-                        </li>
+                  {chapters.map(({ chapter, sections }) => (
+                    <div data-directory-chapter>
+                      {(sections.length > 1 ||
+                        chapter.title[locale] !== sections[0].section.title[locale]) && (
+                        <h3>
+                          {chapterNumber(chapter.order)} {chapter.title[locale]}
+                        </h3>
+                      )}
+                      {sections.map(({ id, number, section, entries }) => (
+                        <a href={`#${id}`}>
+                          {number && <span>{number}</span>}
+                          <span>{section.title[locale]}</span>
+                          <span class="teaching-directory-count">{entries.length}</span>
+                        </a>
                       ))}
-                  </ul>
+                    </div>
+                  ))}
                 </div>
               ))
             }
-          </div>
+          </nav>
         </details>
+        <a
+          class="teaching-return"
+          href="#main"
+          aria-label={zh ? '返回选册和搜索' : 'Back to books and search'}
+        >
+          <span aria-hidden="true">↑</span><span>{zh ? '选册与搜索' : 'Books and search'}</span>
+        </a>
       </aside>
 
-      <div class="teaching-chapters">
+      <div class="teaching-chapters" id="teaching-chapters">
+        <div class="teaching-empty" hidden>
+          <h2>{zh ? '没有找到匹配的内容' : 'No matching entries'}</h2>
+          <p>
+            {
+              zh
+                ? '试试更短的关键词，或直接输入教材页码。'
+                : 'Try a shorter term or a printed page number.'
+            }
+          </p>
+          <button type="button">{zh ? '返回本册目录' : 'Back to this book'}</button>
+        </div>
         {
-          books.map((book) => (
+          books.map(({ book, chapters }) => (
             <section
               class="teaching-book-section"
               id={`book-${book.id}`}
               data-book={book.id}
               aria-label={book.title[locale]}
+              tabindex="-1"
             >
-              <div class="teaching-book-label">
-                <>
-                  <span>{book.title[locale]}</span>
-                  <span>{copy.published}</span>
-                </>
-              </div>
-              {[...book.chapters]
-                .sort((a, b) => a.order - b.order)
-                .map((chapter) => (
-                  <section class="teaching-chapter-section">
-                    <header class="teaching-chapter-heading">
-                      <span>
-                        {chapter.order > 0 && chapter.order < 99 ? copy.chapter(chapter.order) : ''}
-                      </span>
-                      <h2>{chapter.title[locale]}</h2>
-                    </header>
-                    {[...chapter.sections]
-                      .sort((a, b) => a.order - b.order)
-                      .map((section) => {
-                        const sectionLessons = lessons.filter(
-                          (item) =>
-                            item.book.id === book.id &&
-                            item.chapter.id === chapter.id &&
-                            item.section.id === section.id,
-                        );
-                        return (
-                          <section
-                            class="teaching-section"
-                            id={curriculumSectionId(sectionLessons[0])}
-                          >
-                            <div class="teaching-section-heading">
-                              <span class="teaching-section-number">
-                                {curriculumSectionNumber({ chapter, section })}
-                              </span>
-                              <h3>{section.title[locale]}</h3>
-                            </div>
-                            {sectionLessons.length > 1 && (
-                              <div class="teaching-section-goal">
-                                <span>{copy.target}</span>
-                                <p>
-                                  {sectionLessons[0].lesson.explanation?.lead[locale] ??
-                                    sectionLessons[0].lesson.goal[locale]}
-                                </p>
-                              </div>
-                            )}
-                            <ol class="teaching-experiment-list">
-                              {sectionLessons.map((context) => (
-                                <li
-                                  data-searchable={`${context.lesson.name[locale]} ${context.lesson.textbookTitle[locale]} ${section.title[locale]} ${context.lesson.kind[locale]} ${context.lesson.explanation?.question[locale] ?? ''} ${context.lesson.explanation?.principle[locale] ?? ''}`}
-                                >
-                                  <a
-                                    class="teaching-experiment-row"
-                                    href={curriculumLessonPath(context, locale)}
-                                  >
-                                    <div class="teaching-experiment-visual">
-                                      <img
-                                        src={`/covers/${context.lesson.sceneSlug}.png`}
-                                        width="480"
-                                        height="320"
-                                        loading="lazy"
-                                        alt=""
-                                      />
-                                    </div>
-                                    <div class="teaching-experiment-copy">
-                                      <div class="teaching-experiment-meta">
-                                        <span>{context.lesson.kind[locale]}</span>
-                                        <span>{copy.page(context.lesson.page)}</span>
-                                      </div>
-                                      <h4>
-                                        {context.lesson.explanation?.question[locale] ??
-                                          context.lesson.name[locale]}
-                                      </h4>
-                                      <p>
-                                        {context.lesson.explanation?.lead[locale] ??
-                                          context.lesson.goal[locale]}
-                                      </p>
-                                      {context.lesson.explanation && (
-                                        <p class="teaching-original-title">
-                                          {copy.textbook} · {context.lesson.textbookTitle[locale]}
-                                        </p>
-                                      )}
-                                      <span class="teaching-experiment-enter">
-                                        {copy.watch}
-                                        <span aria-hidden="true">↗</span>
-                                      </span>
-                                    </div>
-                                  </a>
-                                </li>
-                              ))}
-                            </ol>
-                          </section>
-                        );
-                      })}
-                  </section>
-                ))}
+              <h2 class="teaching-book-label">{book.title[locale]}</h2>
+              {chapters.map(({ chapter, sections }) => (
+                <section class="teaching-chapter-section">
+                  {(sections.length > 1 ||
+                    chapter.title[locale] !== sections[0].section.title[locale]) && (
+                    <h3 class="teaching-chapter-heading">
+                      {chapterNumber(chapter.order) && <span>{chapterNumber(chapter.order)}</span>}
+                      {chapter.title[locale]}
+                    </h3>
+                  )}
+                  {sections.map((section) => (
+                    <TeachingSection {...section} locale={locale} />
+                  ))}
+                </section>
+              ))}
             </section>
           ))
         }
-        <p class="teaching-catalog-note">{copy.note}</p>
       </div>
     </div>
   </main>
 </Base>
 
 <script>
-  const directory = document.querySelector<HTMLDetailsElement>('.teaching-directory details');
-  const narrowScreen = window.matchMedia('(max-width: 760px)');
-  const updateDirectory = () => {
-    if (directory) directory.open = !narrowScreen.matches;
-  };
-  updateDirectory();
-  narrowScreen.addEventListener('change', updateDirectory);
-  const bookSections = [...document.querySelectorAll<HTMLElement>('[data-book]')];
-  const bookChoices = [...document.querySelectorAll<HTMLAnchorElement>('[data-book-choice]')];
-  const search = document.querySelector<HTMLInputElement>('#teaching-search')!;
-  const result = document.querySelector<HTMLElement>('.teaching-search-result')!;
-  let selectedBook = bookSections[0]?.dataset.book;
-  const normalized = (value: string) => value.normalize('NFKC').toLocaleLowerCase().trim();
-  const apply = () => {
-    const query = normalized(search.value);
-    let count = 0;
-    for (const book of bookSections) {
-      for (const entry of book.querySelectorAll<HTMLElement>('[data-searchable]')) {
-        entry.hidden =
-          Boolean(query) && !normalized(entry.dataset.searchable ?? '').includes(query);
-        if (!entry.hidden && (query || book.dataset.book === selectedBook)) count++;
-      }
-      for (const section of book.querySelectorAll<HTMLElement>('.teaching-section')) {
-        section.hidden = ![...section.querySelectorAll<HTMLElement>('[data-searchable]')].some(
-          (e) => !e.hidden,
-        );
-      }
-      for (const chapter of book.querySelectorAll<HTMLElement>('.teaching-chapter-section')) {
-        chapter.hidden = ![...chapter.querySelectorAll<HTMLElement>('.teaching-section')].some(
-          (e) => !e.hidden,
-        );
-      }
-      book.hidden = query
-        ? ![...book.querySelectorAll<HTMLElement>('[data-searchable]')].some((e) => !e.hidden)
-        : book.dataset.book !== selectedBook;
-    }
-    for (const choice of bookChoices) {
-      if (!query && choice.dataset.bookChoice === selectedBook)
-        choice.setAttribute('aria-current', 'true');
-      else choice.removeAttribute('aria-current');
-    }
-    for (const item of document.querySelectorAll<HTMLElement>('[data-directory-book]')) {
-      item.hidden = Boolean(query) || item.dataset.directoryBook !== selectedBook;
-    }
-    result.textContent =
-      result.dataset.locale === 'en'
-        ? `${count} ${query ? 'matches' : 'entries in this book'}`
-        : query
-          ? `找到 ${count} 项`
-          : `本册 ${count} 项`;
-  };
-  const restoreHash = () => {
-    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    const book = target?.closest<HTMLElement>('[data-book]');
-    if (book) selectedBook = book.dataset.book;
-    apply();
-    if (target && book) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-  };
-  bookChoices.forEach((choice) =>
-    choice.addEventListener('click', () => {
-      selectedBook = choice.dataset.bookChoice;
-      search.value = '';
-      apply();
-    }),
-  );
-  search.addEventListener('input', apply);
-  window.addEventListener('hashchange', restoreHash);
-  restoreHash();
-  directory?.querySelectorAll('a').forEach((link) =>
-    link.addEventListener('click', () => {
-      if (narrowScreen.matches) directory.open = false;
-    }),
-  );
+  import { setupGuide } from './guide';
+  const main = document.querySelector<HTMLElement>('[data-curriculum]');
+  if (main) setupGuide(main);
 </script>

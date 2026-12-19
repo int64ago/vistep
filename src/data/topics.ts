@@ -15507,4 +15507,5 @@ export const topics: Topic[] = [
     ],
   },
 ];
-export const getTopic = (slug: string) => topics.find((t) => t.slug === slug)!;
+const topicsBySlug = new Map(topics.map((topic) => [topic.slug, topic]));
+export const getTopic = (slug: string) => topicsBySlug.get(slug)!;

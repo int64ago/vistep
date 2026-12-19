@@ -23,6 +23,8 @@ export default function Studio({
   dark = false,
   exposure,
   className = '',
+  onReady,
+  onFallback,
   cameraPosition = [8, 6, 10],
   target = [0, 1, 0],
   span = 9,
@@ -34,6 +36,8 @@ export default function Studio({
   dark?: boolean;
   exposure?: number;
   className?: string;
+  onReady?: () => void;
+  onFallback?: () => void;
   cameraPosition?: number[];
   target?: number[];
   span?: number;
@@ -42,9 +46,20 @@ export default function Studio({
   const film = useShowcase(),
     filmRef = useRef(film);
   filmRef.current = film;
+  const callbacks = useRef({ onReady, onFallback });
+  callbacks.current = { onReady, onFallback };
+  const wake = useRef<(() => void) | null>(null);
+  // A paused director needs a new frame on a seek, prop change or resume.
+  // Camera gestures and moving objects keep the live loop in exploration.
+  useEffect(() => {
+    wake.current?.();
+  });
   const host = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false),
     [flat, setFlat] = useState(false);
+  useEffect(() => {
+    if (failed) callbacks.current.onFallback?.();
+  }, [failed]);
   const createRef = useRef(create);
   createRef.current = create;
   const initial = useRef({ cameraPosition, target, span, fitHeight });
@@ -161,6 +176,7 @@ export default function Studio({
       camera.position.copy(controls.target).addScaledVector(direction, distance);
       camera.updateProjectionMatrix();
       resized = true;
+      wake.current?.();
       if (filmRef.current.watch) camera.lookAt(controls.target);
       else controls.update();
     };
@@ -189,14 +205,16 @@ export default function Studio({
     };
     controls.addEventListener('start', stopKeyMotion);
     let lastFilmTime: number | undefined;
-    const tick = (time: number) => {
+    let firstFrame = true;
+    const draw = (time: number) => {
       animation = 0;
       if (disposed || !visible || document.hidden) {
         previous = 0;
         return;
       }
-      schedule();
       const watching = filmRef.current.watch;
+      const paused = watching && !filmRef.current.playing;
+      if (!paused) schedule();
       const modeChanged = wasWatching !== watching;
       const nextFilmTime = filmRef.current.time;
       const pausedSeek = watching && !filmRef.current.playing && nextFilmTime !== lastFilmTime;
@@ -205,8 +223,8 @@ export default function Studio({
         !resized &&
         !pausedSeek &&
         previous &&
-        time - previous <
-          (filmRef.current.watch && !filmRef.current.playing ? 250 : frameBudget - 1)
+        !paused &&
+        time - previous < frameBudget - 1
       )
         return;
       const dt = previous ? Math.min((time - previous) / 1000, 0.04) : 0;
@@ -260,6 +278,23 @@ export default function Studio({
         controls.update();
       }
       renderer.render(scene, camera);
+      if (firstFrame) {
+        firstFrame = false;
+        callbacks.current.onReady?.();
+      }
+      if (paused) previous = 0;
+    };
+    const tick = (time: number) => {
+      try {
+        draw(time);
+      } catch (error) {
+        // Rendering runs outside React. Cancel any frame queued by draw
+        // and let the effect cleanup release this instance before fallback.
+        disposed = true;
+        cancelAnimationFrame(animation);
+        setFailed(true);
+        console.error('Unable to render scene', error);
+      }
     };
     const schedule = () => {
       if (!disposed && !animation && visible && !document.hidden)
@@ -274,6 +309,7 @@ export default function Studio({
       }
     };
     document.addEventListener('visibilitychange', updateVisibility);
+    wake.current = schedule;
     intersection.observe(el);
     updateVisibility();
     const keys = (event: KeyboardEvent) => {
@@ -303,6 +339,7 @@ export default function Studio({
     return () => {
       disposed = true;
       cancelAnimationFrame(animation);
+      wake.current = null;
       document.removeEventListener('visibilitychange', updateVisibility);
       resizeObserver.disconnect();
       intersection.disconnect();

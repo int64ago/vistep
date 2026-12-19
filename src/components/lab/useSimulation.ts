@@ -1,7 +1,13 @@
 import { useEffect, useRef } from 'react';
 
 /** A single clock per scene. Resume without integrating hidden wall-clock time. */
-export function useSimulation(frame: (dt: number, time: number) => void, running = true) {
+export function useSimulation(
+  frame: (dt: number, time: number) => void,
+  running = true,
+  // Numerical integrations need bounded steps. A directly sampled timeline
+  // can use a larger interval without changing the model's trajectory.
+  maxStepSeconds = 0.04,
+) {
   const host = useRef<HTMLDivElement>(null);
   const frameRef = useRef(frame);
   frameRef.current = frame;
@@ -26,7 +32,7 @@ export function useSimulation(frame: (dt: number, time: number) => void, running
         last = null;
         return;
       }
-      const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.04);
+      const dt = last === null ? 0 : Math.min((now - last) / 1000, maxStepSeconds);
       elapsed += dt;
       last = now;
       frameRef.current(dt, elapsed);
@@ -53,6 +59,6 @@ export function useSimulation(frame: (dt: number, time: number) => void, running
       obs.disconnect();
       document.removeEventListener('visibilitychange', update);
     };
-  }, [running]);
+  }, [running, maxStepSeconds]);
   return host;
 }

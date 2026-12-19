@@ -7,7 +7,7 @@ import {
   curriculumLessonPath,
 } from '../../data/curricula';
 import type { Locale } from '../../i18n';
-import '../../styles/teaching.css';
+import '../../styles/teaching-lesson.css';
 interface Props {
   context: CurriculumContext;
   locale?: Locale;
@@ -112,3 +112,16 @@ const explanation = lesson.explanation;
     )
   }
 </nav>
+
+<script>
+  // The guide offers a way back to the last opened lesson, without assuming completion.
+  const [, curriculum, lesson] =
+    location.pathname.match(/^\/(?:en\/)?teaching\/([^/]+)\/([^/]+)\/?$/) ?? [];
+  if (curriculum && lesson) {
+    try {
+      localStorage.setItem(`vistep:last-lesson:${curriculum}`, lesson);
+    } catch {
+      // Optional reading history is unavailable in private or restricted storage.
+    }
+  }
+</script>

@@ -49,11 +49,13 @@ function environment() {
 function Probe({
   frame,
   running = true,
+  maxStep,
 }: {
   frame: (dt: number, time: number) => void;
   running?: boolean;
+  maxStep?: number;
 }) {
-  const host = useSimulation(frame, running);
+  const host = useSimulation(frame, running, maxStep);
   return <div ref={host} />;
 }
 let tree: ReactTestRenderer | undefined;
@@ -71,6 +73,23 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 describe('scene scheduling while hidden', () => {
+  it('samples deterministic timelines on slow frames without counting hidden time', async () => {
+    const env = environment(),
+      frame = vi.fn();
+    await act(async () => {
+      tree = create(<Probe frame={frame} maxStep={0.5} />, { createNodeMock: () => ({}) });
+    });
+    env.show(true);
+    env.tick(100);
+    env.tick(350);
+    expect(frame).toHaveBeenLastCalledWith(0.25, 0.25);
+    env.tick(1150);
+    expect(frame).toHaveBeenLastCalledWith(0.5, 0.75);
+    env.show(false);
+    env.show(true);
+    env.tick(9999);
+    expect(frame).toHaveBeenLastCalledWith(0, 0.75);
+  });
   it('schedules only one frame after visibility is known, then cancels all offscreen work', async () => {
     const env = environment(),
       frame = vi.fn();

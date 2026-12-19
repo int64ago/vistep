@@ -39,6 +39,7 @@ vi.mock('three', async () => ({
       this.domElement.clientHeight = h;
     }
     render(scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+      if (live.env.failRender) throw new Error('WebGL frame failed');
       camera.updateMatrixWorld(true);
       scene.updateMatrixWorld(true);
       const ctx = live.contexts.at(-1);
@@ -143,6 +144,7 @@ beforeEach(() => {
     renderers: [],
     rendererAttempts: 0,
     failRenderer: false,
+    failRender: false,
     resize: [],
     intersection: [],
     media: { matches: false },
@@ -204,7 +206,7 @@ async function mount(element: React.ReactElement, size: [number, number] = [1150
         (e.props as { className?: string }).className === 'studio-canvas' ? env.host : null,
     });
   });
-  frame(300);
+  await act(() => frame(300));
   return { ctx: live.contexts.at(-1) as StudioContext, renderer: env.renderers.at(-1) };
 }
 function frame(ms = 300) {
@@ -278,6 +280,89 @@ function simple(settles: boolean[] = [], stationary = false) {
   return <Studio label="test" fallback={<p>section</p>} create={director(settles, stationary)} />;
 }
 
+// A paused canvas has no RAF polling the test double. Publish a React commit
+// just as FilmContext does when its playback state changes.
+async function updateStudio(changes: Partial<typeof live.film>, element = simple()) {
+  Object.assign(live.film, changes);
+  await act(() => tree!.update(element));
+}
+
+it('renders only on demand while paused, coalesces updates and resumes without integrating idle time', async () => {
+  live.film.watch = true;
+  const update = vi.fn(),
+    onReady = vi.fn(),
+    onFallback = vi.fn();
+  const studio = () => (
+    <Studio label="paused" create={() => ({ update })} onReady={onReady} onFallback={onFallback} />
+  );
+  const { renderer } = await mount(studio());
+  expect(onReady).toHaveBeenCalledOnce();
+  expect(onFallback).not.toHaveBeenCalled();
+  expect(update).toHaveBeenLastCalledWith(0, 0, true);
+  expect(env.raf.size).toBe(0);
+  frame(20_000);
+  expect(renderer.frames).toHaveLength(1);
+
+  // Two seeks before the next paint render only the last requested frame.
+  await updateStudio({ time: 36 }, studio());
+  await updateStudio({ time: 35.1 }, studio());
+  expect(env.raf.size).toBe(1);
+  frame(4);
+  expect(renderer.frames).toHaveLength(2);
+  expect(renderer.frames.at(-1).time).toBe(35.1);
+  expect(update).toHaveBeenLastCalledWith(0, 0, true);
+  expect(env.raf.size).toBe(0);
+
+  resize(320, 400);
+  resize(390, 400);
+  expect(env.raf.size).toBe(1);
+  frame(4);
+  expect(renderer.frames.at(-1).aspect).toBe(390 / 400);
+  expect(renderer.frames).toHaveLength(3);
+  expect(env.raf.size).toBe(0);
+
+  await updateStudio({ playing: true }, studio());
+  frame(15_000);
+  expect(update).toHaveBeenLastCalledWith(0, 0, false);
+  expect(env.raf.size).toBe(1);
+  frame(20);
+  expect(update).toHaveBeenLastCalledWith(0.02, 0.02, false);
+  await updateStudio({ playing: false }, studio());
+  frame(5);
+  expect(update).toHaveBeenLastCalledWith(0, 0.02, false);
+  expect(env.raf.size).toBe(0);
+  expect(onReady).toHaveBeenCalledOnce();
+  expect(env.rendererAttempts).toBe(1);
+});
+
+it('retains a paused seek made offscreen and cancels a pending redraw on unmount', async () => {
+  live.film.watch = true;
+  const { renderer } = await mount(simple());
+  const observer = env.intersection[0];
+  observer.cb([{ isIntersecting: false }]);
+  await updateStudio({ time: 91 });
+  resize(390, 320);
+  expect(env.raf.size).toBe(0);
+  frame(500);
+  expect(renderer.frames).toHaveLength(1);
+  observer.cb([{ isIntersecting: true }]);
+  expect(env.raf.size).toBe(1);
+  frame(17);
+  expect(renderer.frames.at(-1).time).toBe(91);
+  expect(env.raf.size).toBe(0);
+  await updateStudio({ time: 55 });
+  expect(env.raf.size).toBe(1);
+  await act(() => tree!.unmount());
+  tree = undefined;
+  expect(env.raf.size).toBe(0);
+  expect(renderer.disposed).toBe(true);
+  expect(observer.active).toBe(false);
+  observer.cb([{ isIntersecting: true }]);
+  frame(17);
+  expect(renderer.frames).toHaveLength(2);
+  expect(env.raf.size).toBe(0);
+});
+
 it('settles same-time mode entry before the first render and drains real residual drag', async () => {
   const settles: boolean[] = [],
     v = await mount(simple(settles));
@@ -313,8 +398,9 @@ it('cancels a real host arrow-key tween before the same-time paused watch direct
     frame();
     assertFrame(v.renderer.frames.at(-1), first);
   }
-  live.film.watch = false;
+  await updateStudio({ watch: false });
   frame();
+  expect(v.ctx.controls.enabled).toBe(true);
   assertFrame(v.renderer.frames.at(-1), first);
 });
 
@@ -347,7 +433,7 @@ it.each([false, true])(
     pointer('pointercancel', 450, 200);
     frame();
     assertFrame(v.renderer.frames.at(-1), first);
-    live.film.watch = false;
+    await updateStudio({ watch: false });
     frame();
     expect(v.ctx.controls.enableDamping).toBe(!reduced);
     const before = direction(v.ctx);
@@ -379,7 +465,7 @@ it('preserves exploration direction through resize, and watch targets through re
   live.film.watch = true;
   frame();
   for (const t of [100, 12, 35, 120, 35]) {
-    live.film.time = t;
+    await updateStudio({ time: t });
     frame(17);
     const f = v.renderer.frames.at(-1);
     expect(f.position.distanceTo(new THREE.Vector3(4 + t / 100, 3, 11))).toBeLessThan(1e-12);
@@ -449,8 +535,22 @@ it('shows the runtime fallback if renderer construction fails after the caller h
   // Fail its renderer constructor, rather than bypassing Studio at the gate or
   // selecting the reader's optional 2D mode.
   env.failRenderer = true;
-  const createScene = vi.fn(director([]));
-  await mount(<Studio label="runtime failure" fallback={<p>section</p>} create={createScene} />);
+  const createScene = vi.fn(director([])),
+    onReady = vi.fn(),
+    onFallback = vi.fn();
+  const unavailable = () => (
+    <Studio
+      label="runtime failure"
+      fallback={<p>section</p>}
+      create={createScene}
+      onReady={onReady}
+      onFallback={onFallback}
+    />
+  );
+  await mount(unavailable());
+  await updateStudio({ time: 42, watch: true }, unavailable());
+  expect(onFallback).toHaveBeenCalledOnce();
+  expect(onReady).not.toHaveBeenCalled();
   expect(env.rendererAttempts).toBe(1);
   expect(createScene).not.toHaveBeenCalled();
   expect(live.contexts).toHaveLength(0);
@@ -470,16 +570,61 @@ it('shows the runtime fallback if renderer construction fails after the caller h
   expect(env.raf.size).toBe(0);
 });
 
+it.each(['update', 'render'])(
+  'falls back once if the first %s throws and cancels the live loop',
+  async (phase) => {
+    const onReady = vi.fn(),
+      onFallback = vi.fn(),
+      dispose = vi.fn();
+    const update = vi.fn(() => {
+      if (phase === 'update') throw new Error('Scene update failed');
+    });
+    const rendererDispose = vi.spyOn(THREE.WebGLRenderer.prototype, 'dispose');
+    live.film.watch = true;
+    live.film.playing = true;
+    env.failRender = phase === 'render';
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await mount(
+      <Studio
+        label="first frame"
+        fallback={<p>section</p>}
+        create={() => ({ update, dispose })}
+        onReady={onReady}
+        onFallback={onFallback}
+      />,
+    );
+    expect(onReady).not.toHaveBeenCalled();
+    expect(onFallback).toHaveBeenCalledOnce();
+    expect(
+      tree!.root.findByProps({ className: 'studio-fallback' }).findByType('p').children,
+    ).toEqual(['section']);
+    expect(env.raf.size).toBe(0);
+    expect(env.resize[0].active).toBe(false);
+    expect(env.intersection[0].active).toBe(false);
+    expect(env.renderers[0].domElement.listeners.get('webglcontextlost')?.size).toBe(0);
+    frame(500);
+    expect(update).toHaveBeenCalledOnce();
+    await act(() => tree!.unmount());
+    tree = undefined;
+    expect(dispose).toHaveBeenCalledOnce();
+    expect(rendererDispose).toHaveBeenCalledOnce();
+  },
+);
+
 it('handles a real canvas context-lost event by showing fallback and disposing the active scene', async () => {
   const geometry = new THREE.BoxGeometry(1, 1, 1),
     material = new THREE.MeshBasicMaterial(),
     geometryDispose = vi.spyOn(geometry, 'dispose'),
     materialDispose = vi.spyOn(material, 'dispose'),
     sceneDispose = vi.fn(),
-    sceneUpdate = vi.fn();
+    sceneUpdate = vi.fn(),
+    onFallback = vi.fn(),
+    onReady = vi.fn();
   const v = await mount(
     <Studio
       label="context loss"
+      onFallback={onFallback}
+      onReady={onReady}
       fallback={<p>section</p>}
       create={({ root }) => {
         root.add(new THREE.Mesh(geometry, material));
@@ -499,6 +644,8 @@ it('handles a real canvas context-lost event by showing fallback and disposing t
   const lost = new Event('webglcontextlost', { cancelable: true });
   await act(() => v.renderer.domElement.dispatchEvent(lost));
   expect(lost.defaultPrevented).toBe(true);
+  expect(onReady).toHaveBeenCalledOnce();
+  expect(onFallback).toHaveBeenCalledOnce();
   expect(tree!.root.findByProps({ className: 'studio-fallback' }).findByType('p').children).toEqual(
     ['section'],
   );
@@ -545,7 +692,8 @@ it('uses drain → director → lookAt/render order, never a controller update a
       }
     },
   });
-  const v = await mount(<Studio label="order" create={createScene} />);
+  const studio = () => <Studio label="order" create={createScene} />;
+  const v = await mount(studio());
   drag();
   key();
   frame(20);
@@ -566,6 +714,11 @@ it('uses drain → director → lookAt/render order, never a controller update a
   aimed(v.renderer.frames.at(-1));
   order.length = 0;
   frame();
+  expect(order).toEqual([]);
+  expect(env.raf.size).toBe(0);
+  // Props can change while the film clock stays fixed.
+  await updateStudio({}, studio());
+  frame();
   expect(order).toEqual(['director', 'render']);
   order.length = 0;
   resize(278, 260);
@@ -573,7 +726,7 @@ it('uses drain → director → lookAt/render order, never a controller update a
   expect(order).toEqual(['director', 'render']);
   aimed(v.renderer.frames.at(-1));
   order.length = 0;
-  live.film.watch = false;
+  await updateStudio({ watch: false }, studio());
   frame(17);
   expect(order).toEqual(['director', 'controls:true:true', 'render']);
 });
@@ -603,8 +756,8 @@ it('settles forward/reverse seeking during playback without making normal film t
   frame();
   const first = v.renderer.frames.at(-1);
   frame();
-  // A deliberately smoothing director can continue easing while paused. The scene
-  // contract is to use settle on seek; input controllers must not add any motion.
+  // No director or controller should advance a paused frame.
+  expect(env.raf.size).toBe(0);
   assertFrame(v.renderer.frames.at(-1), first);
 });
 

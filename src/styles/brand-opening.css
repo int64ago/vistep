@@ -2,8 +2,8 @@
 .brand-opening {
   --title-reveal: 0;
   position: relative;
-  height: 230px;
-  margin: 30px 0 22px;
+  height: clamp(185px, 16vw, 238px);
+  margin: 22px 0 10px;
   scroll-margin-top: 125px;
 }
 .brand-motion {
@@ -12,7 +12,7 @@
   z-index: 10;
   pointer-events: none;
   font-family: 'Manrope Variable', sans-serif;
-  font-size: clamp(46px, 4.4vw, 64px);
+  font-size: clamp(45px, 4.35vw, 66px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.055em;
@@ -80,44 +80,53 @@ body:has(.brand-opening:where([data-state='playing'])) .site-header .wordmark-na
   opacity: var(--title-reveal);
   transform: translateY(calc((1 - var(--title-reveal)) * 14px));
 }
-.home-page .opening .opening-title h1 {
+.opening .opening-title h1 {
   margin: 0;
-  font-size: clamp(40px, 3.6vw, 53px);
-  line-height: 1.5;
-  font-weight: 440;
-  letter-spacing: -0.055em;
-  color: #31493e;
+  font-size: clamp(45px, 4.5vw, 68px);
+  line-height: 1.27;
+  font-weight: 560;
+  letter-spacing: -0.058em;
+  color: var(--ink);
 }
 .opening-title h1 > span {
   display: block;
   white-space: nowrap;
 }
-html[lang='en'] .home-page .opening .opening-title h1 {
-  font-size: clamp(38px, 3.6vw, 53px);
-  line-height: 1.25;
+.opening-title h1 > span:last-child {
+  color: var(--accent);
+}
+.opening-title h1 i {
+  font-style: normal;
+  color: var(--copper);
+}
+html[lang='en'] .opening .opening-title h1 {
+  font-size: clamp(36px, 3.75vw, 57px);
+  line-height: 1.14;
 }
 .brand-meaning {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 44px;
   border: 0;
-  padding: 0;
-  margin-top: 14px;
   background: none;
-  color: #747d71;
+  color: var(--muted);
+  padding: 0;
+  margin-top: 12px;
   font-size: 16px;
   letter-spacing: -0.025em;
   text-align: left;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 5px;
-  transition:
-    color 250ms,
-    text-decoration-color 250ms;
+}
+.brand-meaning svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.5s var(--ease-settle);
 }
 .brand-meaning:hover {
-  color: #344e42;
-  text-decoration-color: #a8b3a0;
+  color: var(--accent);
+}
+.brand-meaning:hover svg {
+  transform: rotate(-40deg);
 }
 .brand-opening:where(:not([data-state='settled'])) .brand-meaning {
   visibility: hidden;
@@ -146,43 +155,27 @@ html[lang='en'] .home-page .opening .opening-title h1 {
 .brand-opening[data-state='settled'] .brand-skip {
   display: none;
 }
-.opening-copy .opening-description {
-  margin-top: 0;
-  font-size: 16px;
-}
-.opening-copy .editorial-cta {
-  margin-top: 12px;
-}
-@media (max-width: 1100px) and (min-width: 761px) {
+@media (max-width: 850px) {
   .brand-opening {
-    height: 218px;
+    height: clamp(166px, 31vw, 204px);
+    margin: 14px 0 0;
   }
   .brand-motion {
-    font-size: 49px;
+    font-size: clamp(40px, 9.8vw, 55px);
   }
-  .home-page .opening .opening-title h1 {
-    font-size: 36px;
+  .opening .opening-title h1 {
+    font-size: clamp(38px, 10.8vw, 55px);
   }
-  html[lang='en'] .home-page .opening .opening-title h1 {
-    font-size: 34px;
-  }
-}
-@media (max-width: 760px) {
-  .brand-opening {
-    height: clamp(190px, 36vw, 240px);
-    margin: 24px 0 14px;
-  }
-  .brand-motion {
-    font-size: clamp(43px, 10.8vw, 62px);
-  }
-  .home-page .opening .opening-title h1 {
-    font-size: clamp(37px, 9.5vw, 53px);
-  }
-  html[lang='en'] .home-page .opening .opening-title h1 {
-    font-size: clamp(33px, 8.7vw, 48px);
+  html[lang='en'] .opening .opening-title h1 {
+    font-size: clamp(31px, 9.2vw, 48px);
   }
   .brand-meaning {
-    margin-top: 9px;
+    margin-top: 5px;
+  }
+}
+@media (max-width: 440px) {
+  .brand-opening {
+    height: clamp(144px, 40vw, 174px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

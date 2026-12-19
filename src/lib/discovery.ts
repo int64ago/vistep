@@ -80,41 +80,65 @@ export function writeFilters(url: URL, filters: DiscoveryFilters): URL {
   }
   return next;
 }
-export function sceneScore(scene: SearchableScene, filters: DiscoveryFilters): number {
-  if (filters.category !== 'all' && scene.category !== filters.category) return -1;
-  const queryCategory = categoryQueries.get(normalizeSearch(filters.query));
-  if (queryCategory && scene.category !== queryCategory) return -1;
-  if (filters.age !== null && scene.minAge > filters.age) return -1;
-  if (filters.length === 'short' && scene.duration > 180) return -1;
-  if (filters.length === 'long' && scene.duration <= 180) return -1;
-  const tokens = searchTokens(filters.query);
-  const name = normalizeSearch(scene.name);
-  const keywords = normalizeSearch(scene.keywords + ' ' + scene.slug);
-  const text = normalizeSearch(scene.text.replace(/https?:\/\/[^\s\u3400-\u9fff]+/gi, ' '));
-  const contains = (field: string, token: string) => {
-    if (!/^[a-z0-9]+$/.test(token)) return field.includes(token);
-    // Acronyms such as AI must not match rAInbow or chAIn. Longer words can
-    // complete from their beginning (gear → gears), never from the middle.
-    return (field.match(/[a-z0-9]+/g) ?? []).some((word) =>
-      token.length <= 2 ? word === token : word.startsWith(token),
-    );
+function field(value: string) {
+  const text = normalizeSearch(value);
+  // Explicit word boundaries avoid matching AI inside "chain" or "rainbow".
+  return { text, latin: ' ' + text.replace(/[^a-z0-9]+/g, ' ') + ' ' };
+}
+function indexScene(scene: SearchableScene) {
+  return {
+    name: field(scene.name),
+    keywords: field(scene.keywords + ' ' + scene.slug),
+    text: field(scene.text.replace(/https?:\/\/[^\s\u3400-\u9fff]+/gi, ' ')),
   };
-  let score = 0;
-  for (const token of tokens) {
-    if (contains(name, token)) score += 8;
-    else if (contains(keywords, token)) score += 4;
-    else if (contains(text, token)) score += 1;
-    else return -1;
-  }
-  return score;
+}
+function contains(value: ReturnType<typeof field>, token: string) {
+  if (!/^[a-z0-9]+$/.test(token)) return value.text.includes(token);
+  return value.latin.includes(' ' + token + (token.length <= 2 ? ' ' : ''));
+}
+
+/** Compile each query once. A catalog owns its cache, released with the page.
+ * Browsing by category, age or duration alone never indexes the text. */
+export function createSceneSearch<T extends SearchableScene>(scenes: readonly T[]) {
+  const index = new Map<T, ReturnType<typeof indexScene>>();
+  return (filters: DiscoveryFilters): T[] => {
+    const subject = categoryQueries.get(normalizeSearch(filters.query));
+    const candidates = scenes.filter(
+      (scene) =>
+        (filters.category === 'all' || scene.category === filters.category) &&
+        (!subject || scene.category === subject) &&
+        (filters.age === null || scene.minAge <= filters.age) &&
+        (filters.length === 'any' ||
+          (filters.length === 'short' ? scene.duration <= 180 : scene.duration > 180)),
+    );
+    if (!filters.query || subject) return candidates;
+    const tokens = searchTokens(filters.query);
+    const ranked: { scene: T; score: number }[] = [];
+    for (const scene of candidates) {
+      let fields = index.get(scene);
+      if (!fields) {
+        fields = indexScene(scene);
+        index.set(scene, fields);
+      }
+      let score = 0;
+      for (const token of tokens) {
+        if (contains(fields.name, token)) score += 8;
+        else if (contains(fields.keywords, token)) score += 4;
+        else if (contains(fields.text, token)) score += 1;
+        else {
+          score = -1;
+          break;
+        }
+      }
+      if (score >= 0) ranked.push({ scene, score });
+    }
+    // Stable sort preserves the editorial order when relevance ties.
+    return ranked.sort((a, b) => b.score - a.score).map(({ scene }) => scene);
+  };
 }
 export function matchingScenes<T extends SearchableScene>(
   scenes: readonly T[],
   filters: DiscoveryFilters,
-): T[] {
-  return scenes
-    .map((scene, index) => ({ scene, index, score: sceneScore(scene, filters) }))
-    .filter(({ score }) => score >= 0)
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .map(({ scene }) => scene);
+) {
+  return createSceneSearch(scenes)(filters);
 }

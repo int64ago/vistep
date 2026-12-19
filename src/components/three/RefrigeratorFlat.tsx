@@ -39,7 +39,12 @@ function point(phase: number) {
 }
 export default function RefrigeratorFlat({ phase }: { phase: number }) {
   return (
-    <svg viewBox="0 0 550 390" role="img" aria-label={t('闭合制冷循环，金色标记沿管路返回压缩机')}>
+    <svg
+      viewBox="0 -40 550 450"
+      className="refrigerator-loop"
+      role="img"
+      aria-label={t('闭合制冷循环，金色标记沿管路返回压缩机')}
+    >
       <rect x="30" y="40" width="155" height="300" rx="12" fill="#e0eee5" />
       {sections.map((p, i) => (
         <path
@@ -59,17 +64,17 @@ export default function RefrigeratorFlat({ phase }: { phase: number }) {
           <circle key={i} cx={p[0]} cy={p[1]} r={i ? 2.5 : 5} fill={i ? '#f1ead4' : '#e4af61'} />
         );
       })}
-      <g fill="#6d8171" fontSize="13">
-        <text x="57" y="93">
+      <g fill="#365249" textAnchor="middle" fontSize="24">
+        <text x="152" y="7">
           {t('箱内 · 吸热')}
         </text>
-        <text x="320" y="48">
+        <text x="408" y="48">
           {t('室内 · 放热')}
         </text>
-        <text x="255" y="342">
+        <text x="275" y="363">
           {t('压缩机')}
         </text>
-        <text x="464" y="230">
+        <text x="421" y="233" textAnchor="end">
           {t('节流')}
         </text>
       </g>

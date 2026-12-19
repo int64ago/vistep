@@ -1,0 +1,180 @@
+.gps-lab .lab-scene:not(.dark) {
+  background-color: #f4f6f2;
+  background-image: radial-gradient(#7b9b9533 0.9px, transparent 1px);
+  background-size: 20px 20px;
+}
+.gps-lab .lab-scene {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+}
+.showcase[data-mode='watch'] .gps-lab .lab-scene {
+  height: clamp(345px, calc(100svh - 425px), 435px);
+}
+.showcase[data-mode='watch'] .gps-lab .lab-scene :is(.gps-scene, .dimension-stage) {
+  height: 100%;
+  min-height: 0;
+}
+.gps-lab .gps-scene {
+  display: block;
+  overflow: hidden;
+}
+.gps-lab .gps-scene [data-satellite]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.showcase[data-mode='watch'] .gps-lab .gps-scene {
+  touch-action: pan-y;
+}
+.showcase[data-mode='watch'] .gps-lab [data-satellite] {
+  cursor: default;
+}
+.gps-evidence,
+.gps-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 4px 8px 13px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  font-weight: 550;
+  color: #254b58;
+}
+.dark .gps-evidence {
+  color: #d6e9fa;
+}
+.gps-evidence strong {
+  color: #f4c487;
+}
+.gps-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gps-legend span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #246fc4;
+}
+.gps-legend span + span::before {
+  background: transparent;
+  border: 2px solid #b76929;
+}
+.gps-lab .dimension-fallback {
+  color: #bbcfe2;
+  font-size: 14px;
+  text-align: center;
+  width: 100%;
+  bottom: 0;
+  padding: 3px 8px;
+}
+.gps-lab .canvas-host > div > svg {
+  padding: 4px 4px 42px;
+}
+.gps-lab .dimension-overlay {
+  font-size: 16px;
+  color: #bad3e7;
+}
+.gps-lab .gps-geometry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  gap: 12px;
+  padding: 18px 14px;
+}
+.gps-geometry .gps-spread {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+}
+.gps-spread svg {
+  height: 100%;
+  min-height: 0;
+}
+.gps-spread b {
+  display: flex;
+  gap: 14px;
+  color: #e1f2ff;
+  font-size: 17px;
+  font-weight: 550;
+}
+.gps-spread span {
+  color: #f1c487;
+  font-variant-numeric: tabular-nums;
+}
+.gps-geometry .gps-magnification {
+  grid-column: 1/-1;
+  line-height: 1.35;
+  text-align: center;
+  font-size: 16px;
+  color: #b4cbdc;
+  text-wrap: balance;
+}
+.lesson-gps
+  .gps-lab
+  :is(
+    .lab-controls .control,
+    .lab-controls output,
+    .lab-callout,
+    .lab-caption,
+    .metric span,
+    .metric strong,
+    .segmented button
+  ) {
+  color: #3c556f;
+  font-size: 16px;
+}
+.lesson-gps .gps-lab .segmented button[aria-pressed='true'] {
+  color: #104f62;
+}
+@media (max-width: 760px) {
+  .showcase[data-mode='watch'] .gps-lab .lab-scene {
+    height: clamp(310px, 39svh, 355px);
+  }
+  .gps-lab .gps-geometry {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr)) auto;
+    gap: 6px;
+    padding: 9px 6px;
+  }
+  .gps-lab .lab-actions {
+    flex-wrap: wrap;
+  }
+  .gps-lab .lab-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gps-lab .lab-actions .segmented {
+    flex-wrap: wrap;
+  }
+  .gps-lab .lab-controls,
+  .gps-lab .lab-grid,
+  .gps-lab .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gps-lab .lab-controls .control {
+    min-width: 0;
+  }
+  .gps-lab .dimension-overlay {
+    position: static;
+    display: block;
+    margin: 8px 14px;
+    color: #324e63;
+  }
+  .gps-lab .gps-scene {
+    height: clamp(235px, 70vw, 320px);
+  }
+  .gps-evidence,
+  .gps-legend {
+    font-size: 16px;
+    padding: 2px 6px 10px;
+  }
+}

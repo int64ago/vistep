@@ -99,6 +99,9 @@ function environment() {
   vi.stubGlobal('matchMedia', () => Object.assign(new EventTarget(), { matches: reduced }));
   vi.stubGlobal('history', {
     state: { intact: true },
+    pushState: vi.fn((_state, _unused, hash) => {
+      location.hash = hash;
+    }),
     replaceState: vi.fn((_state, _unused, href) => vi.stubGlobal('location', new URL(href))),
   });
   const navigate = (url: string) => {
@@ -203,6 +206,79 @@ afterEach(() => {
 });
 
 describe('actual Showcase + useNarration + narrationSource language lifecycle (controlled media/events)', () => {
+  it('keeps the chosen frame when exploring and restores the previous playback intent', async () => {
+    vi.useFakeTimers();
+    const env = environment();
+    const tree = await mount();
+    const switchMode = async () => {
+      await act(() => button(tree, 'mode').props.onClick());
+      await act(() => vi.advanceTimersByTimeAsync(200));
+    };
+    try {
+      await setTime(tree, 75);
+      await switchMode();
+      expect(button(tree, 'mode').props['aria-pressed']).toBe(true);
+      await switchMode();
+      pause(tree);
+      expect(probe(tree)['data-time']).toBe(75);
+      await act(() => button(tree, 'play').props.onClick());
+      await switchMode();
+      expect(env.audios.at(-1)!.paused).toBe(true);
+      await switchMode();
+      expect(env.audios.at(-1)!.playTimes.at(-1)).toBe(75);
+      expect(probe(tree)['data-playing']).toBe(true);
+      // A seek during the fade is a newer request, so it must cancel the delayed switch.
+      await act(() => button(tree, 'mode').props.onClick());
+      await setTime(tree, 110);
+      await act(() => vi.advanceTimersByTimeAsync(200));
+      expect(button(tree, 'mode').props['aria-pressed']).toBe(false);
+      expect(probe(tree)['data-time']).toBe(110);
+      pause(tree);
+    } finally {
+      await unmount(tree);
+      vi.useRealTimers();
+    }
+  });
+  it('uses chapter shortcuts and adjacent buttons within a textbook selection', async () => {
+    const env = environment();
+    env.reduced(true);
+    env.navigate('https://vistep.ai/teaching/pep-high-school-physics/selected-experiment/');
+    const { chapters } = films.rainbow;
+    const tree = await mount('rainbow', false, {
+      chapterIds: chapters.slice(1, 3).map((c) => c.id),
+    });
+    const key = async (key: string) => {
+      const preventDefault = vi.fn();
+      await act(() => tree.root.findByType('input').props.onKeyDown({ key, preventDefault }));
+      expect(preventDefault).toHaveBeenCalled();
+    };
+    const [prev, next] = button(tree, 'jumps').findAllByType('button');
+    expect(prev.props['aria-disabled']).toBe(true);
+    await act(() => next.props.onClick());
+    expect(probe(tree)['data-time']).toBe(chapters[2].at);
+    expect(next.props['aria-disabled']).toBe(true);
+    pause(tree);
+    await key(' ');
+    await act(() => prev.props.onClick());
+    expect(probe(tree)['data-playing']).toBe(true);
+    expect(env.audios.at(-1)!.currentTime).toBe(chapters[1].at);
+    await key('PageDown');
+    expect(probe(tree)['data-time']).toBe(chapters[2].at);
+    pause(tree);
+    await key('PageUp');
+    expect(probe(tree)['data-time']).toBe(chapters[1].at);
+    await key('End');
+    expect(probe(tree)['data-time']).toBe(chapters[3].at);
+    expect(probe(tree)['data-chapter']).toBe(2);
+    await key('Home');
+    expect(probe(tree)['data-time']).toBe(chapters[1].at);
+    await act(() => button(tree, 'mode').props.onClick());
+    expect(button(tree, 'mode').props['aria-pressed']).toBe(true);
+    await key(' ');
+    expect(button(tree, 'mode').props['aria-pressed']).toBe(false);
+    expect(probe(tree)['data-playing']).toBe(true);
+    await unmount(tree);
+  });
   it('reflects a native audio interruption and resumes from the same place on a reader tap', async () => {
     const env = environment();
     env.navigate('https://vistep.ai/explore/rainbow/');
@@ -292,20 +368,27 @@ describe('actual Showcase + useNarration + narrationSource language lifecycle (c
   it('returns a transcript selection to the film, including the already selected hash', async () => {
     environment();
     const tree = await mount();
-    const scroll = vi.fn();
-    (document as any).getElementById = vi.fn(() => ({ scrollIntoView: scroll }));
+    const scroll = vi.fn(),
+      focus = vi.fn();
+    (document as any).getElementById = vi.fn(() => ({ scrollIntoView: scroll, focus }));
     const select = async () => {
-      const event = new Event('click');
+      const event = new Event('click', { cancelable: true });
       Object.defineProperty(event, 'target', {
         value: { closest: () => ({ hash: '#t=165.5' }) },
       });
       Object.assign(event, { button: 0 });
-      await act(() => document.dispatchEvent(event));
+      await act(() => {
+        document.dispatchEvent(event);
+      });
+      expect(event.defaultPrevented).toBe(true);
     };
     await select();
     expect(probe(tree)['data-time']).toBe(165.5);
     expect(probe(tree)['data-playing']).toBe(false);
     await select();
+    expect(location.hash).toBe('#t=165.5');
+    expect(history.pushState).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(scroll).toHaveBeenCalledTimes(2);
     expect(scroll).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     await unmount(tree);
@@ -468,13 +551,14 @@ describe('actual Showcase + useNarration + narrationSource language lifecycle (c
     env.navigate(href);
     tree = await mount();
     expect(env.audios.at(-1)!.playTimes).toEqual([75]);
-    expect(button(tree, 'voice').props['aria-pressed']).toBe(false);
-    // The refusal shows one prominent offer on the stage rather than a quiet status line.
+    // The manual offer replaces the ordinary voice button to keep the stage unobstructed.
     const prompt = tree.root.findByProps({ className: 'voice-prompt' });
+    const start = prompt.findByProps({ className: 'film-voice voice-prompt-start' });
+    expect(start.props['aria-pressed']).toBe(false);
     expect(prompt.findByType('b').children.join('')).toBe(t('浏览器拦下了自动播放的语音讲解。'));
     expect(tree.root.findAllByProps({ className: 'voice-status' })).toHaveLength(0);
     expect(env.local.getItem('vistep:narration')).toBeNull();
-    await act(() => tree.root.findByProps({ className: 'voice-prompt-start' }).props.onClick());
+    await act(() => start.props.onClick());
     // enable() plays inside the tap and again when the enabled effect settles; both at 75.
     const times = env.audios.at(-1)!.playTimes;
     expect(times.length).toBeGreaterThan(1);

@@ -39,6 +39,57 @@ assert.equal(pages.length, urls.length, 'Sitemap omits or invents pages');
 function attr(tag, name) {
   return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 }
+// The grouped directory's data-order defines the shared browsing order.
+const catalog = JSON.parse(readFileSync(join(directory, 'catalog.json'), 'utf8'));
+const slugs = Object.keys(catalog).sort();
+assert.deepEqual(slugs, Object.keys(narration).sort(), 'Search index topics');
+for (const slug of slugs) {
+  const fields = catalog[slug];
+  assert(
+    Array.isArray(fields) &&
+      fields.length === 2 &&
+      fields.every((field) => typeof field === 'string' && field.trim()),
+    `Missing keywords or full text: ${slug}`,
+  );
+}
+let browseOrder;
+function checkCatalog(html, path) {
+  const prefix = path === '/zh/' ? '/explore/' : '/en/explore/';
+  const contents = html.match(
+    /<details\b(?=[^>]*\sid="topic-index")[^>]*>([\s\S]*?)<\/details>/,
+  )?.[1];
+  assert(contents, `Missing static topic directory: ${path}`);
+  const links = contents.match(/<a\b[^>]*>/g) || [];
+  const order = (link) => Number(attr(link, 'data-order'));
+  const ordered = links
+    .sort((a, b) => order(a) - order(b))
+    .map((link, i) => {
+      const href = attr(link, 'href');
+      const slug = href?.split('/').at(-2);
+      assert.equal(attr(link, 'data-order'), String(i), `Topic order: ${path} ${href}`);
+      assert(
+        href === `${prefix}${slug}/` && Object.hasOwn(catalog, slug),
+        `Topic link: ${path} ${href}`,
+      );
+      const title = attr(link, 'title')
+        ?.replaceAll('&#39;', "'")
+        .replaceAll('&quot;', '"')
+        .replaceAll('&amp;', '&');
+      assert(title && catalog[slug][1].includes(title), `Indexed title: ${path} ${href}`);
+      return slug;
+    });
+  assert.deepEqual([...ordered].sort(), slugs, `Incomplete or duplicate topic links: ${path}`);
+  browseOrder ??= ordered;
+  assert.deepEqual(ordered, browseOrder, `Different topic order: ${path}`);
+  const cards = (html.match(/<a\b[^>]*>/g) || []).filter((tag) =>
+    attr(tag, 'class')?.split(/\s+/).includes('discovery-card'),
+  );
+  assert.deepEqual(
+    cards.map((tag) => attr(tag, 'href')),
+    ordered.slice(0, 12).map((slug) => `${prefix}${slug}/`),
+    `Expected only the first batch of cards: ${path}`,
+  );
+}
 // Check the emitted HTML, since a dynamic scene import alone does not guarantee
 // that Astro kept its CSS out of every other page. Count uncompressed bytes.
 const stylesheetSizes = new Map();
@@ -81,6 +132,7 @@ for (const entry of urls) {
   assert(url.pathname.endsWith('/'));
   assert(!url.pathname.includes('404'));
   const html = readFileSync(join(directory, url.pathname, 'index.html'), 'utf8');
+  if (['/', '/en/', '/zh/'].includes(url.pathname)) checkCatalog(html, url.pathname);
   const links = html.match(/<link\b[^>]*>/g) || [];
   checkStyles(html, links, entry);
   assert.equal(

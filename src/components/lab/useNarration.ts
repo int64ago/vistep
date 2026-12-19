@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Soundtrack } from '../../lib/film';
 import { narrationPreference, rememberNarration } from './narration-preference';
 import { narrationSource, NARRATION_WAIT_TIMEOUT_MS } from './narration-source';
@@ -116,10 +116,13 @@ export function useNarration(
       else source.current?.mediaError();
     });
   };
-  const seek = (time: number) => {
-    targetTime.current = Math.max(0, Math.min(track?.duration ?? 0, time));
-    source.current?.seek(targetTime.current);
-  };
+  const seek = useCallback(
+    (time: number) => {
+      targetTime.current = Math.max(0, Math.min(track?.duration ?? 0, time));
+      source.current?.seek(targetTime.current);
+    },
+    [track],
+  );
   const enable = (time = 0) => {
     if (!track) {
       setError(true);

@@ -1,0 +1,76 @@
+---
+import { curriculumLessonPath, type CurriculumContext } from '../../data/curricula';
+import type { Locale } from '../../i18n';
+interface Props {
+  locale: Locale;
+  section: CurriculumContext['section'];
+  id: string;
+  number: string;
+  entries: CurriculumContext[];
+}
+const { locale, section, id, number, entries } = Astro.props;
+const zh = locale === 'zh';
+---
+
+<section class="teaching-section" id={id} tabindex="-1">
+  <h4>{number && <span>{number}</span>}{section.title[locale]}</h4>
+  <ol class="teaching-experiment-list">
+    {
+      entries.map((context, index) => {
+        const { lesson } = context;
+        const title = lesson.textbookTitle[locale];
+        const question = lesson.explanation?.question[locale] ?? lesson.name[locale];
+        const extra = [
+          lesson.name[locale] !== title && lesson.name[locale],
+          lesson.explanation?.principle[locale],
+        ]
+          .filter(Boolean)
+          .join(' ');
+        return (
+          <li
+            data-page={lesson.page}
+            data-repeat={entries[index - 1]?.lesson.sceneSlug === lesson.sceneSlug ? '' : undefined}
+            data-searchable={extra}
+          >
+            <a
+              id={`entry-${lesson.id}`}
+              class="teaching-experiment-row"
+              href={curriculumLessonPath(context, locale)}
+            >
+              <img
+                src={`/covers/${lesson.sceneSlug}.png`}
+                width="800"
+                height="460"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <div class="teaching-experiment-meta">
+                <span>{zh ? `第 ${lesson.page} 页` : `p. ${lesson.page}`}</span>
+                <span>{lesson.kind[locale]}</span>
+              </div>
+              <h5>{question}</h5>
+              {question !== title && (
+                <p>
+                  <span class="sr-only">
+                    {lesson.titleIsOriginal === false
+                      ? zh
+                        ? '教材对应内容'
+                        : 'Textbook context'
+                      : zh
+                        ? '教材原名'
+                        : 'Textbook title'}{' '}
+                  </span>
+                  {title}
+                </p>
+              )}
+              <span class="teaching-arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

@@ -138,15 +138,17 @@ export function transitScene(f: Frame) {
     cx = w / 2;
   const t = f.chapter === 0 ? f.progress * 0.12 : f.chapter === 1 ? f.progress : 0.5;
   const offset = 3.2 * t - 1.6,
+    planetX = cx + offset * r,
     k = f.value;
   return (
     <>
       {field(f)}
       {disk(cx, cy, r + 9, '#273c44')}
       {disk(cx, cy, r + 3, '#8a704c')}
+      {k > 0 && ring(planetX, cy, k * r, light)}
       {disk(cx, cy, r, '#ffc571')}
       {line(cx - 1.6 * r, cy, cx + 1.6 * r, cy, '#be985d', 1, '3 6')}
-      {disk(cx + offset * r, cy, k * r, '#182533')}
+      {disk(planetX, cy, k * r, '#182533')}
       {signal(
         f,
         (t) => 100 * m.transit(k, 3.2 * t - 1.6),

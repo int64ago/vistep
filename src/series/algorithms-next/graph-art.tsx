@@ -511,12 +511,12 @@ export const matching: Drawing = (frame) => {
             ? local(
                 frame,
                 `交替链 · ${event.path.length} 条边`,
-                `Alternating path · ${event.path.length} edges`,
+                `Alternating path · ${event.path.length} ${event.path.length === 1 ? 'edge' : 'edges'}`,
               )
             : local(
                 frame,
                 `已配对 ${event.matched.length} 组`,
-                `${event.matched.length} matched pairs`,
+                `${event.matched.length} matched ${event.matched.length === 1 ? 'pair' : 'pairs'}`,
               )}
         </Word>
       )}

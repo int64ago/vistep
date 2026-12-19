@@ -17,6 +17,11 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
   const host = useRef<HTMLDivElement>(null);
   const stop = useRef<() => void>(() => {});
   const [run, replay] = useState(0);
+  const [spelling, showSpelling] = useState(false);
+  const explain = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) showSpelling((shown) => !shown);
+    else replay((n) => n + 1);
+  };
 
   useEffect(() => {
     const root = host.current!;
@@ -47,6 +52,7 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
     });
     const preference = () => {
       if (media.matches) finish();
+      else showSpelling(false);
     };
     const resize = () => {
       if (Math.abs(window.innerWidth - initialWidth) > 1) finish();
@@ -55,7 +61,10 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
       previous = 0;
     };
     const about = (event: Event) => {
-      if (media.matches) return;
+      if (media.matches) {
+        showSpelling(true);
+        return;
+      }
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       replay((n) => n + 1);
@@ -140,16 +149,17 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
           frame = requestAnimationFrame(draw);
           return;
         }
+        // A busy renderer must not hide the title for the duration of a slow frame sequence.
         if (previous) elapsed += now - previous;
         previous = now;
-        const dim = ease((elapsed - 1350) / 650);
-        const extract = ease((elapsed - 2150) / 1000);
-        const lowercase = ease((elapsed - 2400) / 400);
-        const merge = ease((elapsed - 3650) / 900);
-        const punctuate = ease((elapsed - 4900) / 650);
-        const dock = ease((elapsed - 6000) / 1400);
-        const handoff = ease((elapsed - 5700) / 180);
-        root.style.setProperty('--title-reveal', String(ease((elapsed - 6350) / 1050)));
+        const dim = ease((elapsed - 950) / 550);
+        const extract = ease((elapsed - 1560) / 840);
+        const lowercase = ease((elapsed - 1780) / 400);
+        const merge = ease((elapsed - 2910) / 760);
+        const punctuate = ease((elapsed - 3980) / 520);
+        const dock = ease((elapsed - 5020) / 1120);
+        const handoff = ease((elapsed - 4810) / 170);
+        root.style.setProperty('--title-reveal', String(ease((elapsed - 5140) / 1000)));
         glyphs.forEach((glyph, i) => {
           const x = mix(mix(startX[i], extracted[i], extract), merged[i], merge);
           const finalX = i === 7 ? mix(x, vi + s + tep + dot, punctuate) : x;
@@ -157,7 +167,7 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
           const opacity = discarded.has(i)
             ? 1 - dim
             : i === 4
-              ? 1 - ease((elapsed - 4280) / 300)
+              ? 1 - ease((elapsed - 3460) / 260)
               : i === 8
                 ? punctuate
                 : 1;
@@ -167,8 +177,8 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
           const highlight = !discarded.has(i) && i !== 8 ? dim * (1 - dock) : 0;
           glyph.style.color =
             i === 1 || i === 4
-              ? `color-mix(in srgb, #344e42 ${100 - merge * 35}%, #a7764c)`
-              : `color-mix(in srgb, #72796e ${100 - highlight * 100}%, #344e42)`;
+              ? `color-mix(in srgb, #17594f ${100 - merge * 35}%, #ba6530)`
+              : `color-mix(in srgb, #58706a ${100 - highlight * 100}%, #17594f)`;
         });
         domain.style.opacity = String(handoff);
         domain.style.fontSize = `${mix(size, targetSize, dock)}px`;
@@ -176,7 +186,7 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
         domain.style.letterSpacing = `${mix(-size * 0.055, targetSpacing, dock)}px`;
         domain.style.transform = `translate3d(${targetX * dock}px, ${mix(line + size * 0.06, targetY, dock)}px, 0)`;
         root.dataset.state = 'playing';
-        if (elapsed >= 7400) return finish();
+        if (elapsed >= 6140) return finish();
         frame = requestAnimationFrame(draw);
       };
       frame = requestAnimationFrame(draw);
@@ -228,25 +238,44 @@ export default function BrandMorph({ locale = 'zh' }: { locale?: Locale }) {
           {locale === 'zh' ? (
             <>
               <span>看见每一步，</span>
-              <span>理解为什么。</span>
+              <span>
+                理解为什么<i>。</i>
+              </span>
             </>
           ) : (
             <>
               <span>See every step.</span>
-              <span>Understand why.</span>
+              <span>
+                Understand why<i>.</i>
+              </span>
             </>
           )}
         </h1>
         <button
           className="brand-meaning"
-          onClick={() => replay((n) => n + 1)}
+          onClick={explain}
           aria-label={
             locale === 'zh'
-              ? 'Visualize Every Step with AI · 重看名字的由来'
-              : 'Visualize Every Step with AI · Replay the name animation'
+              ? 'Visualize Every Step with AI · 查看名字的由来'
+              : 'Visualize Every Step with AI · Show the origin of the name'
           }
         >
-          Visualize Every Step with AI
+          <span aria-live="polite">
+            {spelling ? 'vis step ai → vistep ai → vistep.ai' : 'Visualize Every Step with AI'}
+          </span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 10a8 8 0 1 1 1.1 6M4 4v6h6" />
+          </svg>
         </button>
       </div>
     </div>

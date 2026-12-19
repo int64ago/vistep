@@ -1,154 +1,6 @@
 /* The film is the default reading experience; the laboratory is an optional second layer. */
-body:has(.lesson-wrap) .site-header {
-  height: 84px;
-}
-.lesson-heading {
-  padding: 25px 0 28px;
-}
-.lesson-heading h1 {
-  font-size: clamp(30px, 3.3vw, 44px);
-  margin: 10px 0 0;
-}
-.lesson-heading p {
-  display: none;
-}
-.lesson-time {
-  font-size: 12px;
-}
 .experiment:has(.showcase) {
   min-height: 0;
-}
-.showcase {
-  --film-ink: #435147;
-  --film-muted: #849080;
-  --film-line: #70816f21;
-  position: relative;
-}
-.showcase-film {
-  position: relative;
-}
-.film-quick-control {
-  position: fixed;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid #b8c1b459;
-  border-radius: 24px;
-  background: #f5f7f1f5;
-  color: #435147;
-  box-shadow: 0 4px 20px #20301f18;
-  font: inherit;
-  font-size: 16px;
-  cursor: pointer;
-}
-.film-quick-control:focus-visible {
-  outline: 2px solid #718368;
-  outline-offset: 3px;
-}
-.film-caption {
-  display: flex;
-  align-items: baseline;
-  gap: 20px;
-  padding: 25px 32px 10px;
-  min-height: 65px;
-  color: var(--film-ink);
-}
-.film-chapter {
-  flex: 0 0 58px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 16px;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-.film-chapter i {
-  font-style: normal;
-  color: var(--film-muted);
-  font-size: inherit;
-}
-.film-caption p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.7;
-  animation: story-arrive 420ms var(--ease-settle);
-}
-.film-transport {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 0 26px 17px;
-}
-.film-transport button {
-  border: 0;
-  background: transparent;
-  color: var(--film-ink);
-  min-width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  transition:
-    background 220ms,
-    transform 220ms;
-  flex-shrink: 0;
-}
-.film-transport button:hover {
-  background: var(--film-line);
-}
-.film-transport button:active {
-  transform: scale(0.95);
-}
-.film-transport svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.film-transport .film-play {
-  background: var(--film-line);
-}
-.film-timeline {
-  flex: 1;
-  height: 3px;
-  background: var(--film-line);
-  position: relative;
-  border-radius: 3px;
-  overflow: hidden;
-}
-.film-timeline > span {
-  display: block;
-  background: var(--film-muted);
-  height: 100%;
-  border-radius: 3px;
-}
-.film-timeline i {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 2px;
-  background: #fff8;
-}
-.film-time {
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-  color: var(--film-muted);
-  white-space: nowrap;
-}
-.film-transport .film-mode {
-  font-size: 16px;
-  line-height: 1.2;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: var(--film-line);
 }
 .showcase[data-mode='watch']
   :is(
@@ -221,12 +73,6 @@ body:has(.lesson-wrap) .site-header {
 .lesson-refrigerator .showcase[data-mode='watch'] .metric {
   padding-top: 16px;
   padding-bottom: 16px;
-}
-.lesson-noise .showcase,
-.lesson-traffic .showcase {
-  --film-ink: #c8d9d0;
-  --film-muted: #94b4a5;
-  --film-line: #c1dace1b;
 }
 .lesson-noise .showcase[data-mode='watch'] .lab-toolbar {
   display: flex;
@@ -380,86 +226,7 @@ body:has(.lesson-wrap) .site-header {
 .showcase[data-mode='watch'] .traffic-canvas {
   height: 430px;
 }
-.lesson-notes {
-  margin: 40px 0 55px;
-  border-top: 1px solid #dce3d6;
-  border-bottom: 1px solid #dce3d6;
-}
-.lesson-notes > summary {
-  min-height: 74px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: #526149;
-  list-style: none;
-}
-.lesson-notes > summary::-webkit-details-marker {
-  display: none;
-}
-.lesson-notes > summary > span:first-child {
-  font-size: 17px;
-}
-.lesson-notes > summary > span:last-child {
-  font-size: 12px;
-  color: #85907b;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.lesson-notes > summary i {
-  font-size: 23px;
-  font-style: normal;
-  transition: transform 300ms;
-}
-.lesson-notes[open] > summary i {
-  transform: rotate(45deg);
-}
-.lesson-notes .lesson-reading {
-  margin: 28px auto 50px;
-}
-.related-section {
-  margin-top: 0;
-}
 @media (max-width: 760px) {
-  body:has(.lesson-wrap) .site-header {
-    height: 72px;
-  }
-  .lesson-heading {
-    padding: 20px 0 24px;
-  }
-  .lesson-heading h1 {
-    font-size: 30px;
-    margin: 10px 0;
-  }
-  .lesson-time {
-    font-size: 11px;
-    margin-top: 8px;
-  }
-  .film-caption {
-    padding: 18px 19px 10px;
-    gap: 12px;
-    min-height: 86px;
-  }
-  .film-chapter {
-    flex-basis: 42px;
-  }
-  .film-caption p {
-    font-size: 16px;
-    line-height: 1.65;
-  }
-  .film-transport {
-    padding: 0 13px 13px;
-    gap: 7px;
-  }
-  .film-time {
-    display: none;
-  }
-  .film-transport .film-mode {
-    padding: 0 12px;
-    font-size: 16px;
-  }
   .showcase[data-mode='watch'] .bike-canvas {
     height: 325px;
   }
@@ -483,25 +250,58 @@ body:has(.lesson-wrap) .site-header {
     font-size: 9px;
   }
   .showcase[data-mode='watch'] .refrigerator-object {
-    height: 390px;
+    height: clamp(280px, 40svh, 360px);
   }
-  .showcase[data-mode='watch'] .pressure-badge {
-    bottom: 12px;
-    left: 18px;
-    font-size: 10px;
+  .lesson-refrigerator .showcase[data-mode='watch'] .pressure-badge {
+    position: static;
+    margin: 0 12px 12px;
+    width: fit-content;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    white-space: normal;
   }
-  .showcase[data-mode='watch'] .refrigerator-cold,
+  .showcase[data-mode='watch'] :is(.refrigerator-cold, .refrigerator-hot) {
+    font-size: 16px;
+    letter-spacing: 0;
+    top: 14px;
+    width: 44%;
+    line-height: 1.35;
+  }
+  .showcase[data-mode='watch'] .refrigerator-cold {
+    left: 4%;
+    color: #216873;
+  }
   .showcase[data-mode='watch'] .refrigerator-hot {
-    font-size: 11px;
+    right: 4%;
+    text-align: right;
+    color: #925127;
   }
   .lesson-refrigerator .showcase[data-mode='watch'] .metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    padding: 8px 0;
+    gap: 0;
   }
   .lesson-refrigerator .showcase[data-mode='watch'] .metric {
-    padding: 13px 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: baseline;
+    border: 0;
+    padding: 4px 14px;
+  }
+  .lesson-refrigerator .showcase[data-mode='watch'] .metric span {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 0;
   }
   .lesson-refrigerator .showcase[data-mode='watch'] .metric strong {
-    font-size: 21px;
+    font-size: 18px;
+    white-space: nowrap;
+  }
+  .lesson-refrigerator .showcase[data-mode='watch'] .metric small {
+    font-size: 16px;
   }
   .lesson-noise .showcase[data-mode='watch'] .wave-scene {
     padding: 65px 20px 0;
@@ -581,24 +381,6 @@ body:has(.lesson-wrap) .site-header {
   .showcase[data-mode='watch'] .traffic-canvas {
     height: 310px;
   }
-  .lesson-notes {
-    margin: 28px 0 38px;
-  }
-  .lesson-notes > summary > span:first-child {
-    font-size: 16px;
-  }
-  .lesson-notes > summary > span:last-child {
-    font-size: 10px;
-    gap: 10px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .film-caption p {
-    animation: none;
-  }
-  .film-transport button {
-    transition: none;
-  }
 }
 
 /* Completed comparison occupies the existing stage, without moving playback controls. */
@@ -633,21 +415,6 @@ body:has(.lesson-wrap) .site-header {
   }
 }
 /* Reserve the first viewport for the demonstration, its sentence and its controls. */
-body:has(.lesson-wrap) .site-header {
-  height: 70px;
-}
-.lesson-wrap .breadcrumbs {
-  margin: 0 0 16px;
-  padding-top: 20px;
-}
-.lesson-wrap .lesson-heading {
-  padding: 0 0 24px;
-  margin: 0;
-}
-.lesson-wrap .lesson-heading h1 {
-  font-size: clamp(30px, 3vw, 40px);
-  margin: 10px 0 0;
-}
 @media (min-width: 761px) {
   .showcase[data-mode='watch'] .bike-canvas {
     height: clamp(255px, calc(100svh - 440px), 440px);
@@ -666,22 +433,6 @@ body:has(.lesson-wrap) .site-header {
   }
   .showcase[data-mode='watch'] .traffic-canvas {
     height: clamp(310px, calc(100svh - 420px), 430px);
-  }
-}
-@media (max-width: 760px) {
-  .lesson-wrap .breadcrumbs {
-    margin-bottom: 20px;
-    padding-top: 13px;
-  }
-  .lesson-wrap .lesson-heading {
-    padding-bottom: 24px;
-  }
-  .lesson-wrap .lesson-heading h1 {
-    font-size: 28px;
-    line-height: 1.42;
-  }
-  .lesson-wrap .lesson-time {
-    margin-top: 12px;
   }
 }
 .lesson-jpeg .showcase[data-mode='watch'] .jpeg-panel {
@@ -815,9 +566,6 @@ body:has(.lesson-wrap) .site-header {
     height: 320px;
   }
 }
-.lesson-heading .title-phrase {
-  display: inline-block;
-}
 @media (max-width: 760px) {
   .showcase[data-mode='watch'] .bike-canvas {
     height: 280px;
@@ -879,17 +627,6 @@ body:has(.lesson-wrap) .site-header {
 .lesson-jpeg .showcase[data-mode='watch'] .jpeg-panel:last-child {
   display: block;
 }
-.showcase-film {
-  transition: opacity 180ms ease;
-}
-.showcase[data-switching='true'] .showcase-film {
-  opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .showcase-film {
-    transition: none;
-  }
-}
 .lesson-transformer .showcase[data-mode='watch'] .loss-chart text {
   display: none;
 }
@@ -908,16 +645,15 @@ body:has(.lesson-wrap) .site-header {
   .studio-fallback svg text {
     font-size: 20px;
   }
+  .studio-fallback .refrigerator-loop text {
+    font-size: 30px;
+  }
+  html[lang='en'] .studio-fallback .refrigerator-loop text {
+    font-size: 26px;
+  }
 }
 /* Keep the main sequence and its controls together on laptop-height screens. */
 @media (min-width: 761px) and (max-height: 800px) {
-  .film-caption {
-    min-height: 54px;
-    padding: 18px 32px 7px;
-  }
-  .film-transport {
-    padding-bottom: 14px;
-  }
   .lesson-noise .showcase[data-mode='watch'] .wave-canvas {
     height: 240px;
   }
@@ -929,169 +665,10 @@ body:has(.lesson-wrap) .site-header {
 .lesson-elevator .showcase[data-mode='watch'] .metrics {
   display: none;
 }
-/* A long explanation remains easy to pause, scan and revisit. */
-.film-timeline {
-  position: relative;
-  height: 44px;
-  background: transparent;
-  overflow: visible;
-}
-.film-timeline::before {
-  content: '';
-  position: absolute;
-  inset: 20px 0;
-  background: var(--film-line);
-  border-radius: 8px;
-}
-.film-timeline > span {
-  position: absolute;
-  top: 20px;
-  height: 4px;
-  border-radius: 8px;
-}
-.film-timeline > i {
-  top: 18px;
-  height: 8px;
-}
-.film-timeline input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  opacity: 0.001;
-  cursor: pointer;
-}
-.film-timeline:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 10px;
-}
-.film-time {
-  min-width: 80px;
-  font-variant-numeric: tabular-nums;
-}
-.film-chapters {
-  border-top: 1px solid var(--film-line);
-  margin: 0 30px;
-}
-.film-chapters summary {
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  list-style: none;
-  font-size: 16px;
-  color: var(--film-ink);
-}
-.film-chapters summary::-webkit-details-marker {
-  display: none;
-}
-.film-chapters summary span {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--film-muted);
-}
-.film-chapters summary i {
-  font-style: normal;
-  font-size: 20px;
-}
-.film-chapters[open] summary i {
-  transform: rotate(45deg);
-}
-.film-chapters ol {
-  list-style: none;
-  padding: 0 0 18px;
-  margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 18px;
-}
-.film-chapters button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  background: transparent;
-  text-align: left;
-  border-radius: 12px;
-  color: var(--film-ink);
-  font-size: 16px;
-}
-.film-chapters button:hover,
-.film-chapters button[aria-current] {
-  background: #82967116;
-}
-.film-chapters time {
-  color: var(--film-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: 16px;
-  flex-shrink: 0;
-}
-@media (max-width: 760px) {
-  .film-chapters {
-    margin: 0 18px;
-  }
-  .film-chapters ol {
-    grid-template-columns: 1fr;
-  }
-  .film-time {
-    display: inline;
-    font-size: 16px;
-    min-width: 64px;
-  }
-}
-/* Give the time slider its own row before the four touch targets on narrow phones. */
-@media (max-width: 600px) {
-  .film-transport {
-    display: grid;
-    grid-template-columns: repeat(3, 44px) minmax(0, 1fr);
-    gap: 4px 7px;
-  }
-  .film-timeline {
-    grid-column: 1 / 4;
-    grid-row: 1;
-    min-width: 0;
-  }
-  .film-time {
-    grid-column: 4;
-    grid-row: 1;
-    justify-self: end;
-    min-width: 0;
-  }
-  .film-play {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .film-replay {
-    grid-column: 2;
-    grid-row: 2;
-  }
-  .film-voice {
-    grid-column: 3;
-    grid-row: 2;
-  }
-  .film-transport .film-mode {
-    grid-column: 4;
-    grid-row: 2;
-    min-width: 0;
-    padding-inline: 8px;
-  }
-}
 
 /* Exploration controls remain readable regardless of an older lab skin. */
 .showcase .control,
 .showcase .control output,
 .showcase .control small {
   font-size: 16px;
-}
-
-.showcase[data-playing='false'] .film-caption p {
-  animation: none;
 }

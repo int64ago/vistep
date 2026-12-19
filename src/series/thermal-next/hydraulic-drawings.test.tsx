@@ -43,6 +43,29 @@ it.each([0, 0.01, 179.99, 180])('avoids a rounded negative zero at %s degrees', 
 });
 
 describe.each([true, false])('drain projection (narrow = %s)', (narrow) => {
+  it('reserves zero readings for an empty tank even when the head is below display precision', () => {
+    const readings = (value: number) =>
+      renderToStaticMarkup(
+        <svg>
+          {hydraulicDrawings['torricelli-drain']({
+            value,
+            chapter: 2,
+            progress: 1,
+            en: true,
+            narrow,
+          })}
+        </svg>,
+      );
+    const { emptyAt } = drainingTank(0);
+    const flowing = readings(17.23);
+    expect(flowing).toContain('Head · &lt; 0.01 m');
+    expect(flowing).toContain('0.20 m/s');
+    expect(readings(emptyAt - 0.01)).toContain('&lt; 0.01 m/s');
+    const empty = readings(20);
+    expect(empty).toContain('Head · 0.00 m');
+    expect(empty).toContain('0.00 m/s');
+  });
+
   it('shortens the visible jet as soon as the head falls, at a fixed drop and scale', () => {
     function jet(value: number) {
       const svg = renderToStaticMarkup(

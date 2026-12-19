@@ -20,6 +20,7 @@ export type PrinterVisualState = {
 export function createPrinter(
   context: StudioContext,
   read: () => PrinterVisualState,
+  projectMarker?: (x: number, y: number) => void,
 ): StudioObject {
   const { root, camera, controls, reducedMotion } = context;
   const ivory = material('#e8e8e1', 0.08, 0.29),
@@ -310,6 +311,7 @@ export function createPrinter(
       );
       mark.rotation.z = a + Math.PI / 2;
     }
+  const projected = new THREE.Vector3();
   const positions = [
     new THREE.Vector3(-1.11, 1.77, 1.1),
     new THREE.Vector3(-0.64, 1.96, 1.1),
@@ -443,6 +445,11 @@ export function createPrinter(
       halo.visible = pixel.visible;
       halo.scale.setScalar(1.05);
       halo.lookAt(camera.position);
+      if (projectMarker) {
+        camera.updateMatrixWorld();
+        projected.copy(pixel.position).project(camera);
+        projectMarker(50 * (1 + projected.x), 50 * (1 - projected.y));
+      }
       if (!overview) overview = camera.position.clone();
       if (
         state.view !== lastView ||

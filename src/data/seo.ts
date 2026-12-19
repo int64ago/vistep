@@ -1,10 +1,12 @@
 import { films } from './films';
+import { filmWindow } from '../lib/film';
 import narration from './narration.json';
 import tracks from './audio-tracks.json';
 import { topics, type Topic } from './topics';
 import { localPath, localizedTopic, type Locale } from '../i18n';
 import {
   curricula,
+  curriculumFilmSelection,
   curriculumLessonPath,
   curriculumPath,
   getCurriculum,
@@ -17,23 +19,6 @@ export function pageSchema(path: string, locale: Locale, source?: Topic) {
   const language = locale === 'zh' ? 'zh-CN' : 'en';
   const teachingRoute = /^\/(?:en\/)?teaching\/(?:([a-z0-9-]+)\/(?:([a-z0-9-]+)\/)?)?$/.exec(path);
   const curriculum = teachingRoute?.[1] ? getCurriculum(teachingRoute[1]) : undefined;
-  const context = curriculum
-    ? getCurriculumLessons(curriculum).find((item) => item.lesson.id === teachingRoute?.[2])
-    : undefined;
-  const collection = teachingRoute
-    ? curriculum
-      ? getCurriculumLessons(curriculum).map((item) => ({
-          name: item.lesson.name[locale],
-          url: url(curriculumLessonPath(item, locale)),
-        }))
-      : curricula.map((item) => ({
-          name: item.title[locale],
-          url: url(curriculumPath(item.id, locale)),
-        }))
-    : topics.map((topic) => ({
-        name: localizedTopic(topic, locale).name,
-        url: url(localPath(`/explore/${topic.slug}/`, locale)),
-      }));
   const website = {
     '@type': 'WebSite',
     '@id': url('/#website'),
@@ -48,7 +33,21 @@ export function pageSchema(path: string, locale: Locale, source?: Topic) {
     name: 'vistep.ai',
     url: siteOrigin,
   };
-  if (!source)
+  if (!source) {
+    const collection = teachingRoute
+      ? curriculum
+        ? getCurriculumLessons(curriculum).map((item) => ({
+            name: item.lesson.name[locale],
+            url: url(curriculumLessonPath(item, locale)),
+          }))
+        : curricula.map((item) => ({
+            name: item.title[locale],
+            url: url(curriculumPath(item.id, locale)),
+          }))
+      : topics.map((topic) => ({
+          name: localizedTopic(topic, locale).name,
+          url: url(localPath(`/explore/${topic.slug}/`, locale)),
+        }));
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -76,8 +75,15 @@ export function pageSchema(path: string, locale: Locale, source?: Topic) {
         },
       ],
     };
+  }
+  const context = curriculum
+    ? getCurriculumLessons(curriculum).find((item) => item.lesson.id === teachingRoute?.[2])
+    : undefined;
   const topic = localizedTopic(source, locale),
     film = films[topic.slug];
+  const lesson = context?.lesson;
+  const name = lesson?.name[locale] ?? topic.name;
+  const selection = filmWindow(film, curriculumFilmSelection(lesson));
   const script = narration[topic.slug as keyof typeof narration],
     audio = tracks[topic.slug as keyof typeof tracks]?.[locale];
   // The local director reviews the silent causal shot before recording speech.
@@ -93,15 +99,17 @@ export function pageSchema(path: string, locale: Locale, source?: Topic) {
         '@type': 'LearningResource',
         '@id': url(path + '#resource'),
         url: url(path),
-        name: topic.name,
-        headline: topic.title,
-        description: topic.description,
+        name,
+        headline: lesson ? (lesson.explanation?.question[locale] ?? name) : topic.title,
+        description: lesson
+          ? (lesson.explanation?.lead[locale] ?? lesson.goal[locale])
+          : topic.description,
         inLanguage: language,
         learningResourceType: 'Interactive visual explanation',
         educationalUse: context ? 'Classroom demonstration' : 'Self-directed learning',
         teaches: context?.lesson.goal[locale],
         isAccessibleForFree: true,
-        timeRequired: `PT${film.duration}S`,
+        timeRequired: `PT${selection.end - selection.start}S`,
         image: url(`/social/${topic.slug}.png`),
         publisher: { '@id': url('/#publisher') },
         isPartOf: context
@@ -112,18 +120,20 @@ export function pageSchema(path: string, locale: Locale, source?: Topic) {
             }
           : { '@id': url('/#website') },
         citation: topic.sources.map((s) => s.url),
+        // The linked MP3 contains the entire recording, even for a textbook excerpt.
         audio: audio
           ? {
               '@type': 'AudioObject',
               name: topic.name,
               contentUrl: url(audio.src),
               encodingFormat: 'audio/mpeg',
-              duration: `PT${film.duration}S`,
+              duration: `PT${audio.duration}S`,
               inLanguage: language,
               transcript: script.cues.map((c) => c[locale]).join('\n\n'),
             }
           : undefined,
-        hasPart: film.chapters.map((c) => ({
+        // The player and transcript use absolute timestamps within that recording.
+        hasPart: selection.chapters.map((c) => ({
           '@type': 'CreativeWork',
           name: locale === 'zh' ? c.title : c.titleEn,
           description: locale === 'zh' ? c.caption : c.captionEn,
@@ -155,7 +165,7 @@ export function pageSchema(path: string, locale: Locale, source?: Topic) {
                 },
               ]
             : []),
-          { '@type': 'ListItem', position: context ? 4 : 2, name: topic.name, item: url(path) },
+          { '@type': 'ListItem', position: context ? 4 : 2, name, item: url(path) },
         ],
       },
     ],

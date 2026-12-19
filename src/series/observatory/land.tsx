@@ -276,7 +276,9 @@ export function strataScene(f: Frame) {
             return (
               <path
                 key={j}
-                d={path(samples(35, (t) => [left + dx * t, y + 1.3 * Math.sin(5 * t + i + j)]))}
+                d={path(
+                  samples(35, (t) => [left + (dx - 30) * t, y + 1.3 * Math.sin(5 * t + i + j)]),
+                )}
                 stroke={paper}
                 strokeWidth=".9"
                 opacity=".48"
@@ -284,7 +286,7 @@ export function strataScene(f: Frame) {
               />
             );
           })}
-          {label(right - 8, topY(i) - 5, 'ABCD'[i], ink, 'end')}
+          {label(right - 8, topY(i) - layer / 2 + 7, 'ABCD'[i], ink, 'end')}
         </g>
       ))}
       {state.intrusion &&

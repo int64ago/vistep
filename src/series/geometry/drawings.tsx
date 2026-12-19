@@ -153,21 +153,27 @@ const inversion: Drawing = (f) => {
     P: Point = [0.68, f.value],
     q = inverse(P, 1)!,
     m = coord(O, 47),
-    z = m([0, 0]);
+    z = m([0, 0]),
+    p = m(P),
+    image = m(q);
   return plate(
     f,
     <>
+      {/* Opposing guides keep the two labels legible even at a fixed point. */}
+      {line([105, p[1]], p, blue, 1, '3 5')}
+      {line(image, [249, image[1]], gold, 1, '3 5')}
       {ring(z, 47, faint)}
       {ring(m([1 / 1.36, 0]), 47 / 1.36, gold)}
       {line(m([0.68, -2.12]), m([0.68, 2.12]), blue, 2)}
       {line(z, m([P[0] * 1.12, P[1] * 1.12]), ink, 1, '4 3')}
-      {line(z, m(q), gold, 2.4)}
+      {line(z, image, gold, 2.4)}
       {dot(z, ink, 3)}
-      {dot(m(P), blue, 5)}
-      {dot(m(q), gold, 5)}
-      {tag([z[0] - 9, z[1] + 18], 'O')}
-      {tag([m(P)[0] - 9, Math.max(20, m(P)[1] - 7)], 'P', blue, 'end')}
-      {tag([m(q)[0] + 9, m(q)[1] - 6], 'P′', gold)}
+      {dot(p, blue, 5)}
+      {dot(image, gold, 5)}
+      {dot([z[0] - 22, z[1]], paper, 11)}
+      {tag([z[0] - 22, z[1] + 7], 'O', ink, 'middle')}
+      {tag([98, p[1] + 7], 'P', blue, 'end')}
+      {tag([256, image[1] + 7], 'P′', gold)}
     </>,
     `OP × OP′ = ${(Math.hypot(...P) * Math.hypot(...q)).toFixed(2)}`,
   );

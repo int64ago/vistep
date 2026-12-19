@@ -1,0 +1,44 @@
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/noto-sans-sc/wght.css';
+
+:root {
+  font-family: 'Manrope Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif;
+  font-synthesis: none;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  --surface: #f8f8f3;
+  --ink: #192f2e;
+  --muted: #586b65;
+  --line: #dbe1d9;
+  --accent: #126656;
+  --accent-soft: #e6eee6;
+  --copper: #ad582c;
+  --gutter: clamp(24px, 4.6vw, 72px);
+  --measure: 1440px;
+  --paper: #fcfcf8;
+  --blue: #3458e5;
+  --mono: 'Manrope Variable', 'Noto Sans SC Variable', sans-serif;
+  --radius-control: 12px;
+  --radius-panel: 20px;
+  --radius-stage: 26px;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --range-color: #6c8874;
+  --range-rest: rgb(108 136 116 / 0.19);
+  --segment-surface: #fffefa;
+  background: var(--surface);
+  color: var(--ink);
+}
+body {
+  background: var(--surface);
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  :root {
+    --gutter: clamp(16px, 5vw, 28px);
+  }
+}

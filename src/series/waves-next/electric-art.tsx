@@ -563,7 +563,7 @@ const common: Drawing = (f) => {
 
 const coax: Drawing = (f) => {
   const { w, h } = size(f);
-  const cx = f.narrow ? 115 : 177,
+  const cx = f.narrow ? 115 : 150,
     cy = f.narrow ? 102 : 168,
     u = f.narrow ? 12 : 17;
   const radius = f.value;
@@ -627,19 +627,25 @@ const coax: Drawing = (f) => {
 const guide: Drawing = (f) => {
   const { w, h } = size(f);
   const x = 34,
-    y = f.narrow ? 105 : 118,
+    y = f.narrow ? 60 : 70,
     bw = w - 68,
-    bh = f.narrow ? 106 : 130;
+    bh = f.narrow ? 90 : 120;
   const s = M.rectangularGuide(f.value);
   const phase = Math.PI * f.progress * 4;
+  const length = 2.1;
+  const amplitude = (az: number) => Math.exp(-s.decay * az);
   const value = (az: number, across: number) =>
-    Math.sin(Math.PI * across) * Math.exp(-s.decay * az) * Math.cos(phase - s.axialWavenumber * az);
+    Math.sin(Math.PI * across) * amplitude(az) * Math.cos(phase - s.axialWavenumber * az);
+  // At a zero crossing the instantaneous field can vanish everywhere.
+  // Plot the peak on the centerline at the same longitudinal scale.
+  const baseline = h - 84;
+  const peakHeight = baseline - (y + bh + 26);
   return (
     <>
       <rect x={x - 7} y={y - 8} width={bw + 14} height={bh + 16} rx="12" fill={deep} />
       {Array.from({ length: 22 }, (_, col) =>
         Array.from({ length: 10 }, (_, row) => {
-          const e = value((2.1 * (col + 0.5)) / 22, (row + 0.5) / 10);
+          const e = value((length * (col + 0.5)) / 22, (row + 0.5) / 10);
           return (
             <rect
               key={`${col}-${row}`}
@@ -655,6 +661,14 @@ const guide: Drawing = (f) => {
       )}
       {line(x, y, x + bw, y, mint, 2)}
       {line(x, y + bh, x + bw, y + bh, mint, 2)}
+      {line(x, baseline, x + bw, baseline)}
+      {line(x, baseline - peakHeight, x, baseline)}
+      {curve(
+        samples(61, (t) => x + bw * t),
+        samples(61, (t) => baseline - peakHeight * amplitude(length * t)),
+        teal,
+      )}
+      {label(f, x, h - 53, '中心线振幅', 'Peak field', teal)}
       {label(
         f,
         x,
@@ -666,13 +680,13 @@ const guide: Drawing = (f) => {
       {label(
         f,
         x,
-        y + bh + 51,
+        h - 23,
         s.propagates ? '向前传播' : f.value < 1 ? '沿程消退' : '轴向波数为零',
         s.propagates ? 'Propagating' : f.value < 1 ? 'Decaying' : 'At cutoff',
         teal,
       )}
-      {arrow(w - 97, y + bh + 45, w - 35, y + bh + 45, ink)}
-      {label(f, w - 34, y + bh + 76, '沿波导', 'Along the guide', ink, 'end', 17)}
+      {arrow(w - 97, h - 59, w - 35, h - 59, ink)}
+      {label(f, w - 34, h - 23, '轴向距离', 'Distance', ink, 'end', 17)}
     </>
   );
 };

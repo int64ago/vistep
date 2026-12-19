@@ -1,4 +1,3 @@
-import { useCompact } from './useCompact';
 import { useMemo } from 'react';
 import { t } from '../../i18n';
 import { distance, locate } from '../../models/gps';
@@ -18,7 +17,6 @@ const configurations = [
   ],
 ];
 export default function GpsGeometry({ progress }: { progress: number }) {
-  const compact = useCompact();
   const solutions = useMemo(
     () =>
       configurations.map((sats) =>
@@ -31,64 +29,55 @@ export default function GpsGeometry({ progress }: { progress: number }) {
       ),
     [],
   );
+  const visible = Math.min(36, 1 + Math.floor(progress * 36));
   return (
-    <div className="gps-geometry">
-      <svg
-        viewBox={compact ? '0 0 340 610' : '0 0 640 350'}
-        role="img"
-        aria-label={t('同等测距误差下，分散与集中信号源的定位结果')}
-      >
-        {configurations.map((sats, k) => (
-          <g
-            key={k}
-            transform={compact ? `translate(20,${45 + k * 280})` : `translate(${20 + k * 310},45)`}
-          >
-            <text x="150" y="-17" textAnchor="middle" fill="#97b1c4" fontSize="16">
-              {k === 0 ? t('分散分布') : t('集中分布')}
-            </text>
-            {sats.map((s, i) => (
-              <g key={i}>
-                <line
-                  x1={s[0]}
-                  y1={s[1]}
-                  x2="150"
-                  y2="110"
-                  stroke="#657e9b"
-                  strokeWidth="1"
-                  opacity=".4"
+    <div
+      className="gps-geometry"
+      role="img"
+      aria-label={t('同等测距误差下，分散与集中信号源的定位结果')}
+    >
+      {configurations.map((sats, k) => {
+        const sample = solutions[k].slice(0, visible);
+        const rms = Math.sqrt(
+          sample.reduce((n, p) => n + distance(p, target) ** 2, 0) / sample.length,
+        );
+        return (
+          <div key={k} className="gps-spread">
+            <b>
+              {k === 0 ? t('分散分布') : t('集中分布')} <span>RMS = {rms.toFixed(2)}</span>
+            </b>
+            <svg viewBox="0 0 300 220" aria-hidden="true">
+              {sats.map((s, i) => (
+                <g key={i}>
+                  <line
+                    x1={s[0]}
+                    y1={s[1]}
+                    x2={target[0]}
+                    y2={target[1]}
+                    stroke="#89a5bd"
+                    strokeWidth="1.6"
+                    opacity=".64"
+                  />
+                  <path d={`M${s[0] - 11} ${s[1]}h22`} stroke="#99c4df" strokeWidth="6" />
+                  <rect x={s[0] - 4} y={s[1] - 6} width="8" height="12" rx="2" fill="#d5e6ef" />
+                </g>
+              ))}
+              <circle cx={target[0]} cy={target[1]} r="8" fill="#6cb5ff" />
+              {sample.map((p, i) => (
+                <circle
+                  key={i}
+                  cx={target[0] + (p[0] - target[0]) * 12}
+                  cy={target[1] + (p[1] - target[1]) * 12}
+                  r="4"
+                  fill="#f5b974"
+                  opacity=".82"
                 />
-                <circle cx={s[0]} cy={s[1]} r="5" fill="#a2b7d2" />
-              </g>
-            ))}
-            <circle cx="150" cy="110" r="4" fill="#d5e3ed" />
-            {solutions[k].slice(0, Math.min(36, 1 + Math.floor(progress * 36))).map((p, i) => (
-              <circle
-                key={i}
-                cx={150 + (p[0] - 150) * 12}
-                cy={110 + (p[1] - 110) * 12}
-                r="2.5"
-                fill="#e5b782"
-                opacity=".7"
-              />
-            ))}
-            <text x="150" y="225" textAnchor="middle" fill="#afc1ce" fontSize="13">
-              RMS ={' '}
-              {Math.sqrt(
-                solutions[k].reduce((n, p) => n + distance(p, target) ** 2, 0) / 36,
-              ).toFixed(2)}
-            </text>
-          </g>
-        ))}
-        <text
-          x={compact ? 170 : 320}
-          y={compact ? 596 : 329}
-          fill="#839cb6"
-          textAnchor="middle"
-          fontSize="12"
-        >
-          {t('相同误差样本 · 位置偏差放大 12 倍')}
-        </text>
-      </svg>
+              ))}
+            </svg>
+          </div>
+        );
+      })}
+      <div className="gps-magnification">{t('相同误差样本 · 位置偏差放大 12 倍')}</div>
     </div>
   );
 }

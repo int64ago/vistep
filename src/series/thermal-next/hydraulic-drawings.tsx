@@ -25,6 +25,9 @@ import {
   vaneMomentum,
 } from '../../models/thermal-next/hydraulics';
 
+// Keep the last trickle distinct from an empty tank at two-decimal precision.
+const drainReading = (value: number) => (value > 0 && value < 0.01 ? '< 0.01' : value.toFixed(2));
+
 const drain: Drawing = (f) => {
   const { height, middle, left } = dimensions(f);
   const bottom = height - 76;
@@ -92,10 +95,10 @@ const drain: Drawing = (f) => {
       {!f.cover && (
         <>
           <Label x={tankX} y={34}>
-            {title(f, '水位差', 'Head')} · {model.head.toFixed(2)} m
+            {title(f, '水位差', 'Head')} · {drainReading(model.head)} m
           </Label>
           <Label x={outlet + 90} y={height - 18} anchor="end" color={aqua}>
-            {model.velocity.toFixed(2)} m/s
+            {drainReading(model.velocity)} m/s
           </Label>
           {f.chapter === 2 && (
             <Label x={tankX} y={height - 18} color={muted}>

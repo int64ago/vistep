@@ -3,9 +3,18 @@ import { Component, lazy, Suspense, type ComponentType, type ReactNode } from 'r
 import Showcase from './lab/Showcase';
 import { experimentLoaders, type ExperimentSlug } from '../data/experiments';
 import type { Film, FilmSelection, Soundtrack } from '../lib/film';
-const experiments = Object.fromEntries(
-  Object.entries(experimentLoaders).map(([slug, load]) => [slug, lazy<ComponentType>(load)]),
-);
+// A page mounts one scene. Keep its lazy component stable on re-render and
+// avoid allocating a React wrapper for every other catalog entry.
+type SceneComponent = ComponentType<{ variant?: string }>;
+const experiments = new Map<ExperimentSlug, SceneComponent>();
+function sceneFor(slug: ExperimentSlug): SceneComponent {
+  let scene = experiments.get(slug);
+  if (!scene) {
+    scene = lazy<ComponentType>(experimentLoaders[slug]);
+    experiments.set(slug, scene);
+  }
+  return scene;
+}
 class Boundary extends Component<
   {
     children: ReactNode;
@@ -45,7 +54,7 @@ export default function Experiment({
 }) {
   // The inline gate in Base.astro marked this browser; do not load an engine that cannot run.
   if (document.documentElement.hasAttribute('data-unsupported')) return null;
-  const Scene: ComponentType<{ variant?: string }> = experiments[slug];
+  const Scene = sceneFor(slug);
   return (
     <Boundary>
       <Suspense

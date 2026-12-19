@@ -1,106 +1,245 @@
 ---
+import type { Curriculum } from '../../data/curricula';
 interface Props {
-  compact?: boolean;
+  subject: Curriculum['subjectKey'];
 }
-const { compact = false } = Astro.props;
-const suffix = compact ? 'compact' : 'hero';
+const { subject } = Astro.props;
 ---
 
 <svg
-  class:list={['teaching-artwork', { 'is-compact': compact }]}
-  viewBox="0 0 460 330"
+  class="teaching-artwork"
+  viewBox="0 0 380 206"
+  width="380"
+  height="206"
   fill="none"
   aria-hidden="true"
+  stroke-linejoin="round"
+  stroke-linecap="round"
 >
-  <defs>
-    <linearGradient
-      id={`teaching-paper-${suffix}`}
-      x1="80"
-      y1="140"
-      x2="330"
-      y2="300"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop stop-color="#fffef6"></stop><stop offset="1" stop-color="#e2e8d9"></stop>
-    </linearGradient>
-    <linearGradient
-      id={`teaching-glass-${suffix}`}
-      x1="191"
-      y1="100"
-      x2="285"
-      y2="170"
-      gradientUnits="userSpaceOnUse"
-    >
-      <stop stop-color="#f4f9e9" stop-opacity=".85"></stop><stop
-        offset=".6"
-        stop-color="#bed5c3"
-        stop-opacity=".25"></stop><stop offset="1" stop-color="#96b4a0" stop-opacity=".65"></stop>
-    </linearGradient>
-    <radialGradient id={`teaching-cell-${suffix}`}>
-      <stop stop-color="#e7edc9"></stop><stop offset="1" stop-color="#b5cda5"></stop>
-    </radialGradient>
-  </defs>
-  <ellipse cx="230" cy="286" rx="172" ry="17" fill="#677c61" opacity=".08"></ellipse>
-  <path
-    d="M51 163Q135 139 230 169Q320 140 409 163L394 279Q309 256 230 286Q146 257 65 280Z"
-    fill="#b4c4ac"
-    opacity=".8"></path>
-  <path
-    d="M53 153Q136 129 230 160Q318 129 407 153L393 269Q310 247 230 278Q145 247 67 270Z"
-    fill={`url(#teaching-paper-${suffix})`}
-    stroke="#cad5bd"></path>
-  <path d="M230 160V278M58 160Q137 138 224 166M237 166Q319 139 401 160" stroke="#d2dbc5"></path>
-  <path
-    d="M85 233Q143 225 199 245M83 244Q140 237 177 248M263 246Q325 225 371 237M263 257Q313 240 347 248"
-    stroke="#b6c7aa"
-    stroke-width="3"
-    stroke-linecap="round"></path>
-  <path d="M301 254v33l10-7 9 7v-36" fill="#b1bf98"></path>
-  <!-- A connected pendulum, a glass vessel and a cell offer three reading paths. -->
-  <path d="M85 204H167M100 203V67H153" stroke="#748a73" stroke-width="7" stroke-linecap="round"
-  ></path>
-  <circle cx="145" cy="69" r="4" fill="#a7b79b"></circle>
-  <path d="M145 73 176 155" stroke="#778c74" stroke-width="1.8"></path>
-  <path d="M145 83V177M111 160Q145 186 179 160" stroke="#a2b59a" stroke-dasharray="3 6"></path>
-  <circle cx="179" cy="165" r="15" fill="#b3a37b" stroke="#8d8767"></circle>
-  <ellipse cx="175" cy="161" rx="5" ry="7" fill="#d5c9a6" opacity=".8"></ellipse>
-  <path
-    d="M222 75H251M225 76V116L197 180Q193 193 204 196H272Q283 193 279 180L248 116V76"
-    fill={`url(#teaching-glass-${suffix})`}
-    stroke="#8eab95"
-    stroke-width="1.7"
-    stroke-linejoin="round"></path>
-  <path d="M211 150H263L277 182Q279 191 270 192H206Q198 192 201 182Z" fill="#be9a61" opacity=".42"
-  ></path>
-  <ellipse cx="237" cy="150" rx="26" ry="5" fill="#dcc08a" opacity=".45"></ellipse>
-  <path
-    d="M230 86V116L207 173M265 175h9M258 160h10"
-    stroke="#edf2dc"
-    stroke-width="3"
-    stroke-linecap="round"></path>
-  <path
-    d="M332 94C371 87 398 119 390 151C384 184 351 207 324 190C297 176 288 151 298 126C306 107 315 98 332 94Z"
-    fill={`url(#teaching-cell-${suffix})`}
-    stroke="#8faa80"
-    stroke-width="2"></path>
-  <path
-    d="M334 103C365 97 388 123 381 150C376 177 352 196 328 182C306 169 298 149 308 129C315 112 322 106 334 103Z"
-    stroke="#9db98a"></path>
-  <ellipse
-    cx="345"
-    cy="143"
-    rx="23"
-    ry="27"
-    transform="rotate(24 345 143)"
-    fill="#d8d7b7"
-    stroke="#b7b68f"></ellipse>
-  <ellipse cx="352" cy="140" rx="9" ry="11" fill="#9fa18d" opacity=".65"></ellipse>
-  <g fill="#8da779" stroke="#739364" stroke-width="1.2">
-    <ellipse cx="327" cy="117" rx="9" ry="5" transform="rotate(-30 327 117)"></ellipse>
-    <ellipse cx="373" cy="133" rx="9" ry="5" transform="rotate(75 373 133)"></ellipse>
-    <ellipse cx="350" cy="178" rx="9" ry="5" transform="rotate(12 350 178)"></ellipse>
-    <ellipse cx="315" cy="155" rx="9" ry="5" transform="rotate(65 315 155)"></ellipse>
-  </g>
-  <path d="m321 118 9-4m41 13 3 11m-30 50 12 2m-43-39 4 10" stroke="#c8d8ad" stroke-width="1.3"
-  ></path>
+  {
+    subject === 'physics' && (
+      <>
+        <defs>
+          <linearGradient id="cart-paint" x2="0" y2="1">
+            <>
+              <stop stop-color="#55968c" />
+              <stop offset="1" stop-color="#26655f" />
+            </>
+          </linearGradient>
+          <linearGradient id="cart-weight">
+            <>
+              <stop stop-color="#a66332" />
+              <stop offset=".32" stop-color="#ecbb72" />
+              <stop offset="1" stop-color="#b2743f" />
+            </>
+          </linearGradient>
+          <radialGradient id="cart-wheel" cx=".37" cy=".32" r=".7">
+            <>
+              <stop stop-color="#68928c" />
+              <stop offset="1" stop-color="#254948" />
+            </>
+          </radialGradient>
+        </defs>
+        <ellipse cx="173" cy="169" rx="130" ry="6" fill="#284f4a" opacity=".07" />
+        <path
+          d="M56 131v32h12v-32m196 0v32h12v-32"
+          stroke="#76918b"
+          stroke-width="1.4"
+          fill="#b5c4b8"
+        />
+        <path d="M35 113h260v17H35z" fill="#d5b384" stroke="#9e7955" />
+        <path d="M35 113h260v4H35" fill="#f2d8ad" />
+        {Array.from({ length: 51 }, (_, i) => (
+          <path d={`M${40 + i * 5} 129v-${i % 5 ? 3 : 7}`} stroke="#785b38" opacity=".75" />
+        ))}
+        <path d="M278 126h23l15-35" stroke="#537473" stroke-width="6" />
+        <circle cx="316" cy="91" r="15" fill="#dee3d7" stroke="#426864" stroke-width="2" />
+        <>
+          <circle cx="316" cy="91" r="10" stroke="#7b9a92" />
+          <circle cx="316" cy="91" r="3" fill="#426864" />
+        </>
+        <path d="M190 76H316a15 15 0 0 1 15 15v50" stroke="#604934" stroke-width="1.6" />
+        <g stroke="#a36938">
+          <>
+            <path d="M327 144q0-7 4-7t4 7" />
+            <rect x="318" y="143" width="26" height="34" rx="3" fill="url(#cart-weight)" />
+            <path d="M318 151h26m-26 17h26" />
+          </>
+        </g>
+        <rect
+          x="76"
+          y="68"
+          width="118"
+          height="29"
+          rx="5"
+          fill="url(#cart-paint)"
+          stroke="#214e4b"
+          stroke-width="1.5"
+        />
+        <>
+          <path d="M77 73H193" stroke="#b5d5bf" />
+          <path d="M99 66v-12h71v12z" stroke="#a06b43" fill="url(#cart-weight)" />
+        </>
+        <rect x="94" y="64" width="81" height="5" rx="1" fill="#e0be89" stroke="#97673d" />
+        {[99, 170].map((x) => (
+          <g>
+            <circle cx={x} cy="99" r="14" fill="url(#cart-wheel)" />
+            <circle cx={x} cy="99" r="9.5" stroke="#bed0bf" />
+            <circle cx={x} cy="99" r="3" fill="#e8cc9d" />
+          </g>
+        ))}
+        <>
+          <path d="M106 36h110m-9-5 9 5-9 5" stroke="#276862" stroke-width="2.5" />
+          <path d="M81 87H40m7-4-7 4 7 4" stroke="#ad633c" stroke-width="2.2" />
+        </>
+      </>
+    )
+  }
+  {
+    subject === 'chemistry' && (
+      <>
+        <defs>
+          <linearGradient id="beaker">
+            <>
+              <stop stop-color="#8aafa6" stop-opacity=".4" />
+              <stop offset=".16" stop-color="#fff" stop-opacity=".9" />
+              <stop offset=".53" stop-color="#cadfd3" stop-opacity=".26" />
+              <stop offset="1" stop-color="#8baca8" stop-opacity=".63" />
+            </>
+          </linearGradient>
+          <linearGradient id="colloid">
+            <>
+              <stop stop-color="#df995c" />
+              <stop offset=".35" stop-color="#edb982" />
+              <stop offset="1" stop-color="#bf7840" />
+            </>
+          </linearGradient>
+        </defs>
+        {[105, 273].map((x, i) => (
+          <g transform={`translate(${x} 0)`}>
+            <ellipse cx="0" cy="172" rx="69" ry="7" fill="#204f4b" opacity=".09" />
+            <path
+              d="M-55 40Q-67 31-49 32q46-7 102 0v122q0 16-53 16t-53-16V44Z"
+              fill="url(#beaker)"
+              stroke="#648c88"
+              stroke-width="1.5"
+            />
+            <path
+              d="M-49 71v81q0 13 49 13t49-13V71Z"
+              fill={i ? 'url(#colloid)' : '#a7d4cc'}
+              opacity=".72"
+            />
+            <ellipse
+              cx="0"
+              cy="71"
+              rx="49"
+              ry="8"
+              fill={i ? '#efc698' : '#c8e3d9'}
+              stroke={i ? '#dca573' : '#90b9b1'}
+            />
+            <path d="M-56 33q51 15 109-1M-44 47v98" stroke="white" opacity=".78" stroke-width="3" />
+            <path d="M-56 34q52 16 109-2" stroke="#638e89" />
+            {Array.from({ length: 7 }, (_, j) => (
+              <path d={`M39 ${49 + j * 15}h-${j % 2 ? 7 : 12}`} stroke="#456e68" opacity=".7" />
+            ))}
+            <path d="M-70 109h17m106 0h21" stroke="#cf7239" stroke-width="2.5" />
+            <rect x="-84" y="103" width="18" height="12" rx="2" fill="#315e59" />
+            <path d="M-70 104v10" stroke="#96b5a8" />
+            {i === 1 && (
+              <>
+                <path d="M-49 109h98" stroke="#ffe39e" stroke-width="10" opacity=".45" />
+                <path d="M-49 109h98" stroke="#fffbd0" stroke-width="3" />
+                {Array.from({ length: 38 }, (_, j) => (
+                  <circle
+                    cx={-38 + ((j * 33.3) % 82)}
+                    cy={83 + ((j * 13.7) % 67)}
+                    r={1 + (j % 3) * 0.38}
+                    fill="#ffecb4"
+                    opacity=".75"
+                  />
+                ))}
+                {[-28, -9, 10, 34].map((dx, j) => (
+                  <g>
+                    <path
+                      d={`M${dx} 109l${[-8, 10, 16, -6][j]} ${j % 2 ? 27 : -22}`}
+                      stroke="#fff5ce"
+                      stroke-width="1.4"
+                    />
+                    <circle cx={dx} cy="109" r="3.6" fill="#fffcec" />
+                  </g>
+                ))}
+              </>
+            )}
+          </g>
+        ))}
+      </>
+    )
+  }
+  {
+    subject === 'biology' && (
+      <>
+        <defs>
+          <radialGradient id="vacuole" cx=".37" cy=".3" r=".77">
+            <>
+              <stop stop-color="#fbdfca" />
+              <stop offset="1" stop-color="#d69985" />
+            </>
+          </radialGradient>
+          <linearGradient id="cell-wall" x2=".3" y2="1">
+            <>
+              <stop stop-color="#bdd0a8" />
+              <stop offset="1" stop-color="#88ad89" />
+            </>
+          </linearGradient>
+        </defs>
+        {[99, 281].map((x, i) => (
+          <g transform={`translate(${x} 104)`}>
+            <ellipse cx="0" cy="70" rx="64" ry="5" fill="#375b3e" opacity=".08" />
+            <path
+              d="M-69-30Q-69-57-46-60L32-66Q66-68 67-40L70 26Q70 54 38 58L-36 63Q-68 66-68 38Z"
+              stroke="#4f7963"
+              stroke-width="1.6"
+              fill="url(#cell-wall)"
+            />
+            <path
+              d="M-62-30Q-62-49-44-52L32-58Q58-60 59-39L62 26Q62 47 38 50L-36 55Q-60 58-60 38Z"
+              fill="#edf1d8"
+              stroke="#678964"
+            />
+            <g transform={i ? 'scale(.69 .7)' : 'scale(1)'}>
+              <path
+                d="M-60-28Q-58-47-42-50L31-56Q55-57 57-36L60 25Q60 45 38 48L-36 53Q-58 56-58 36Z"
+                fill="#d4e2b4"
+                stroke="#598975"
+                stroke-width="2"
+              />
+              <path
+                d="M-43-15Q-44-35-15-37L20-40Q46-41 44-11L43 13Q42 34 12 34L-25 37Q-36 37-34 23Q-26 12-42 5Z"
+                fill="url(#vacuole)"
+                stroke="#b78170"
+                stroke-width="1.3"
+              />
+              <ellipse cx="-44" cy="18" rx="11" ry="12" fill="#8d9e89" stroke="#516e65" />
+              <circle cx="-46" cy="17" r="5" fill="#506f6d" />
+              {Array.from({ length: 26 }, (_, j) => (
+                <circle
+                  cx={-49 + ((j * 29) % 94)}
+                  cy={(j % 2 ? 1 : -1) * (42 + ((j * 13) % 6)) - (((j * 29) % 94) - 49) * 0.05}
+                  r={1 + (j % 3) * 0.4}
+                  fill="#74966a"
+                  opacity=".7"
+                />
+              ))}
+            </g>
+          </g>
+        ))}
+        <path d="M176 103h27m-8-5 8 5-8 5" stroke="#54796f" stroke-width="2.4" />
+        {[-1, 1].map((s) => (
+          <g transform={`translate(281 104) scale(1 ${s})`}>
+            <path d="M0 28v52m-5-9 5 9 5-9" stroke="#266c78" stroke-width="2.3" />
+          </g>
+        ))}
+      </>
+    )
+  }
 </svg>

@@ -1,8 +1,10 @@
-import { t } from '../../i18n';
+import { browserLocale, t } from '../../i18n';
 import { useCallback, useState, useRef, type PointerEvent } from 'react';
 import { Metric, Range, Segments, clamp } from '../lab/Controls';
 import SpatialCanvas, { THREE, type SpatialContext } from '../lab/SpatialCanvas';
 import { useShowcase, ramp, ease } from '../lab/FilmContext';
+import '../../styles/gps.css';
+import { useCompact } from '../lab/useCompact';
 import GpsGeometry from '../lab/GpsGeometry';
 import { gpsStoryTime } from '../../models/direction';
 import { distance, locate } from '../../models/gps';
@@ -19,9 +21,76 @@ const demoSatellites = [
   [320, 300, 180],
   [100, 310, 300],
 ];
+// Keep the same world coordinates for drawing and dragging. Move the camera
+// from the first signal to the entire range circle before admitting S2 and S3.
+function rangeView(watch: boolean, compact: boolean, time: number) {
+  const mix = (a: number[], b: number[], amount: number) =>
+    a.map((v, i) => v + (b[i] - v) * amount);
+  const signal = compact ? [112, 78, 246, 246] : [48, 77, 374, 195];
+  const first = compact ? [0, -8, 340, 340] : [-158, -13, 656, 345];
+  const all = compact ? [4, -90, 592, 592] : [-94, -20, 788, 436];
+  const box = watch
+    ? mix(mix(signal, first, ease(ramp(time, 0, 1.7))), all, ease(ramp(time, 5.2, 7)))
+    : [-22, -46, 684, 488];
+  return { box: box.join(' '), scale: compact ? box[2] / 282 : box[3] / 365 };
+}
+
+function Satellite({
+  x,
+  y,
+  scale,
+  index,
+  below = false,
+}: {
+  x: number;
+  y: number;
+  scale: number;
+  index: number;
+  below?: boolean;
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <circle r="26" fill="transparent" />
+      <g stroke="#274a59" strokeWidth="1.5">
+        <path d="M-18 0H18" />
+        {[-22, 9].map((left) => (
+          <g key={left}>
+            <rect x={left} y="-6" width="13" height="12" rx="1.5" fill="#466e85" />
+            <path
+              d={`M${left + 4.3} -5v10m4.4-10v10M${left + 1} 0h11`}
+              stroke="#b9d5e0"
+              strokeWidth=".8"
+            />
+          </g>
+        ))}
+        <rect x="-6" y="-9" width="12" height="18" rx="3" fill={colors[index]} />
+        <circle r="2.8" fill="#fffefa" />
+        <path d="M-5 10Q0 16 5 10" fill="#f8d899" />
+      </g>
+      <text
+        y={below ? 33 : -17}
+        textAnchor="middle"
+        fontSize="17"
+        fontWeight="700"
+        fill="#244553"
+        stroke="#f4f6f2"
+        strokeWidth="4"
+        paintOrder="stroke"
+      >
+        S{index + 1}
+      </text>
+    </g>
+  );
+}
+
 export default function Gps() {
   const demo = useShowcase();
   const storyTime = demo.watch ? gpsStoryTime(demo) : 0;
+  const compact = useCompact(),
+    english = browserLocale() === 'en';
+  const { box, scale } = rangeView(demo.watch, compact, storyTime);
+  const signal = (demo.chapterTime / 3) % 1;
+
   const shells = useRef<
     {
       group: THREE.Group;
@@ -61,6 +130,10 @@ export default function Gps() {
     target.map((v, i) => v + (i === 0 ? 10 : 5)),
   );
   const error = result ? distance(result.position, target) : null;
+  const visualBias = demo.watch
+    ? bias * (1 - ease(ramp(storyTime, 25, 29)))
+    : bias - (correct && result ? result.clock : 0);
+  const check = Math.min(2, Math.floor(demo.chapterProgress * 3));
   const setCoordinate = (index: number, axis: number, value: number) =>
     setSatellites((old) =>
       old.map((s, i) =>
@@ -225,7 +298,7 @@ export default function Gps() {
     [satellites, count, bias, correct],
   );
   return (
-    <div>
+    <div className="gps-lab">
       <div className="lab-toolbar">
         <h2>{t('距离相遇的地方，藏着你的位置。')}</h2>
         <div className="lab-actions">
@@ -259,38 +332,54 @@ export default function Gps() {
           ) : mode === '2d' ? (
             <svg
               className="gps-scene"
-              viewBox="0 0 640 410"
-              role="img"
-              aria-label={t('拖动卫星，观察距离圆与估计位置')}
+              viewBox={box}
+              role={demo.watch ? 'img' : 'group'}
+              aria-label={
+                demo.watch
+                  ? t(demo.chapters[demo.chapter]?.caption ?? '定位维度')
+                  : t('拖动卫星，观察距离圆与估计位置')
+              }
               onPointerMove={drag}
               onPointerUp={() => setDragged(-1)}
               onPointerCancel={() => setDragged(-1)}
             >
-              <defs>
-                <pattern id="gps-grid" width="25" height="25" patternUnits="userSpaceOnUse">
-                  <path d="M25 0H0V25" stroke="#dce5ef" strokeWidth=".6" />
-                </pattern>
-                <clipPath id="gps-clip">
-                  <rect width="640" height="410" />
-                </clipPath>
-              </defs>
-              <rect width="640" height="410" fill="url(#gps-grid)" />
-              <g clipPath="url(#gps-clip)">
+              <g>
                 {demo.watch && demo.chapter === 0 && (
-                  <>
+                  <g
+                    transform={`translate(${active[0][0]} ${active[0][1]}) rotate(${(Math.atan2(target[1] - active[0][1], target[0] - active[0][0]) * 180) / Math.PI})`}
+                  >
                     <path
-                      d="M170 160L300 210"
-                      stroke={colors[0]}
-                      strokeOpacity=".25"
-                      strokeDasharray="4 4"
+                      d={`M0 0H${ranges[0]}`}
+                      stroke="#7099a8"
+                      strokeWidth="1.5"
+                      strokeDasharray="5 5"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    <path
+                      d={`M0 0H${signal * ranges[0]}`}
+                      stroke="#147a73"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
                     />
                     <circle
-                      cx={170 + 130 * ((demo.chapterTime / 3) % 1)}
-                      cy={160 + 50 * ((demo.chapterTime / 3) % 1)}
-                      r="5"
-                      fill={colors[0]}
+                      cx={signal * ranges[0]}
+                      r={6 * scale}
+                      fill="#d98231"
+                      stroke="#fffefa"
+                      strokeWidth={2 * scale}
                     />
-                  </>
+                    <text
+                      x={ranges[0] / 2}
+                      y={-12 * scale}
+                      textAnchor="middle"
+                      fontSize={16 * scale}
+                      fontWeight="600"
+                      fill="#285454"
+                    >
+                      d = {ranges[0].toFixed(1)}
+                    </text>
+                  </g>
                 )}
                 {active.map((s, i) => (
                   <g key={i}>
@@ -298,65 +387,66 @@ export default function Gps() {
                       cx={s[0]}
                       cy={s[1]}
                       r={
-                        (ranges[i] - (correct && result ? result.clock : 0)) *
+                        Math.max(0, ranges[i] - (correct && result ? result.clock : 0)) *
                         (demo.watch ? ease(ramp(storyTime, [0, 7, 14][i], [0, 7, 14][i] + 2)) : 1)
                       }
                       fill={colors[i] + '08'}
                       stroke={colors[i]}
-                      strokeOpacity=".6"
-                      strokeWidth="1.5"
+                      strokeOpacity={demo.watch && demo.chapter === 4 && check !== i ? 0.42 : 0.92}
+                      strokeWidth={demo.watch && demo.chapter === 4 && check === i ? 3 : 2}
+                      vectorEffect="non-scaling-stroke"
                     />
                     <path
                       d={`M${s[0]} ${s[1]}L300 210`}
                       stroke={colors[i]}
-                      opacity={demo.watch && storyTime < 16 ? 0 : 0.3}
+                      opacity={demo.watch && storyTime < 16 ? 0 : 0.8}
+                      strokeWidth="1.5"
+                      vectorEffect="non-scaling-stroke"
                       strokeDasharray="4 4"
                     />
                   </g>
                 ))}
                 {(!demo.watch || demo.chapter === 0 || storyTime >= 16) && (
-                  <g>
-                    <circle cx="300" cy="210" r="12" fill="#2b73db22" />
-                    <circle cx="300" cy="210" r="5" fill="#347cdc" />
-                    <text x="312" y="231" fill="#5b81b3" fontSize="11">
-                      {demo.watch && demo.chapter !== 0 ? t('位置确定') : t('真实位置')}
-                    </text>
+                  <g transform={`translate(300 210) scale(${scale})`}>
+                    <circle r="15" fill="#2b73db22" />
+                    <circle r="7" fill="#216fc0" stroke="#fff" strokeWidth="2" />
+                    {demo.watch && demo.chapter === 0 && (
+                      <text
+                        x="30"
+                        y="36"
+                        textAnchor="end"
+                        fill="#225685"
+                        fontSize="17"
+                        fontWeight="600"
+                      >
+                        {t('真实位置')}
+                      </text>
+                    )}
                   </g>
                 )}
-                {result &&
-                  (!demo.watch || storyTime >= 16) &&
-                  Number.isFinite(result.position[0]) && (
-                    <g>
-                      <circle
-                        cx={result.position[0]}
-                        cy={result.position[1]}
-                        r="9"
-                        fill="none"
-                        stroke="#d9935d"
-                        strokeWidth="2"
-                      />
-                      <text
-                        x={result.position[0] + 13}
-                        y={result.position[1] - 15}
-                        fill="#bb8157"
-                        fontSize="11"
-                      >
-                        {demo.watch ? '' : t('计算位置')}
-                      </text>
-                    </g>
-                  )}
+                {result && !demo.watch && (
+                  <circle
+                    cx={result.position[0]}
+                    cy={result.position[1]}
+                    r={11 * scale}
+                    stroke="#b76929"
+                    strokeWidth="2.5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
                 {demo.watch &&
                   storyTime >= 9 &&
                   storyTime < 16 &&
                   [110, 210].map((y) => (
                     <g key={y} opacity={y === 110 ? 1 - ramp(storyTime, 14, 16) : 1}>
-                      <circle cx="300" cy={y} r="8" fill="#dda977" />
+                      <circle cx="300" cy={y} r={5 * scale} fill="#be6a20" />
                       <circle
                         cx="300"
                         cy={y}
-                        r="17"
+                        r={10 * scale}
                         fill="none"
-                        stroke="#dda977"
+                        stroke="#be6a20"
+                        vectorEffect="non-scaling-stroke"
                         strokeWidth="1.5"
                       />
                     </g>
@@ -370,7 +460,14 @@ export default function Gps() {
                     aria-label={
                       demo.watch ? t('信号源 S{0}', i + 1) : t('卫星 {0}，使用方向键移动', i + 1)
                     }
+                    onFocus={() => {
+                      if (!demo.watch) setSelected(i);
+                    }}
                     onKeyDown={(e) => {
+                      if (!demo.watch && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setSelected(i);
+                      }
                       if (!demo.watch && e.key.startsWith('Arrow')) {
                         e.preventDefault();
                         setCoordinate(
@@ -388,29 +485,16 @@ export default function Gps() {
                       e.currentTarget.setPointerCapture(e.pointerId);
                     }}
                   >
-                    <circle cx={s[0]} cy={s[1]} r="22" fill="transparent" />
-                    <rect
-                      x={s[0] - 7}
-                      y={s[1] - 9}
-                      width="14"
-                      height="18"
-                      rx="3"
-                      fill={colors[i]}
+                    <Satellite
+                      x={s[0]}
+                      y={s[1]}
+                      scale={scale}
+                      index={i}
+                      below={s[1] > 260 && s[1] < 345}
                     />
-                    <path
-                      d={`M${s[0] - 21} ${s[1]}h10m22 0h10`}
-                      stroke={colors[i]}
-                      strokeWidth="8"
-                    />
-                    <text x={s[0] - 8} y={s[1] - 22} fill={colors[i]} fontSize="11">
-                      S{i + 1}
-                    </text>
                   </g>
                 ))}
               </g>
-              <text x="22" y="389" fill="#8da0b8" fontSize="11">
-                {demo.watch ? '' : t('拖动信号源 · 教学坐标')}
-              </text>
             </svg>
           ) : (
             <div className="dimension-stage">
@@ -421,30 +505,60 @@ export default function Gps() {
                 frame={({ group }) => {
                   if (demo.watch)
                     group.rotation.y = Math.sin(Math.max(0, storyTime - 22) / 10) * 0.22;
-                  const visualBias = demo.watch
-                    ? bias * (1 - ease(ramp(storyTime, 25, 29)))
-                    : bias - (correct && result ? result.clock : 0);
                   shells.current.forEach((s) =>
                     s.group.scale.setScalar((s.range + visualBias) / 130),
                   );
                   if (solutionMarker.current)
-                    solutionMarker.current.visible = !demo.watch || storyTime >= 29;
+                    solutionMarker.current.visible = !demo.watch || !correct || storyTime >= 29;
                 }}
                 label={t('四个卫星的距离球面与定位点')}
                 dark
                 fallback={
                   <GpsFlat
                     satellites={satellites.slice(0, count)}
-                    bias={
-                      demo.watch
-                        ? bias * (1 - ease(ramp(storyTime, 25, 29)))
-                        : bias - (correct && result ? result.clock : 0)
+                    bias={visualBias}
+                    result={
+                      !demo.watch || !correct || storyTime >= 29 ? result?.position : undefined
                     }
-                    result={result?.position}
                   />
                 }
               />
               <span className="dimension-overlay">{t('距离球面 / 拖动旋转')}</span>
+            </div>
+          )}
+          {demo.watch && demo.chapter !== 9 && (
+            <div className="gps-evidence">
+              {demo.chapter === 0 ? (
+                'd = c × Δt'
+              ) : demo.chapter === 1 ? (
+                'S1 · r = ' + ranges[0].toFixed(1)
+              ) : demo.chapter === 2 || (demo.chapter === 3 && storyTime < 16) ? (
+                active.map((_, i) => 'S' + (i + 1)).join(' + ')
+              ) : demo.chapter === 3 ? (
+                t('位置确定')
+              ) : demo.chapter === 4 && result ? (
+                `S${check + 1} · ${distance(active[check], result.position).toFixed(1)} − ${ranges[check].toFixed(1)} = ${Math.abs(distance(active[check], result.position) - ranges[check]).toFixed(2)}`
+              ) : demo.chapter === 7 ? (
+                'x, y, z, c × Δt'
+              ) : demo.chapter === 6 || demo.chapter === 8 ? (
+                <>
+                  {english ? 'Range bias' : '测距偏差'}{' '}
+                  <strong>
+                    {visualBias >= 0.05 ? '+' : ''}
+                    {visualBias.toFixed(1)}
+                  </strong>
+                </>
+              ) : (
+                <>
+                  {t('位置误差')} <strong>{error?.toFixed(2) ?? '—'}</strong>
+                </>
+              )}
+            </div>
+          )}
+          {!demo.watch && mode === '2d' && (
+            <div className="gps-legend">
+              <span>{t('真实位置')}</span>
+              {result && <span>{t('计算位置')}</span>}
             </div>
           )}
         </div>
@@ -554,6 +668,8 @@ function GpsFlat({
     minY = Math.min(...circles.map((c) => c.p[1] - c.r)) - 30,
     maxY = Math.max(...circles.map((c) => c.p[1] + c.r)) + 30;
   const solution = result ? project(result) : null;
+  const compact = useCompact();
+  const scale = compact ? Math.max((maxX - minX) / 278, (maxY - minY) / 245) : (maxY - minY) / 350;
   return (
     <svg
       viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`}
@@ -568,32 +684,56 @@ function GpsFlat({
             r={c.r}
             stroke={colors[i]}
             fill="none"
-            opacity=".35"
+            opacity=".76"
             strokeWidth="1.5"
+            vectorEffect="non-scaling-stroke"
           />
           <ellipse
             cx={c.p[0]}
             cy={c.p[1]}
             rx={c.r}
-            ry={c.r * 0.25}
+            ry={c.r * 0.5}
             stroke={colors[i]}
             fill="none"
-            opacity=".35"
-            strokeWidth="1.5"
+            opacity=".45"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
           />
-          <path d={`M${c.p[0]} ${c.p[1]}L0 0`} stroke={colors[i]} strokeDasharray="4 6" />
-          <rect x={c.p[0] - 6} y={c.p[1] - 6} width="12" height="12" fill={colors[i]} />
+          <path
+            d={`M${c.p[0]} ${c.p[1]}L0 0`}
+            stroke={colors[i]}
+            strokeDasharray="4 4"
+            vectorEffect="non-scaling-stroke"
+          />
         </g>
       ))}
-      <circle r="6" fill="#78bdfd" />
+      {circles.map((c, i) => (
+        <g key={i} transform={`translate(${c.p[0]} ${c.p[1]}) scale(${scale})`}>
+          <circle r="5" fill={colors[i]} stroke="#e4edfa" strokeWidth="1.3" />
+          <text
+            y="-11"
+            fill="#f5fcff"
+            fontSize="17"
+            fontWeight="600"
+            textAnchor="middle"
+            stroke="#111b2d"
+            paintOrder="stroke"
+            strokeWidth="3"
+          >
+            S{i + 1}
+          </text>
+        </g>
+      ))}
+      <circle r={5 * scale} fill="#78bdfd" stroke="#f9feff" strokeWidth={1.5 * scale} />
       {solution && (
         <circle
           cx={solution[0]}
           cy={solution[1]}
-          r="10"
+          r={9 * scale}
           fill="none"
           stroke="#f1b978"
           strokeWidth="2"
+          vectorEffect="non-scaling-stroke"
         />
       )}
     </svg>

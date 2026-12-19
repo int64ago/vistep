@@ -367,21 +367,24 @@ const projective: Drawing = (f) => {
     <>
       {stroke(pt([-1.43, 1]), pt([1.43, 1]), blue, 2.1)}
       {stroke(pt(points[0]), pt(points[1]), gold, 2.5)}
-      {projectiveMarks.map((x, i) => (
-        <g key={x}>
-          {stroke(pt([0, 0]), pt(targets[i]), colors[i], 1.1, '4 4')}
-          {bead(pt([x, 1]), colors[i], 5)}
-          {bead(pt(targets[i]), colors[i], 5)}
-          {!f.cover &&
-            label(
-              [pt([x, 1])[0], pt([x, 1])[1] + 24],
-              'ABCD'[i],
-              'middle',
-              colors[i],
-              f.narrow ? 21 : 17,
-            )}
-        </g>
-      ))}
+      {projectiveMarks.map((x, i) => {
+        const target = pt(targets[i]);
+        return (
+          <g key={x}>
+            {stroke(pt([0, 0]), target, colors[i], 1.1, '4 4')}
+            {bead(pt([x, 1]), colors[i], 5)}
+            {bead(target, colors[i], 5)}
+            {!f.cover &&
+              label(
+                [target[0], target[1] - 12],
+                'ABCD'[i],
+                'middle',
+                colors[i],
+                f.narrow ? 21 : 17,
+              )}
+          </g>
+        );
+      })}
       {bead(pt([0, 0]), ink, 6)}
       {readout(
         f,

@@ -1,0 +1,97 @@
+---
+import narration from '../../data/narration.json';
+import type { Topic } from '../../data/topics';
+import { filmDuration, type filmWindow } from '../../lib/film';
+import { translate, type Locale } from '../../i18n';
+interface Props {
+  topic: Topic;
+  locale: Locale;
+  window: ReturnType<typeof filmWindow>;
+}
+const { topic, locale, window: selection } = Astro.props;
+const tr = (s: string) => translate(s, locale);
+const cues = narration[topic.slug as keyof typeof narration].cues.filter(
+  (cue) => cue.chapterAt >= selection.start && cue.chapterAt < selection.end,
+);
+---
+
+<section class="lesson-library" aria-label={locale === 'zh' ? '阅读与回看' : 'Read and revisit'}>
+  <details class="lesson-transcript" id="transcript">
+    <summary>
+      <span>{tr('分段讲解')}</span>
+      <span
+        >{
+          locale === 'zh'
+            ? `${cues.length} 段 · 点击时间回看`
+            : `${cues.length} parts · Jump to a time`
+        }</span
+      >
+      <i aria-hidden="true"></i>
+    </summary>
+    <ol>
+      {
+        cues.map((cue, i) => (
+          <li>
+            <a href={`#t=${cue.chapterAt}`} data-film-seek data-cue={i + selection.firstIndex}>
+              <time>{filmDuration(cue.chapterAt - selection.start)}</time>
+              {locale === 'zh' ? cue.title : cue.titleEn}
+            </a>
+            <p>{cue[locale]}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </details>
+  <details class="lesson-notes" id="notes">
+    <summary
+      ><span>{tr('深入了解')}</span><span>{tr('模型、公式与资料来源')}</span><i aria-hidden="true"
+      ></i></summary
+    >
+    <div class="lesson-reading">
+      <nav class="reading-nav" aria-label={tr('专题目录')}>
+        <a href="#experiment">{tr('↑ 回到实验')}</a>
+        <a href="#understand">{tr('从现象到原理')}</a>
+        <a href="#try">{tr('再试一个问题')}</a>
+        <a href="#deeper">{tr('深入一点')}</a>
+        <a href="#sources">{tr('资料与来源')}</a>
+      </nav>
+      <article class="prose">
+        <slot />
+        <section class="source-box" id="sources">
+          <h3>{tr('继续阅读 · 资料与来源')}</h3>
+          {
+            topic.sources.map((source) => (
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.title} <span aria-hidden="true">↗</span>
+              </a>
+            ))
+          }
+        </section>
+      </article>
+    </div>
+  </details>
+</section>
+<script>
+  // Observe chapter boundaries only. A long transcript does not need frame updates.
+  const transcript = document.querySelector<HTMLDetailsElement>('.lesson-transcript')!;
+  const cues = transcript.querySelectorAll<HTMLAnchorElement>('[data-cue]');
+  const stage = document.getElementById('experiment')!;
+  const update = () => {
+    const chapter = stage.querySelector<HTMLElement>('.showcase')?.dataset.chapter;
+    for (const cue of cues) {
+      if (cue.dataset.cue === chapter) cue.setAttribute('aria-current', 'step');
+      else cue.removeAttribute('aria-current');
+    }
+  };
+  const observer = new MutationObserver(bind);
+  function bind() {
+    observer.disconnect();
+    if (!transcript.open) return;
+    const player = stage.querySelector('.showcase');
+    if (player) observer.observe(player, { attributeFilter: ['data-chapter'] });
+    else observer.observe(stage, { childList: true, subtree: true });
+    update();
+  }
+  transcript.addEventListener('toggle', bind);
+  bind();
+</script>

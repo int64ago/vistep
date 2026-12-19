@@ -4,12 +4,11 @@ import { islandDictionary } from '../../i18n/server/island-dictionary';
 import BrandMorph from '../../components/BrandMorph';
 import HomeObject from '../../components/HomeObject';
 import EnglishHomeObject from '../../components/english/HomeObject';
-import CoverArt from '../../components/CoverArt.astro';
-import TopicCover from '../../components/TopicCover.astro';
+import '../../styles/home.css';
+import { topics } from '../../data/topics';
 import DiscoveryCatalog from '../DiscoveryCatalog.astro';
-import { translate, localPath, type Locale } from '../../i18n';
+import { localPath, type Locale } from '../../i18n';
 const { locale = 'zh' } = Astro.props as { locale?: Locale };
-const tr = (s: string) => translate(s, locale);
 const href = (p: string) => localPath(p, locale);
 ---
 
@@ -18,34 +17,52 @@ const href = (p: string) => localPath(p, locale);
     <section class="opening">
       <div class="opening-copy">
         <p class="edition-label">
-          <span class="tiny-cross" aria-hidden="true">+</span>
-          {tr('给好奇心，一个看得见的答案。')}
+          <svg
+            width="35"
+            height="16"
+            viewBox="0 0 35 16"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"><path d="M1 8h7m20 0h6M12 12l5-8m1 8 5-8"></path></svg
+          >
+          {locale === 'zh' ? '互动原理图鉴' : 'Interactive field guide'}
         </p>
         <BrandMorph locale={locale} client:load />
         <p class="opening-description">
-          {tr('一束光怎样变成字？一个齿轮怎样改变力？')}<br class="desktop-br" />{
-            tr('拆开熟悉的事物，看见那些正在发生的过程。')
-          }
+          {locale === 'zh' ? '一束光，怎样在纸上留下一个字？' : 'How can light print a letter?'}
         </p>
-        <a href={href('/explore/printer/')} class="editorial-cta"
-          >{tr('从一台打印机开始')} <span aria-hidden="true">↗</span></a
-        >
+        <div class="opening-actions">
+          <a href={href('/explore/printer/')} class="editorial-cta">
+            {locale === 'zh' ? '拆开激光打印机' : 'Inside a printer'}
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg
+            >
+          </a>
+          <a href="#collection" class="opening-directory">
+            {locale === 'zh' ? `探索 ${topics.length} 篇` : `All ${topics.length} topics`}
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
       </div>
       {
         locale === 'en' ? (
           <EnglishHomeObject dictionary={islandDictionary('home')} client:only="react">
             <div slot="fallback" class="opening-object home-object-placeholder" aria-hidden="true">
-              <CoverArt>
-                <TopicCover slug="printer" color="#8da486" />
-              </CoverArt>
+              <img src="/covers/printer.png" width="800" height="460" alt="" decoding="async" />
             </div>
           </EnglishHomeObject>
         ) : (
           <HomeObject client:only="react">
             <div slot="fallback" class="opening-object home-object-placeholder" aria-hidden="true">
-              <CoverArt>
-                <TopicCover slug="printer" color="#8da486" />
-              </CoverArt>
+              <img src="/covers/printer.png" width="800" height="460" alt="" decoding="async" />
             </div>
           </HomeObject>
         )
@@ -68,14 +85,13 @@ const href = (p: string) => localPath(p, locale);
         }
         .brand-opening .brand-meaning {
           visibility: visible;
+          pointer-events: none;
+        }
+        .brand-meaning svg {
+          display: none;
         }
       </style></noscript
     >
     <DiscoveryCatalog locale={locale} />
-    <section class="closing-note">
-      <span class="tiny-cross" aria-hidden="true">+</span><p>
-        {tr('理解世界，从看清一步开始。')}
-      </p><span>VISUALIZE EVERY STEP</span>
-    </section>
   </main>
 </Base>

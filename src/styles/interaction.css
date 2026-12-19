@@ -48,19 +48,6 @@ summary:focus-visible {
   transform: scale(0.975);
   transition-duration: 100ms;
 }
-.editorial-cta span,
-.index-arrow,
-.wide-cta > span {
-  transition: transform 450ms var(--ease-settle);
-}
-.study-visual,
-.index-illustration,
-.related-card {
-  transition:
-    box-shadow 450ms ease,
-    background 350ms ease,
-    border-color 350ms ease;
-}
 .studio-canvas,
 .canvas-host > [role='img'] {
   cursor: grab;
@@ -251,9 +238,6 @@ summary:focus-visible {
   .editorial-cta:hover {
     box-shadow: 0 8px 24px #283f351a;
   }
-  .editorial-cta:hover span {
-    transform: translate(2px, -2px);
-  }
   .object-toggle:hover,
   .btn:hover:not(:disabled) {
     box-shadow: 0 4px 14px #26372d08;
@@ -264,19 +248,6 @@ summary:focus-visible {
   .transport-play:hover {
     background: #607f64;
     box-shadow: 0 4px 18px #35553a1a;
-  }
-  .study-card:hover .study-visual {
-    box-shadow: 0 12px 32px #37492c0c;
-  }
-  .index-entry:hover .index-arrow {
-    transform: translate(2px, -2px);
-  }
-  .wide-study:hover .wide-cta > span {
-    transform: translateX(4px);
-  }
-  .related-card:hover {
-    box-shadow: 0 6px 24px #3b502906;
-    background: #fcfdf9;
   }
   .control input[type='range']:hover::-webkit-slider-thumb {
     box-shadow:

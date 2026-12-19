@@ -22,19 +22,25 @@ flowchart LR
 
 | Location                                                          | Responsibility                                                                                                          |
 | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `src/layouts/Base.astro`, `src/components/SiteHeader.astro`       | Shared page shell, metadata, navigation and language switch                                                             |
 | `src/data/topics.ts`                                              | Topic identity, descriptions, related topics and technical sources                                                      |
 | `src/content/`, `src/content/en/`                                 | Prerendered MDX articles                                                                                                |
 | `src/data/discovery-metadata.ts`                                  | Single bilingual category taxonomy, editorial starting ages and bilingual search aliases                                |
-| `src/components/DiscoveryCatalog.astro`, `src/lib/discovery.ts`   | Static complete catalog, progressive search/filtering, URL state and return-position recovery                           |
-| `src/data/experiments.ts`                                         | Explicit dynamic imports; keeps experiment engines off the homepage                                                     |
-| `src/i18n/english.ts`, `src/components/english/`                  | Registers the English dictionary; only English islands and the server import it, so Chinese pages never download it     |
-| `src/components/covers/`, `TopicCover.astro`, `ObjectCover.astro` | Scene artwork shared by catalog, homepage fallback and social compositions; entry points choose the appropriate framing |
-| `src/components/CoverArt.astro`, `src/lib/svg-cover.ts`           | Rounds served cover geometry to sub-pixel precision; raster covers are encoded with `src/lib/png.ts`                    |
-| `src/data/raster-covers.ts`, `src/pages/covers/[slug].png.ts`     | Renders selected detailed covers from the same SVG geometry as 800×460 PNG assets for lazy catalog loading              |
+| `src/components/DiscoveryCatalog.astro`, `src/lib/discovery.ts`   | Static topic index, card batches, filter URLs and history restoration                                                   |
+| `src/pages/catalog.json.ts`                                       | Optional bilingual search index                                                                                         |
+| `src/components/HomeObject.tsx`, `src/lib/print-preview.ts`       | Six printing stages shared by the 3D preview and its cross section                                                      |
+| `src/components/pages/LessonPage.astro`, `src/components/lesson/` | Lesson heading, experiment, transcript, article, sources and related topics                                             |
+| `src/data/curricula.ts`, `src/components/teaching/`               | Textbook order, book and section navigation, lesson context and playback selection                                      |
+| `src/data/experiments.ts`, `src/components/Experiment.tsx`        | Explicit dynamic imports with a lazy React component created for the requested scene                                    |
+| `src/i18n/server/island-dictionary.ts`, `src/components/english/` | Selects translations for each English island at build time                                                              |
+| `src/components/covers/`, `TopicCover.astro`, `ObjectCover.astro` | Scene artwork shared by catalog, homepage fallback and social compositions. Entry points choose the appropriate framing |
+| `src/lib/svg-cover.ts`, `src/lib/png.ts`                          | Sampled curve simplification, coordinate rounding and embedded raster layers                                            |
+| `src/data/raster-covers.ts`, `src/pages/covers/[slug].png.ts`     | Renders each topic's SVG as an 800×460 PNG for the catalog                                                              |
 | `src/data/narration.json`                                         | Bilingual chapter writing and production timing                                                                         |
 | `src/data/film-timeline.json`, `audio-tracks.json`                | Generated publishing metadata; Astro passes only the current film and language track into the client island             |
 | `src/data/audio-manifest.json`                                    | Full recording provenance and measured cue boundaries                                                                   |
-| `src/components/lab/Showcase.tsx`                                 | Playback, seeking, chapters, visibility and exploration mode                                                            |
+| `src/components/lab/Showcase.tsx`, `FilmControls.tsx`             | Playback clock, exploration mode, captions, keyboard seeking and chapter navigation                                     |
+| `src/components/lab/useNarration.ts`, `useFilmLinks.ts`           | Audio playback and recovery, timestamp links and playback state across languages                                        |
 | `src/components/experiments/`                                     | Independent scene compositions and chapter directors                                                                    |
 | `src/components/three/`                                           | Procedural geometry, cameras, materials and 2D alternatives                                                             |
 | `src/models/`, `src/workers/`                                     | Testable calculations and expensive background work                                                                     |
@@ -43,17 +49,25 @@ flowchart LR
 
 `drafts/` is an optional workspace created by `pnpm scene:new`; it is not a prerequisite for scene production and does not generate public routes. Complete registration and content integration are still required. See the [production guide](creating-a-scene.md).
 
-Scene styles migrate gradually. Printer, Network and Pendulum import their own composition, exploration and film rules from `printer.css`, `network.css` and `pendulum.css`, in the earlier editorial → interaction → showcase → longform order. Their detailed surface, journey and trace styles load afterward. Shared controls and mixed selectors remain in the global stylesheets; other legacy scenes have not all been separated. Continue extraction scene by scene, checking the cascade, both playback modes and mobile layouts.
+Under `src/styles/`, `foundations.css` defines shared typography and colors. `navigation.css`, `home.css` and `discovery.css` cover the header, opening and catalog. `lesson.css` handles reading and `player.css` handles player controls. `teaching.css` and `teaching-lesson.css` separate the textbook directories from individual lesson context. Scene layouts still combine shared rules in `editorial.css` and `showcase.css` with per-scene files such as `printer.css`, `network.css` and `pendulum.css`.
+
+## Browsing and lesson scope
+
+Astro renders the first 12 cards and a complete, categorized list of topic links. `discovery-controller.ts` uses that list for filters and bilingual name search. Text queries fetch extra keywords and descriptions from `/catalog.json`. If the request fails, local search and filters still work. The opening image reuses the printer card's `/covers/printer.png`. The 3D preview loads when the figure enters view, with a 2D cross section shown during loading or on failure.
+
+Textbook directories keep every volume and lesson linked in HTML. `src/components/teaching/guide.ts` follows the current section and searches across volumes by terms or exact printed page. The URL stores the query in `?q=` and the location in the fragment. Local storage remembers the last lesson opened per subject.
+
+The player, transcript and JSON-LD share the lesson's `filmWindow`. Elapsed time starts at zero for the lesson. Transcript links and `hasPart` URLs use absolute `#t=` timestamps in the original film. Selecting a transcript timestamp pauses the film at that frame. The `LearningResource` lists only the selected chapters and their combined `timeRequired`. The linked `AudioObject` retains the full MP3 duration and transcript.
 
 ## Time and lifecycle
 
-`FilmContext.ts` contains the shared director contract without importing the player or collection metadata. Scene renderers import this lightweight module. The lesson island receives only its current film and language soundtrack from Astro; the homepage does not import the collection timeline. `SpatialCanvas` redraws after model, camera, visibility or size changes and schedules camera settling only while visible.
+`FilmContext.ts` lets scenes read the shared clock without importing the player or collection metadata. Returning from exploration restores the previous playback state. Playback pauses offscreen and in background tabs. Reduced motion disables automatic playback. Once the player loads, the duration in the title bar doubles as a play, pause and replay button. It shares state with the main controls and stays clear of diagrams and captions.
 
-Narration defaults on and makes audio time authoritative; buffering pauses visual progress. A manual sound choice persists in local storage, with compatibility for the earlier session preference. If storage is unavailable, the initial preference remains on. When the browser refuses autoplay, a prominent offer appears on the stage to start the voice from the current moment; the silent film keeps running, and dismissing the offer leaves a quiet status line. Recording failures leave the silent film running with a retry control. A 12-second active playback stall falls back to the silent clock without changing the saved sound preference. Blob fallback requests also have a 12-second deadline and abort on failure/navigation; retry uses the latest silent-film time. Its shared clock advances without sound. Playback pauses offscreen and in background tabs. Explicit language routes never silently change language. See [language selection](localization-and-seo.md).
+Narration defaults on. The audio clock drives the picture, so buffering or an external audio pause stops playback. Manual sound preferences persist in local storage, with support for the earlier session preference. If autoplay is blocked, the film continues silently and **Listen** in the control bar starts narration at the current frame. Dismissing the prompt leaves the sound button available. If loading fails or playback stalls for 12 seconds, the silent clock takes over. Retrying starts at the current frame. Blob requests also time out after 12 seconds and abort on navigation. See [language selection](localization-and-seo.md).
 
 Directors use chapter-relative progress, not hard-coded positions in an old short film. Measured narration windows can change without breaking shot selection. Seeking rebuilds history-dependent simulations with fixed time steps. The teaching Transformer reconstructs the requested training step in its Worker and freezes weights during generation.
 
-Three.js scenes dispose geometries, materials, textures, controls and renderers. Workers terminate and audio resources release on unmount. Frame scheduling targets are ceilings, not measured performance guarantees; real-device claims require recorded hardware and conditions.
+`SpatialCanvas` redraws on model, camera, visibility or size changes. Three.js `Studio.tsx` stops scheduling frames when a film pauses. A seek, prop change, resize or return to view requests a fresh frame. Playback and exploration keep the loop running while visible. Unmounting releases Three.js resources, Workers and audio. Frame scheduling targets are ceilings. Real-device claims require recorded hardware and conditions.
 
 ## Browser support
 

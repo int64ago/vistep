@@ -578,6 +578,7 @@ const centers: Drawing = (f) => {
     margin = f.narrow ? 29 : 50,
     axisY = f.narrow ? 141 : 170;
   const x = (v: number) => margin + ((w - 2 * margin) * v) / 24;
+  const radius = Math.min(8, (x(1) - x(0) - 2.5) / 2);
   const bw = (w - 2 * margin) / 7;
   const ranks = new Map<number, number>();
   return (
@@ -586,13 +587,14 @@ const centers: Drawing = (f) => {
       {m.sequence(7).map((i) => (
         <g key={i}>
           {line(x(i * 4), axisY, x(i * 4), axisY + 6)}
-          {txt(x(i * 4), axisY + 25, i * 4, { size: 19 })}
+          {txt(x(i * 4), axisY + 34, i * 4, { size: 19 })}
         </g>
       ))}
       {a.values.map((v, i) => {
         const rank = ranks.get(v) ?? 0;
         ranks.set(v, rank + 1);
-        return <g key={i}>{dot(x(v), axisY - 10 - rank * 18, 8, i === 6 ? gold : teal, ink)}</g>;
+        const y = axisY - radius - 2 - rank * (2 * radius + 3);
+        return <g key={i}>{dot(x(v), y, radius, i === 6 ? gold : teal, ink)}</g>;
       })}
       <path d={'M ' + x(a.mean) + ' ' + (axisY + 1) + ' l -8 13 h 16 Z'} fill={rust} />
       {txt(w / 2, 37, l(f, '平均数  ', 'Mean  ') + fmt(a.mean), { weight: 700, fill: rust })}
@@ -693,8 +695,9 @@ const lorenz: Drawing = (f) => {
   const x = (u: number) => left + side * u,
     y = (u: number) => base - side * u;
   const points = a.cumulative.map((v, i) => x(i / 5) + ',' + y(v)).join(' ');
-  const barLeft = x(1) + (f.narrow ? 26 : 51),
-    ww = w - barLeft - (f.narrow ? 25 : 39);
+  const barLeft = x(1) + (f.narrow ? 20 : 51),
+    right = w - (f.narrow ? 15 : 39),
+    ww = right - barLeft - 54;
   return (
     <>
       {line(x(0), y(0), x(1), y(0))}
@@ -708,14 +711,14 @@ const lorenz: Drawing = (f) => {
       {txt(x(0), base + 23, '0', { size: 19 })}
       {txt(x(1), base + 23, '100%', { size: 19 })}
       {txt(x(0), y(1) - 9, '100%', { size: 19 })}
-      {txt(barLeft + ww / 2, y(1) - 9, l(f, '持有量', 'Holdings'), { size: 19 })}
+      {txt((barLeft + right) / 2, y(1) - 9, l(f, '持有量', 'Holdings'), { size: 19 })}
       {a.amounts.map((v, i) => {
         const yy = y(1) + (i * side) / 5 + 6;
         return (
           <g key={i}>
             {rect(barLeft, yy, ww, side / 6, soft, 4)}
             {rect(barLeft, yy, (ww * v) / 50, side / 6, i === 4 ? gold : teal, 4)}
-            {txt(barLeft + ww - 4, yy + side / 9 + 2, fmt(v), { anchor: 'end', size: 19 })}
+            {txt(right, yy + side / 9 + 2, fmt(v), { anchor: 'end', size: 19 })}
           </g>
         );
       })}

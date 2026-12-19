@@ -121,6 +121,14 @@ export const weightedBooking: Drawing = (frame) => {
           )}
         </g>
       ))}
+      {frame.chapter === 1 && prefix > 0 && (
+        <path
+          d={`M ${px(jobs[prefix - 1].start)} 34 V ${py(prefix - 1) - 15}`}
+          stroke={rust}
+          strokeDasharray="4 5"
+          strokeWidth="2.5"
+        />
+      )}
       {jobs.map(({ start, end, payoff }, i) => {
         const cx = (px(start) + px(end)) / 2,
           active = choice.includes(i),
@@ -143,14 +151,6 @@ export const weightedBooking: Drawing = (frame) => {
           </g>
         );
       })}
-      {frame.chapter === 1 && prefix > 0 && (
-        <path
-          d={`M ${px(jobs[prefix - 1].start)} 34 V ${py(prefix - 1) - 15}`}
-          stroke={rust}
-          strokeDasharray="4 5"
-          strokeWidth="2.5"
-        />
-      )}
       {!frame.cover && (
         <Word x={x} y={frame.narrow ? 281 : 325} size={18}>
           {frame.chapter === 2
@@ -386,7 +386,7 @@ export const change: Drawing = (frame) => {
             {local(
               frame,
               `金额 ${amount} · ${groups.length} 种组合`,
-              `Amount ${amount} · ${groups.length} combinations`,
+              `Amount ${amount} · ${groups.length} ${groups.length === 1 ? 'combination' : 'combinations'}`,
             )}
           </Word>
           {groups.slice(0, 3).map((group, i) => (

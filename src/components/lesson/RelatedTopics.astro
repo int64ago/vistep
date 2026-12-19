@@ -1,0 +1,54 @@
+---
+import { getTopic, type Topic } from '../../data/topics';
+import { films, filmRunningTime } from '../../data/films';
+import { discoveryCategories, discoveryMetadata } from '../../data/discovery-metadata';
+import { nextLearningStep } from '../../data/learning-paths';
+import { localPath, localizedTopic, type Locale } from '../../i18n';
+interface Props {
+  topic: Topic;
+  locale: Locale;
+}
+const { topic, locale } = Astro.props;
+const en = locale === 'en';
+---
+
+<section class="related-section" aria-labelledby="next-title">
+  <div class="related-heading">
+    <h2 id="next-title">{en ? 'Keep exploring' : '继续探索'}</h2>
+    <a href={localPath('/#collection', locale)}
+      >{en ? 'All topics' : '全部专题'} <span aria-hidden="true">↗</span></a
+    >
+  </div>
+  <div class="related-grid">
+    {
+      topic.related.map((slug) => {
+        const related = localizedTopic(getTopic(slug), locale);
+        const { category, minAge } = discoveryMetadata[slug];
+        const subject = discoveryCategories.find((item) => item.id === category)!;
+        const connection = nextLearningStep(topic.slug, slug);
+        return (
+          <a class="related-card" href={localPath(`/explore/${slug}/`, locale)}>
+            <div class="related-picture" style={`--cover-color:${related.color}`}>
+              <img
+                src={`/covers/${slug}.png`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="800"
+                height="520"
+              />
+            </div>
+            <div class="related-text">
+              <small>
+                {subject.label[locale]} · {filmRunningTime(films[slug].duration)} ·{' '}
+                {en ? `Ages ${minAge}+` : `${minAge} 岁起`}
+              </small>
+              <strong>{related.question}</strong>
+              {connection && <p class="related-reason">{connection.why[locale]}</p>}
+            </div>
+          </a>
+        );
+      })
+    }
+  </div>
+</section>
