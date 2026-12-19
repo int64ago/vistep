@@ -152,7 +152,51 @@ test('six workers and later URLs cannot start additional readiness windows', asy
   assert.deepEqual(waits, []);
 });
 
-test('the remaining readiness budget also aborts a hanging response body', async () => {
+test('a first response may finish across the shared deadline without extending retries', async () => {
+  let time = 0;
+  const { check, state } = fixture([], {
+    now: () => time,
+    fetchImpl: async (url, { signal }) => {
+      state.calls++;
+      const response = new Response(url.endsWith('/good') ? expected : 'stale');
+      const read = response.arrayBuffer.bind(response);
+      response.arrayBuffer = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 25));
+        time = 180_024;
+        signal.throwIfAborted();
+        return read();
+      };
+      return response;
+    },
+  });
+  time = 179_999;
+  const good = check('/good', validateAsset);
+  const stale = assert.rejects(check('/stale', validateAsset), /asset differs.*1 attempts/s);
+  await Promise.all([good, stale]);
+  assert.equal(state.calls, 2);
+  assert.deepEqual(state.waits, []);
+});
+
+test('a retry still aborts at the shared deadline', async () => {
+  const { check, state } = fixture([], {
+    fetchImpl: async (_, { signal }) => {
+      if (!state.calls++) return new Response('missing', { status: 404 });
+      await new Promise((resolve) => setTimeout(resolve, 25));
+      state.time = 180_024;
+      signal.throwIfAborted();
+      return new Response(expected);
+    },
+  });
+  state.time = 179_998;
+  await assert.rejects(check('/retry', validateAsset), (error) => {
+    assert.equal(error.cause.name, 'TimeoutError');
+    return true;
+  });
+  assert.equal(state.calls, 2);
+  assert.deepEqual(state.waits, [1]);
+});
+
+test('a short configured readiness window also bounds a hanging first response body', async () => {
   let bodyStarted = false;
   const server = createServer((request, response) => {
     if (request.url === '/ready') {

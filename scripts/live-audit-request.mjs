@@ -30,11 +30,15 @@ export function createLiveCheck({
       throw new Error(`${path}: ${lastError.message} (${attempt} attempts)`, { cause: lastError });
     };
     for (;;) {
-      if (attempt && afterDeploy && now() >= deadline) fail();
       const remaining = deadline - now();
-      // URLs first reached after the readiness window still receive their normal check.
-      // They cannot start a fresh retry window. In-window requests and bodies share its deadline.
-      const timeout = afterDeploy && remaining > 0 ? Math.min(30_000, remaining) : 30_000;
+      if (attempt && afterDeploy && remaining <= 0) fail();
+      // A large site can take longer than the shared retry window to scan.
+      // A first request at 179.999 s must not get just 1 ms to read its body.
+      // Only retries spend the remaining budget. No URL can renew it.
+      const timeout =
+        afterDeploy && remaining > 0
+          ? Math.min(30_000, attempt ? remaining : retryWindowMs)
+          : 30_000;
       let response;
       attempt++;
       try {
